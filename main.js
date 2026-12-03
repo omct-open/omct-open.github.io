@@ -26,10 +26,7 @@
     {id:"articulo-mes",r:["estudiante","investigador","docente"],type:"Artículo del mes",ic:"biosfera",cls:"lav",title:"Trepar, cavar y planear: las ardillas en México",text:"Reseña del artículo de Cab-Sulub y Morán-Gutiérrez (2027) en Therya Ixmana: 35 especies, tres formas de vida y por qué importan.",lvl:"Básico",time:"5 min",esf:["Biósfera"],img:"articulo-mes-lamina-v3.jpg",href:"articulo-mes.html"}
   ];
   const PRODS = [
-    {type:"Base de datos",cls:"ochre",title:"Fallas activas del Eje Neovolcánico",text:"Capas vectoriales con atributos de cinemática y fuente bibliográfica.",lic:"CC BY 4.0",esf:["Geósfera"],pal:"geo",credit:"Ilustración de maqueta"},
-    {type:"Nota técnica",cls:"blue",title:"Control de calidad de series de radiación solar",text:"Método para detectar y corregir valores atípicos en datos solarimétricos.",lic:"CC BY 4.0",esf:["Atmósfera"],pal:"heat",credit:"Ilustración de maqueta"},
-    {type:"Informe",cls:"blue",title:"Sismicidad de México: balance anual",text:"Análisis del catálogo del SSN con gráficas y mapas reproducibles.",lic:"CC BY 4.0",esf:["Geósfera"],pal:"seis",credit:"Ilustración de maqueta"},
-    {type:"Capa geográfica",cls:"teal",title:"Temperatura superficial urbana 2026",text:"Mosaicos de las principales zonas metropolitanas del país.",lic:"CC BY 4.0",esf:["Atmósfera"],pal:"heat",credit:"Ilustración de maqueta"}
+    {type:"Nota técnica",cls:"blue",id:"nt-01",title:"La oferta formativa en Ciencias de la Tierra en México",text:"Inventario de los 28 programas de licenciatura y posgrado llamados Ciencias de la Tierra o Geociencias, clasificados según las esferas del sistema Tierra que nombran sus planes de estudio.",lic:"CC BY 4.0",esf:["Atmósfera","Hidrósfera","Criósfera","Geósfera","Biósfera"],img:"nt01-portada.svg",auth:"Katia Fernández González",status:"Versión preliminar · en revisión externa · DOI al publicar la v1.0",dl:"PDF en preparación"}
   ];
   const TYPES_APRENDE = [
     ["Infografía","Pieza visual que explica un concepto, un proceso o un dato en una sola lámina.","Público general, docentes y redes sociales"],
@@ -132,11 +129,12 @@
   if(prod){
     let pT="Todos",pE="Todos";
     const tc=$("prodType"),ec=$("prodEsf");
+    if(PRODS.length<3){const f=tc.closest(".filters");if(f)f.hidden=true;}
     chipRow(tc,"Tipo",[...new Set(PRODS.map(p=>p.type))],"t");
     chipRow(ec,"Esfera",ESFERAS.filter(e=>PRODS.some(p=>p.esf.includes(e))),"e");
     const renderProd=()=>{
       const list=PRODS.filter(p=>(pT==="Todos"||p.type===pT)&&(pE==="Todos"||p.esf.includes(pE)));
-      prod.innerHTML=list.length?list.map(o=>cardHTML(o,`<span class="pill line">${o.lic}</span>`).replace('</p></div></article>',`</p><div class="esf-row">${esfTags(o.esf)}</div><p style="font-size:.85rem;color:var(--ink)">Autoría: Nombre Apellido</p><p class="mono" style="font-size:.78rem">DOI 10.5281/zenodo.XXXXXXX</p></div></article>`)).join(""):`<p class="empty">Aún no hay productos con esa combinación. Prueba con otro tipo o esfera.</p>`;
+      prod.innerHTML=list.length?list.map(o=>cardHTML(o,`<span class="pill line">${o.lic}</span>`).replace('</p></div></article>',`</p><div class="esf-row">${o.esf.length===ESFERAS.length?`<span class="esf-tag">${miniIcon("Todas")}Todas las esferas</span>`:esfTags(o.esf)}</div><p style="font-size:.85rem;color:var(--ink)">Autoría: ${o.auth}</p><p class="mono" style="font-size:.78rem">${o.doi?`DOI ${o.doi}`:o.status}</p>${o.dl?`<p style="font-size:.85rem;font-weight:500;color:${o.href?"var(--blue)":"var(--muted)"}">${o.dl}${o.href?" ↓":""}</p>`:""}</div></article>`)).join(""):`<p class="empty">Aún no hay productos con esa combinación. Prueba con otro tipo o esfera.</p>`;
       paintFigs(prod);
     };
     tc.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;pT=b.dataset.t;pressOne(tc,b);renderProd();});

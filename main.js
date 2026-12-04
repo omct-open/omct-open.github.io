@@ -26,7 +26,7 @@
     {id:"articulo-mes",r:["estudiante","investigador","docente"],type:"Artículo del mes",ic:"biosfera",cls:"lav",title:"Trepar, cavar y planear: las ardillas en México",text:"Reseña del artículo de Cab-Sulub y Morán-Gutiérrez (2027) en Therya Ixmana: 35 especies, tres formas de vida y por qué importan.",lvl:"Básico",time:"5 min",esf:["Biósfera"],img:"articulo-mes-lamina-v3.jpg",href:"articulo-mes.html"}
   ];
   const PRODS = [
-    {type:"Nota técnica",cls:"blue",id:"nt-01",title:"La oferta formativa en Ciencias de la Tierra en México",text:"Inventario de los 28 programas de licenciatura y posgrado llamados Ciencias de la Tierra o Geociencias, clasificados según las esferas del sistema Tierra que nombran sus planes de estudio.",lic:"CC BY 4.0",esf:["Atmósfera","Hidrósfera","Criósfera","Geósfera","Biósfera"],pal:"geo",href:"nt-01.html",auth:"Katia Fernández González",status:"Versión preliminar · en revisión externa · DOI al publicar la v1.0",dl:"Leer la nota →"}
+    {type:"Nota técnica",cls:"blue",id:"nt-01",title:"¿Qué se enseña bajo el nombre de Ciencias de la Tierra?",text:"Inventario de los 28 programas de licenciatura y posgrado llamados Ciencias de la Tierra o Geociencias, clasificados según las esferas del sistema Tierra que nombran sus planes de estudio.",lic:"CC BY 4.0",esf:["Atmósfera","Hidrósfera","Criósfera","Geósfera","Biósfera"],pal:"geo",href:"nt-01.html",auth:"Katia Fernández González",status:"Versión preliminar · en revisión externa · DOI al publicar la v1.0",dl:"Leer la nota →"}
   ];
   const TYPES_APRENDE = [
     ["Infografía","Pieza visual que explica un concepto, un proceso o un dato en una sola lámina.","Público general, docentes y redes sociales"],

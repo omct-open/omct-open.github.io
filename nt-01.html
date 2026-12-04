@@ -54,6 +54,48 @@
 .nt-fig-t{font-weight:500;margin:0!important;text-align:left!important}.nt-fig-s,.nt-fig-n{font-size:.8rem;color:#55627A;margin:0 0 .5rem!important;text-align:left!important}
 .nt-fig figcaption{font-size:.82rem;color:#55627A;margin-top:.5rem}
 .nt-pdf{opacity:.75}
+
+.nt-hero .wrap.nt-hero-grid{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:2.5rem;align-items:start}
+@media (max-width:960px){.nt-hero .wrap.nt-hero-grid{grid-template-columns:1fr;max-width:820px}}
+.nt-cite{background:var(--surface);border:1px solid var(--line);border-top:4px solid #4167BC;border-radius:8px;padding:1.1rem 1.2rem;font-size:.86rem;scroll-margin-top:5rem;margin-top:2.2rem}
+@media (max-width:960px){.nt-cite{margin-top:0}}
+.nt-cite h2{font:500 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+.nt-cite-ref{margin:0 0 .8rem;line-height:1.55;overflow-wrap:anywhere}
+.nt-cite-ref a{color:var(--blue)}
+.nt-copy{font:500 .8rem var(--f-body);padding:.4rem .85rem;border-radius:99px;border:1px solid #4167BC;background:var(--blue-soft);color:var(--blue);cursor:pointer}
+.nt-cite-dl{margin:1rem 0 0;padding-top:.8rem;border-top:1px solid var(--line);display:grid;gap:.5rem}
+.nt-cite-dl dt{font:500 .66rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nt-cite-dl dd{margin:.1rem 0 0}
+.nt-abs{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;width:min(1120px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%)}
+@media (max-width:860px){.nt-abs{grid-template-columns:1fr;gap:0}}
+.nt-abs h2{margin-top:.6rem}
+.nt-abs p{font-size:.95rem}
+.nt-body p.nt-cap,.nt-cap{font-size:.84rem;line-height:1.45;color:var(--muted);text-align:left}
+.nt-body p.nt-note,.nt-note{font-size:.76rem;line-height:1.45;color:var(--muted);text-align:left}
+.nt-tbl{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.8rem 1rem;margin:0 0 1.4rem;border:1px solid var(--line);border-left:4px solid #4167BC;border-radius:8px;background:var(--surface)}
+.nt-tbl .nt-cap{margin:0}
+@media (max-width:640px){.nt-tbl{flex-direction:column;align-items:flex-start}}
+.nt-open{font:500 .8rem var(--f-body);padding:.45rem .9rem;border-radius:99px;border:1px solid #4167BC;background:var(--blue-soft);color:var(--blue);cursor:pointer;white-space:nowrap}
+.nt-open:hover,.nt-copy:hover{background:#4167BC;color:#fff}
+dialog.nt-dlg{width:min(1120px,calc(100vw - 2rem));max-width:none;max-height:calc(100vh - 2rem);padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+dialog.nt-dlg::backdrop{background:rgba(12,25,58,.5)}
+.nt-dlg-head{position:sticky;top:0;z-index:1;display:flex;gap:1rem;justify-content:space-between;align-items:flex-start;padding:1rem 1.2rem;background:var(--surface);border-bottom:1px solid var(--line)}
+.nt-dlg-head .nt-cap{margin:0}
+.nt-close{flex:none;font:500 .8rem var(--f-body);padding:.35rem .75rem;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.nt-dlg .nt-tw{margin:1rem 1.2rem}
+.nt-dlg .nt-note{margin:0 1.2rem 1.2rem}
+.nt-fig-t{font-size:.92rem}
+.nt-fig-s,.nt-fig-n{font-size:.76rem!important}
+.nt-fig figcaption{font-size:.76rem}
+.nt-refs{margin-top:2.6rem;border-top:1px solid var(--line)}
+.nt-refs>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.4rem}
+.nt-refs>summary::-webkit-details-marker{display:none}
+.nt-refs>summary h2{border:0;margin:0;padding:0}
+.nt-refs>summary::after{content:"Mostrar";font:500 .78rem var(--f-body);padding:.35rem .8rem;border-radius:99px;border:1px solid #4167BC;background:var(--blue-soft);color:var(--blue)}
+.nt-refs[open]>summary::after{content:"Ocultar"}
+.nt-refs[open]>summary{margin-bottom:1rem}
+.nt-refs p{font-size:.86rem;text-align:left;padding-left:1.6em;text-indent:-1.6em;margin-bottom:.6rem}
+.nt-refs p:first-of-type{padding-left:0;text-indent:0}
 </style>
 </head>
 <body data-page="productos" class="nt-page">
@@ -79,7 +121,7 @@
 </header>
 
 <main>
-<header class="nt-hero"><div class="wrap">
+<header class="nt-hero"><div class="wrap nt-hero-grid"><div class="nt-hero-main">
 <nav class="nt-crumbs" aria-label="Ruta"><a href="productos.html">← Productos</a> / Notas técnicas / NT-01</nav>
 <span class="eyebrow">Nota Técnica OMCT n.º 01 · De compilación</span>
 <h1>¿Qué se enseña bajo el nombre de Ciencias de la Tierra? Inventario de los programas denominados «Ciencias de la Tierra» y «Geociencias» en México</h1>
@@ -93,15 +135,18 @@
 <div><dt>PDF</dt><dd class="nt-pdf">En preparación</dd></div>
 </dl>
 <p class="nt-status"><span aria-hidden="true">ⓘ</span><span><b>Versión preliminar en revisión externa.</b> Puede leerse y citarse como versión preliminar (ver <a href="#como-citar">Cómo citar</a>). La versión 1.0 revisada se publicará con su propio DOI y el conjunto de datos asociado.</span></p>
-<details class="nt-toc"><summary>Contenido</summary><ol><li><a href="#resumen">Resumen</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-introduccion">1. Introducción</a></li><li><a href="#2-marco-conceptual">2. Marco conceptual</a></li><li><a href="#3-metodos">3. Métodos</a></li><li><a href="#4-resultados">4. Resultados</a></li><li><a href="#5-discusion">5. Discusión</a></li><li><a href="#consideraciones-finales">Consideraciones finales</a></li><li><a href="#disponibilidad-de-datos">Disponibilidad de datos</a></li><li><a href="#referencias">Referencias</a></li><li><a href="#como-citar">Cómo citar</a></li><li><a href="#autoria-y-declaracion-de-ia">Autoría y declaración de IA</a></li></ol></details>
-</div></header>
+<details class="nt-toc"><summary>Contenido</summary><ol><li><a href="#resumen">Resumen</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-introduccion">1. Introducción</a></li><li><a href="#2-marco-conceptual">2. Marco conceptual</a></li><li><a href="#3-metodos">3. Métodos</a></li><li><a href="#4-resultados">4. Resultados</a></li><li><a href="#5-discusion">5. Discusión</a></li><li><a href="#consideraciones-finales">Consideraciones finales</a></li><li><a href="#disponibilidad-de-datos">Disponibilidad de datos</a></li><li><a href="#referencias">Referencias</a></li><li><a href="#autoria-y-declaracion-de-ia">Autoría y declaración de IA</a></li></ol></details>
+</div><aside class="nt-cite" id="como-citar" aria-labelledby="como-citar-t"><h2 id="como-citar-t">Cómo citar</h2><p class="nt-cite-ref">Fernández González, K. (2026). <em>¿Qué se enseña bajo el nombre de Ciencias de la Tierra? Inventario de los programas denominados «Ciencias de la Tierra» y «Geociencias» en México</em> (Nota Técnica OMCT n.º 01, versión preliminar 0.3) [Nota técnica]. Observatorio Mexicano de Ciencias de la Tierra. <a href="https://doi.org/10.5281/zenodo.24797972">https://doi.org/10.5281/zenodo.24797972</a></p><button class="nt-copy" type="button">Copiar cita</button><dl class="nt-cite-dl"><div><dt>Revisión</dt><dd>Revisión externa pendiente</dd></div><div><dt>Datos asociados</dt><dd>Inventario de programas, producto Base de datos (DOI por asignar)</dd></div></dl></aside></div></header>
 <div class="nt-main"><div class="wrap"><article class="nt-body">
+<div class="nt-abs"><section lang="es">
 <h2 id="resumen">RESUMEN</h2>
 <p>En México, el nombre «Ciencias de la Tierra» se usa tanto como sinónimo de geociencias, centradas en la Tierra sólida, como para designar el estudio de la Tierra como un sistema de esferas en interacción. Esta nota técnica no evalúa toda la formación del campo, sino el uso institucional y curricular de dos denominaciones: compila los programas de licenciatura y posgrado que se ofrecen con el nombre de Ciencias de la Tierra o Geociencias y los clasifica según las esferas (geósfera, atmósfera, hidrósfera, criósfera, biósfera y componente social) que nombran sus documentos curriculares. Según el anuario de la ANUIES, en el ciclo 2025-2026 se ofrecen 28 programas con estos nombres en 21 instituciones, con 2,240 estudiantes; la Ingeniería en Geociencias, que se imparte sobre todo en institutos tecnológicos, concentra más de la mitad de la matrícula de licenciatura. Con documentos curriculares consultados entre noviembre y diciembre de 2026 se codificaron 23 de los 28 programas, que corresponden a 18 planes de estudio distintos y a 2,132 estudiantes; para los cinco restantes no se encontró un plan publicado con asignaturas temáticas. La geósfera aparece en todos los planes y es la única identificada en tres, entre ellos el de la Ingeniería en Geociencias con mayor matrícula del país; solo la Maestría en Ciencias de la Tierra de la Universidad Veracruzana cubre las seis esferas. La criósfera es la esfera menos atendida, presente en un solo plan, mientras que la biósfera y el componente social aparecen en algo más de la mitad de los planes, pero alcanzan a menos de la mitad de los estudiantes. Los resultados muestran que el nombre del programa no basta para conocer el alcance de la formación y que la mayoría de los planes sigue un modelo multidisciplinario más que transdisciplinario. El inventario se publicará como conjunto de datos abierto y se actualizará con cada ciclo escolar que publique la ANUIES.</p>
 <p><strong>Palabras clave:</strong> Ciencias de la Tierra; ciencia del sistema Tierra; geociencias; oferta educativa; educación superior; México</p>
+</section><section lang="en">
 <h2 id="abstract">ABSTRACT</h2>
 <p>In Mexico, the term “Earth Sciences” (Ciencias de la Tierra) is used both as a synonym for the solid-Earth geosciences and to designate the study of the Earth as a system of interacting spheres. Rather than assessing all training in the field, this technical note examines the institutional and curricular use of two labels: it compiles the undergraduate and graduate programs offered under the name Earth Sciences or Geosciences and classifies them by the spheres (geosphere, atmosphere, hydrosphere, cryosphere, biosphere and the social component) named in their curricular documents. According to the national higher-education yearbook (ANUIES), 28 programs with these names are offered by 21 institutions in the 2025–2026 school year, enrolling 2,240 students; the Geosciences Engineering degree, taught mostly at technological institutes, accounts for more than half of undergraduate enrollment. Based on curricular documents consulted in November and December 2026, 23 of the 28 programs were coded, corresponding to 18 distinct curricula and 2,132 students; no published curriculum with thematic courses was found for the other five. The geosphere appears in every curriculum and is the only sphere identified in three, including the Geosciences Engineering degree with the largest enrollment in the country; only the Master’s in Earth Sciences at Universidad Veracruzana covers all six spheres. The cryosphere is the least represented sphere, present in a single curriculum, while the biosphere and the social component appear in slightly more than half of the curricula but reach fewer than half of the students. The results show that a program’s name is not a reliable indicator of its scope and that most curricula follow a multidisciplinary rather than a transdisciplinary model. The inventory will be released as an open dataset and updated with each school year published by ANUIES.</p>
 <p><strong>Keywords:</strong> Earth sciences; Earth system science; geosciences; academic programs; higher education; Mexico</p>
+</section></div>
 <h2 id="1-introduccion">1. INTRODUCCIÓN</h2>
 <p>El término «Ciencias de la Tierra» se usa en México con al menos dos significados. En el primero, funciona como sinónimo de geociencias y agrupa a las disciplinas que estudian la Tierra sólida, como la geología, la geofísica y la geoquímica. En el segundo, designa el estudio de nuestro planeta como un sistema de componentes en interacción (geósfera, atmósfera, hidrósfera, criósfera, biósfera y actividad humana), un enfoque que se consolidó a partir de la década de 1980 para entender la estructura y el funcionamiento de la Tierra de manera compleja y adaptativa (Earth System Sciences Committee [ESSC], 1988; Steffen <em>et al.</em>, 2020). La coexistencia de ambos sentidos no es solo terminológica, pues ello determina qué contenidos se enseñan bajo ese nombre, qué perfiles profesionales se consideran parte del campo y cómo se abordan los problemas que atraviesan varias esferas a la vez.</p>
 <p>El diagnóstico más detallado de la oferta formativa nacional es el que elaboró la Universidad Nacional Autónoma de México (UNAM) para modificar el plan de estudios de su Licenciatura en Ciencias de la Tierra. Según ese documento, alrededor de 55 instituciones de educación superior ofrecen 151 planes de estudio relacionados con el campo (109 de licenciatura o ingeniería y 42 de posgrado), de los cuales 72 corresponden a ciencias o ingeniería ambiental y solo 14 llevan el nombre de Ciencias de la Tierra o Geociencias (UNAM, 2025). Este documento, aprobado por los cuerpos colegiados de la UNAM en 2019 y publicado en 2025 en el repositorio de la Escuela Nacional de Ciencias de la Tierra (ENCiT), afirma además que la UNAM es la única institución del país que ofrece una Licenciatura en Ciencias de la Tierra, afirmación que no coincide con la licenciatura del mismo nombre que la Universidad de Ciencias y Artes de Chiapas (UNICACH) documenta desde 2018 (UNICACH, 2018). Lo anterior deja en evidencia que no existe, hasta donde pudimos establecer, un inventario abierto y actualizado que clasifique estos programas según las esferas ambientales estudiadas del sistema Tierra. Por ello, esta nota tiene como objetivo compilar los programas de licenciatura y posgrado que en México se ofrecen con el nombre de Ciencias de la Tierra o Geociencias, con el fin de clasificarlos según las esferas que abordan sus documentos curriculares, como primera versión de un inventario abierto que el Observatorio Mexicano de Ciencias de la Tierra (OMCT) mantendrá y ampliará. Cabe recalcar que este trabajo no abarca toda la formación del campo, sino el uso institucional y curricular de las denominaciones «Ciencias de la Tierra» y «Geociencias»; además, describe el alcance curricular declarado de cada programa y no evalúa su calidad ni la de su planta académica.</p>
@@ -123,8 +168,8 @@
 <h2 id="4-resultados">4. RESULTADOS</h2>
 <h3 id="4-1-programas-compilados">4.1 Programas compilados</h3>
 <p>Como primer resultado se presenta la Tabla 1, donde se resumen el documento consultado y las esferas identificadas en cada plan de estudios. La unidad de análisis es el plan distinto y no el programa como lo registra la ANUIES: los cinco planteles del Tecnológico Nacional de México (TecNM) que comparten el plan IGEO-2010-218 forman un solo caso; las tres sedes de la Licenciatura en Ciencias de la Tierra de la UNAM, que la ANUIES registra como un programa, forman tres casos porque cada una tiene su propio plan; y la maestría y el doctorado de una misma institución que comparten catálogo de asignaturas forman uno. De los 28 programas, cinco quedaron fuera de la clasificación. Los Institutos Tecnológicos Superiores de Tacámbaro y Venustiano Carranza no tienen publicado ningún documento curricular de la Ingeniería en Geociencias. Por su parte, el Doctorado en Ciencias de la Tierra de la UANL solo enumera revisiones, seminarios, unidades de libre elección y tesis (UANL, 2023); el Doctorado en Ciencias de la Tierra y el Espacio de la UAS deja sus optativas sin nombre (UAS, 2025), y de la Maestría en Geociencias y Administración de Recursos Naturales del Instituto Politécnico Nacional (IPN) solo se encontraron sus líneas de investigación (IPN, s. f.). En estos tres posgrados el contenido solo podría inferirse de las líneas de investigación o de los cuerpos académicos de la institución (Facultad de Ciencias de la Tierra, UANL, s. f.), por lo que no se codificaron. Así, la Tabla 1 reúne 18 planes, que corresponden a 23 programas y a 2,132 estudiantes.</p>
-<p><strong>Tabla 1.</strong> Planes de estudio de los programas con nombre de Ciencias de la Tierra o Geociencias y esferas identificadas en sus documentos curriculares (un caso por plan; ✓ = esfera representada; — = no identificada). Consulta: del 23 de noviembre al 4 de diciembre de 2026.</p>
-<div class="nt-tw"><table>
+<div class="nt-tbl"><p class="nt-cap"><strong>Tabla 1.</strong> Planes de estudio de los programas con nombre de Ciencias de la Tierra o Geociencias y esferas identificadas en sus documentos curriculares (un caso por plan; ✓ = esfera representada; — = no identificada). Consulta: del 23 de noviembre al 4 de diciembre de 2026.</p><button class="nt-open" type="button" data-dlg="tabla-1">Ver Tabla 1</button></div>
+<dialog class="nt-dlg" id="tabla-1" aria-label="Tabla 1"><div class="nt-dlg-head"><p class="nt-cap"><strong>Tabla 1.</strong> Planes de estudio de los programas con nombre de Ciencias de la Tierra o Geociencias y esferas identificadas en sus documentos curriculares (un caso por plan; ✓ = esfera representada; — = no identificada). Consulta: del 23 de noviembre al 4 de diciembre de 2026.</p><button class="nt-close" type="button">Cerrar ✕</button></div><div class="nt-tw"><table>
 <thead>
 <tr>
 <th>Programa</th>
@@ -381,8 +426,7 @@
 <td><strong>989</strong></td>
 </tr>
 </tbody>
-</table></div>
-<p>Fuentes: SECIHTI (2025) para los programas añadidos por el cruce; IPICYT (s. f.-a, s. f.-b); Escuela Nacional de Ciencias de la Tierra, UNAM [ENCiT] (s. f.); Escuela Nacional de Estudios Superiores Unidad Juriquilla, UNAM [ENES Juriquilla] (s. f.); Escuela Nacional de Estudios Superiores Unidad Mérida, UNAM [ENES Mérida] (s. f.); Escuela Nacional de Estudios Superiores Unidad Morelia, UNAM [ENES Morelia] (s. f.-a, s. f.-b); Instituto Tecnológico de la Chontalpa (s. f.); Instituto Tecnológico de Ciudad Madero (s. f.); Instituto Tecnológico Superior de Cajeme [ITESCA] (s. f.); Instituto Tecnológico Superior de Las Choapas (s. f.); Instituto Tecnológico Superior de Poza Rica (s. f.); Instituto Tecnológico Superior de Venustiano Carranza (s. f.); UACJ (s. f.); UAdeC (s. f.); UES (2021); UANL (2022); UIEM (s. f., 2025); UNISON (2019); UMSNH (s. f.-b); CICESE (s. f.); Posgrado en Ciencias de la Tierra, UNAM (2026a); UANL (s. f.); UAS (s. f.); UMSNH (s. f.-a); UNAM (2024, 2025); UNICACH (2018); UV (2026a, 2026b).</p>
+</table></div><p class="nt-note">Fuentes: SECIHTI (2025) para los programas añadidos por el cruce; IPICYT (s. f.-a, s. f.-b); Escuela Nacional de Ciencias de la Tierra, UNAM [ENCiT] (s. f.); Escuela Nacional de Estudios Superiores Unidad Juriquilla, UNAM [ENES Juriquilla] (s. f.); Escuela Nacional de Estudios Superiores Unidad Mérida, UNAM [ENES Mérida] (s. f.); Escuela Nacional de Estudios Superiores Unidad Morelia, UNAM [ENES Morelia] (s. f.-a, s. f.-b); Instituto Tecnológico de la Chontalpa (s. f.); Instituto Tecnológico de Ciudad Madero (s. f.); Instituto Tecnológico Superior de Cajeme [ITESCA] (s. f.); Instituto Tecnológico Superior de Las Choapas (s. f.); Instituto Tecnológico Superior de Poza Rica (s. f.); Instituto Tecnológico Superior de Venustiano Carranza (s. f.); UACJ (s. f.); UAdeC (s. f.); UES (2021); UANL (2022); UIEM (s. f., 2025); UNISON (2019); UMSNH (s. f.-b); CICESE (s. f.); Posgrado en Ciencias de la Tierra, UNAM (2026a); UANL (s. f.); UAS (s. f.); UMSNH (s. f.-a); UNAM (2024, 2025); UNICACH (2018); UV (2026a, 2026b).</p></dialog>
 <h3 id="4-2-patrones-de-cobertura">4.2 Patrones de cobertura</h3>
 <p>En resumen, la geósfera aparece en los 18 casos, seguida de la hidrósfera (15) y la atmósfera (12); la biósfera aparece en 11 casos y el componente social en 10, y la criósfera, solo en uno. Contados por estudiantes, los resultados se mantienen: el 75 % de la matrícula codificada cursa un plan con hidrósfera y el 72 % uno con atmósfera, mientras que la biósfera y el componente social alcanzan al 47 % y al 46 %, respectivamente, y la criósfera, solo al 0.5 % (10 estudiantes). La diferencia entre ambos conteos se debe al peso de las Ingenierías en Geociencias del TecNM y de la UES, que reúnen casi la mitad de los estudiantes codificados. La geósfera es la única esfera presente en tres casos: los posgrados del CICESE, la Maestría en Ciencias de la Tierra y el Espacio de la UAS y la Ingeniería en Geociencias de la Universidad Estatal de Sonora (UES). En varios casos la hidrósfera está representada con experiencias educativas dominadas por principios de geología. Un ejemplo de ello es la Maestría en Ciencias de la Tierra de la UANL, con unidades como Hidrogeoquímica, Hidrogeología Avanzada e Hidrodinámica y Manejo de Recursos Hidráulicos, a las que suma Paleobiología en la biósfera (UANL, 2022). De manera similar, la maestría de la UMSNH combina la geósfera con el componente social mediante la planificación del territorio y suma la hidrósfera, con optativas como Hidrogeoquímica y Geohidrología, y la biósfera, con Paleoecología (UMSNH, s. f.-b).</p>
 <p>En el extremo opuesto, la Maestría en Ciencias de la Tierra de la Universidad Veracruzana es el único programa con asignaturas en las seis esferas. Destaca la inclusión del estudio de la criósfera, con materias como Criósfera y Climatología de Alta Montaña, Geomorfología Glaciar y Periglaciar, Ecología Vegetal de Sistemas Montañosos y Vulnerabilidad al Cambio Climático (UV, 2026b); además, su página de fundamentos declara un enfoque interdisciplinario con perspectiva socioambiental (UV, 2026a). Le siguen, con cinco esferas, la Licenciatura de la UNICACH, la Licenciatura en Ciencias del Agua y la Tierra de la UIEM, el Posgrado de la UNAM y cuatro licenciaturas de la UNAM que se describen más adelante. En la UNICACH y la UIEM destaca el peso del componente social, con asignaturas de intervención y gestión comunitaria (UIEM, 2025; UNICACH, 2018). Específicamente, la UIEM plantea un enfoque intercultural que articula los conocimientos científicos con los saberes comunitarios e incluye experiencias educativas como Geosistemas: Hidrósfera y Atmósfera, Bioindicadores de Calidad Ambiental y Modelación Hidrogeológica (UIEM, s. f., 2025). Por último, los posgrados en Geociencias Aplicadas del IPICYT y el Doctorado en Geociencias de la Universidad de Sonora forman un grupo intermedio que cubre geósfera, atmósfera e hidrósfera. El primero ofrece optativas de Física y Dinámica de la Atmósfera, Hidrogeología e Hidrología Física, y el segundo, cuyo plan declara un enfoque principalmente geológico, incluye una línea que abarca hidrogeología, hidrometeorología e interacción superficie-atmósfera (IPICYT, s. f.-a, s. f.-b; UNISON, 2019). </p>
@@ -391,8 +435,8 @@
 <p>La criósfera es la esfera ambiental menos atendida, dado que solo aparece con experiencias educativas en la Universidad Veracruzana. En conjunto, quince de los dieciocho casos codificados son multiesfera y tres están centrados en la geósfera: dos posgrados y la Ingeniería en Geociencias de la UES. Además, la amplitud que algunas instituciones declaran en sus líneas de investigación no se refleja en un plan con asignaturas, como ocurre con el Doctorado en Ciencias de la Tierra y el Espacio de la UAS, cuya línea enumera desde ciencias atmosféricas hasta criosféricas (UAS, 2025); por ello, esos programas no se codificaron.</p>
 <h3 id="4-3-el-universo-segun-la-anuies-ciclo-2025-2026">4.3 El universo según la ANUIES, ciclo 2025-2026</h3>
 <p>El anuario de la ANUIES registra 28 programas cuyo nombre incluye «Tierra» o «Geociencia», ofrecidos por 21 instituciones, con una matrícula conjunta de 2,240 estudiantes: 14 de licenciatura o ingeniería (1,760 estudiantes) y 14 de posgrado (480) (Tabla 2). Con ello, se identificaron dos licenciaturas que no estaban en la muestra inicial: la Licenciatura en Ciencias del Agua y la Tierra de la UIEM y la Licenciatura en Geociencias de la ENES Morelia de la UNAM. </p>
-<p><strong>Tabla 2.</strong> Programas con «Tierra» o «Geociencia» en el nombre según el anuario de la ANUIES, ciclo 2025-2026, con matrícula total. Fuente: ANUIES (s. f.), consulta del 23 de noviembre de 2026.</p>
-<div class="nt-tw"><table>
+<div class="nt-tbl"><p class="nt-cap"><strong>Tabla 2.</strong> Programas con «Tierra» o «Geociencia» en el nombre según el anuario de la ANUIES, ciclo 2025-2026, con matrícula total. Fuente: ANUIES (s. f.), consulta del 23 de noviembre de 2026.</p><button class="nt-open" type="button" data-dlg="tabla-2">Ver Tabla 2</button></div>
+<dialog class="nt-dlg" id="tabla-2" aria-label="Tabla 2"><div class="nt-dlg-head"><p class="nt-cap"><strong>Tabla 2.</strong> Programas con «Tierra» o «Geociencia» en el nombre según el anuario de la ANUIES, ciclo 2025-2026, con matrícula total. Fuente: ANUIES (s. f.), consulta del 23 de noviembre de 2026.</p><button class="nt-close" type="button">Cerrar ✕</button></div><div class="nt-tw"><table>
 <thead>
 <tr>
 <th>Programa</th>
@@ -600,13 +644,13 @@
 <td>6</td>
 </tr>
 </tbody>
-</table></div>
+</table></div></dialog>
 <p>La Tabla 2 pone en evidencia que la oferta de licenciatura es más amplia de lo que reconoce el diagnóstico de la UNAM. El cruce también confirma que la Maestría en Ciencias de la Tierra de la Universidad Veracruzana y la maestría del IPN tienen matrícula vigente, aunque no se localizaron en la lista de reconocimiento del SNP. En cambio, la Maestría en Ciencias de la Tierra de la Universidad de Colima, que aparece en diagnósticos previos de la oferta de posgrado (UNISON, 2019), no registra matrícula en el ciclo 2025-2026, por lo que no forma parte del universo. Cabe recalcar que la búsqueda por nombre no captura programas de contenido sistémico con otra denominación, como los de ciencias ambientales o de la sostenibilidad. </p>
 <h2 id="5-discusion">5. DISCUSIÓN</h2>
 <h3 id="5-1-un-mismo-nombre-dos-alcances">5.1 Un mismo nombre, dos alcances</h3>
 <p>La compilación confirma, con documentos curriculares, que los dos sentidos del término descritos en la introducción coexisten en la oferta formativa mexicana. Bajo el nombre de Ciencias de la Tierra conviven programas que cubren cinco o seis esferas ambientales y programas que, al menos en lo que publican, se limitan a la geósfera. Este patrón coincide con la advertencia del diagnóstico de la UNAM, el cual explica que varios programas de Ciencias de la Tierra o Geociencias se restringen a uno o dos campos (UNAM, 2025). Por ello, el nombre del programa no basta para que aspirantes, empleadores y pares académicos conozcan el alcance de la formación. En términos de matrícula, predominan los programas orientados a la geósfera: de los 1,760 estudiantes de licenciatura inscritos en programas con estos nombres, 1,096 cursan una Ingeniería en Geociencias. Así, contado por estudiantes y no por programas, en la licenciatura el nombre «Geociencias» designa sobre todo una ingeniería de recursos del subsuelo, mientras que las formaciones de cinco o seis esferas reúnen a grupos pequeños.</p>
 <p>La Figura 1 compara la cobertura de esferas de los planes codificados según el nombre del programa, ponderada por matrícula. La mayor parte de los estudiantes de programas llamados Ciencias de la Tierra cursa planes de cuatro a seis esferas, aunque algunos programas con ese nombre se limitan a la geósfera. En la Ingeniería en Geociencias, el 47 % de la matrícula codificada corresponde a un solo programa, el de la UES, centrado en la geósfera; los demás planes con ese nombre cubren tres o cuatro esferas, por lo que ese peso refleja un caso particular y no un rasgo de la denominación. En síntesis, el nombre de un programa anticipa el alcance de la formación, pero no lo garantiza.</p>
-<p><strong>Figura 1.</strong> Comparando la cobertura de esferas entre los planes codificados.</p>
+<p class="nt-cap"><strong>Figura 1.</strong> Comparando la cobertura de esferas entre los planes codificados.</p>
 <figure class="nt-fig"><p class="nt-fig-t">El nombre anticipa el alcance, pero no lo garantiza</p><p class="nt-fig-s">Estudiantes de los planes codificados (n = 2,132), del nombre del programa al número de esferas que cubre</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 900 460" role="img" aria-label="Diagrama de flujo: estudiantes por nombre del programa y número de esferas que cubre" font-family="IBM Plex Sans,Arial,sans-serif"><path d="M314 60.0C477.0 60.0 477.0 60.0 640 60.0L640 203.0C477.0 203.0 477.0 203.0 314 203.0Z" fill="#4A8BDC" fill-opacity=".6"/><path d="M314 203.0C477.0 203.0 477.0 257.4 640 257.4L640 259.1C477.0 259.1 477.0 204.6 314 204.6Z" fill="#94BDEB" fill-opacity=".6"/><path d="M314 204.6C477.0 204.6 477.0 392.0 640 392.0L640 402.3C477.0 402.3 477.0 214.9 314 214.9Z" fill="#C9DDF5" fill-opacity=".6"/><path d="M314 250.9C477.0 250.9 477.0 203.0 640 203.0L640 219.3C477.0 219.3 477.0 267.2 314 267.2Z" fill="#4A8BDC" fill-opacity=".6"/><path d="M314 267.2C477.0 267.2 477.0 259.1 640 259.1L640 269.5C477.0 269.5 477.0 277.7 314 277.7Z" fill="#94BDEB" fill-opacity=".6"/><path d="M314 313.7C477.0 313.7 477.0 219.3 640 219.3L640 221.4C477.0 221.4 477.0 315.8 314 315.8Z" fill="#4A8BDC" fill-opacity=".6"/><path d="M314 315.8C477.0 315.8 477.0 269.5 640 269.5L640 356.0C477.0 356.0 477.0 402.3 314 402.3Z" fill="#94BDEB" fill-opacity=".6"/><path d="M314 402.3C477.0 402.3 477.0 402.3 640 402.3L640 480.0C477.0 480.0 477.0 480.0 314 480.0Z" fill="#C9DDF5" fill-opacity=".6"/><rect x="300" y="60.0" width="14" height="154.9" fill="#BFBFB2"/><text x="286" y="137.5" text-anchor="end" font-size="20" fill="#0C193A">Ciencias de la Tierra<tspan x="286" dy="24" font-size="16" fill="#5B6478">949 est.</tspan></text><rect x="300" y="250.9" width="14" height="26.8" fill="#BFBFB2"/><text x="286" y="264.3" text-anchor="end" font-size="20" fill="#0C193A">Geociencias<tspan x="286" dy="24" font-size="16" fill="#5B6478">164 est.</tspan></text><rect x="300" y="313.7" width="14" height="166.3" fill="#BFBFB2"/><text x="286" y="396.8" text-anchor="end" font-size="20" fill="#0C193A">Ingeniería en Geociencias<tspan x="286" dy="24" font-size="16" fill="#5B6478">1,019 est.</tspan></text><rect x="640" y="60.0" width="14" height="161.4" fill="#4A8BDC"/><text x="668" y="140.7" font-size="20" fill="#0C193A">4 a 6 esferas<tspan x="668" dy="24" font-size="16" fill="#5B6478">989 est. (46.4 %)</tspan></text><rect x="640" y="257.4" width="14" height="98.6" fill="#94BDEB"/><text x="668" y="306.7" font-size="20" fill="#0C193A">2 a 3 esferas<tspan x="668" dy="24" font-size="16" fill="#5B6478">604 est. (28.3 %)</tspan></text><rect x="640" y="392.0" width="14" height="88.0" fill="#C9DDF5"/><text x="668" y="436.0" font-size="20" fill="#0C193A">1 esfera<tspan x="668" dy="24" font-size="16" fill="#5B6478">539 est. (25.3 %)</tspan></text></svg>
 <p class="nt-fig-n">«Ciencias de la Tierra» incluye «Ciencias de la Tierra y el Espacio» y «Ciencias del Agua y la Tierra».</p><figcaption>Elaboración propia a partir de la codificación de la Tabla 1 y la matrícula de la Tabla 2 (ANUIES, s. f.); 18 planes y 2,132 estudiantes. Porcentajes redondeados a un decimal.</figcaption></figure>
 <p>Conviene precisar que este inventario describe el uso de dos denominaciones y no toda la formación del campo. Una parte importante de la formación atmosférica, oceánica y geológica del país ocurre en programas con nombres disciplinares, como la Licenciatura en Ciencias Atmosféricas de la Universidad Veracruzana (UV, 2020), la Licenciatura en Oceanología de la Universidad Autónoma de Baja California (UABC, 2026) o la Ingeniería Geológica de la Facultad de Ingeniería de la UNAM (Facultad de Ingeniería, UNAM, 2014). Por ello, la cobertura por esfera que aquí se reporta, incluida la baja presencia de la criósfera, se refiere a los programas con estas denominaciones y no a la oferta nacional del campo.</p>
@@ -622,7 +666,8 @@
 <p>El presente trabajo no evalúa la calidad de los programas, solo codifica lo que los documentos declaran, y no lo que ocurre en el aula. Su principal limitación es que la clasificación por esferas cubre 23 de los 28 programas del universo identificado: dos planteles del TecNM no publican su plan de estudios y tres posgrados no cuentan con un plan con asignaturas temáticas. Además, la búsqueda por nombre deja fuera los programas disciplinares y los de ciencias ambientales, que podrían abordarse en una ampliación del inventario. Ante ello, el OMCT se compromete a actualizar la información con cada ciclo escolar que publique la ANUIES.</p>
 <h2 id="disponibilidad-de-datos">DISPONIBILIDAD DE DATOS</h2>
 <p>El inventario de la Tabla 1, con una fila por plan de estudios y los programas que agrupa, el enlace y la fecha de consulta de cada fuente y la codificación por esfera, se publicará como producto Base de datos del OMCT en Zenodo, en formato CSV con diccionario de variables y licencia CC BY 4.0. Su DOI se añadirá a esta nota al depositarse.</p>
-<h2 id="referencias">REFERENCIAS</h2>
+<details class="nt-refs" id="referencias"><summary><h2>REFERENCIAS</h2></summary>
+
 <p><em>Las citas y referencias siguen APA 7 con las adaptaciones ortotipográficas de la RAE (comillas angulares y cursiva en latinismos como</em> et al.<em>).</em></p>
 <p>Alfaro-Sánchez, R., Camarero, J. J., Querejeta, J. I., Sagra, J., Moya, D., y Rodríguez-Trejo, D. A. (2020). Volcanic activity signals in tree-rings at the treeline of the Popocatépetl, Mexico. <em>Dendrochronologia, 59</em>, 125663. <a href="https://doi.org/10.1016/j.dendro.2020.125663">https://doi.org/10.1016/j.dendro.2020.125663</a></p>
 <p>Andrés, N., Zamorano, J. J., Sanjosé, J. J., Atkinson, A., y Palacios, D. (2007). Glacier retreat during the recent eruptive period of Popocatépetl volcano, Mexico. <em>Annals of Glaciology, 45</em>, 73–82. <a href="https://doi.org/10.3189/172756407782282598">https://doi.org/10.3189/172756407782282598</a></p>
@@ -682,58 +727,11 @@
 <p>Universidad Veracruzana. (2020). <em>Licenciatura en Ciencias Atmosféricas: plan de estudios 2020</em>. <a href="https://uv.mx/instru/files/2022/04/Plan-de-estudios-Ciencias-Atmosféricas-2020-Para-página.pdf">https://uv.mx/instru/files/2022/04/Plan-de-estudios-Ciencias-Atmosféricas-2020-Para-página.pdf</a></p>
 <p>Universidad Veracruzana. (2026a). <em>Maestría en Ciencias de la Tierra: fundamentos del programa</em>. <a href="https://www.uv.mx/mct/plan-de-estudios/fundamentos-del-programa/">https://www.uv.mx/mct/plan-de-estudios/fundamentos-del-programa/</a></p>
 <p>Universidad Veracruzana. (2026b). <em>Maestría en Ciencias de la Tierra: plan de estudios</em>. <a href="https://www.uv.mx/mct/plan-de-estudios/plan-de-estudios/">https://www.uv.mx/mct/plan-de-estudios/plan-de-estudios/</a></p>
-<h2 id="como-citar">CÓMO CITAR</h2>
-<p>Fernández González, K. (2026). <em>¿Qué se enseña bajo el nombre de Ciencias de la Tierra? Inventario de los programas denominados «Ciencias de la Tierra» y «Geociencias» en México</em> (Nota Técnica OMCT n.º 01, versión preliminar 0.3) [Nota técnica]. Observatorio Mexicano de Ciencias de la Tierra. <a href="https://doi.org/10.5281/zenodo.24797972">https://doi.org/10.5281/zenodo.24797972</a></p>
-<div class="nt-tw"><table>
-<thead>
-<tr>
-<th>Campo</th>
-<th>Contenido</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Serie y número</td>
-<td>Notas Técnicas OMCT, NT-01</td>
-</tr>
-<tr>
-<td>Tipo</td>
-<td>De compilación</td>
-</tr>
-<tr>
-<td>Versión y fecha</td>
-<td>v0.3, versión preliminar del 4 de diciembre de 2026</td>
-</tr>
-<tr>
-<td>Esferas</td>
-<td>Todas (geósfera, atmósfera, hidrósfera, criósfera, biósfera, componente social)</td>
-</tr>
-<tr>
-<td>Revisión</td>
-<td>Revisión externa pendiente</td>
-</tr>
-<tr>
-<td>Licencia</td>
-<td>CC BY 4.0</td>
-</tr>
-<tr>
-<td>DOI de la nota</td>
-<td>10.5281/zenodo.24797972</td>
-</tr>
-<tr>
-<td>Datos asociados</td>
-<td>Inventario de programas, producto Base de datos (DOI por asignar)</td>
-</tr>
-<tr>
-<td>Correspondencia</td>
-<td>Katia Fernández González, katia.fergon@outlook.es</td>
-</tr>
-</tbody>
-</table></div>
+</details>
 <h2 id="autoria-y-declaracion-de-ia">AUTORÍA Y DECLARACIÓN DE IA</h2>
 <p><strong>Contribuciones (CRediT).</strong> Katia Fernández González: conceptualización, metodología, investigación, curaduría de datos, análisis formal, visualización, redacción del borrador original, y redacción, revisión y edición.</p>
 <p><strong>Conflicto de intereses.</strong> La autora declara no tener conflictos de intereses.</p>
-<p><strong>Uso de herramientas de IA.</strong> En la preparación de esta nota se usó Claude (Anthropic) como apoyo para la recopilación: localizar y leer las páginas de los programas, extraer sus asignaturas y orientaciones, y proponer una primera codificación por esferas y un borrador del texto. La autora verificó cada fuente, cada codificación de la Tabla 1 y cada referencia, y es responsable de todo el contenido.</p>
+<p><strong>Uso de herramientas de IA.</strong> En la preparación de esta nota se usó Claude (Anthropic) como apoyo para la recopilación: localizar y leer las páginas de los programas, extraer sus asignaturas y orientaciones, y proponer una primera codificación por esferas. La autora verificó cada fuente, cada codificación de la Tabla 1 y cada referencia, y es responsable de todo el contenido.</p>
 </article></div></div>
 </main>
 
@@ -759,5 +757,15 @@
 <div class="toast" id="toast" hidden></div>
 <script data-goatcounter="https://omct-open.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="main.js?v=20"></script>
+<script>
+(function(){
+  document.querySelectorAll('.nt-open').forEach(function(b){b.addEventListener('click',function(){var d=document.getElementById(b.dataset.dlg);if(d&&d.showModal)d.showModal();});});
+  document.querySelectorAll('dialog.nt-dlg').forEach(function(d){d.querySelector('.nt-close').addEventListener('click',function(){d.close();});d.addEventListener('click',function(e){if(e.target===d)d.close();});});
+  function openRefs(){if(location.hash==='#referencias'){var r=document.getElementById('referencias');if(r)r.open=true;}}
+  window.addEventListener('hashchange',openRefs);openRefs();
+  var c=document.querySelector('.nt-copy');
+  if(c)c.addEventListener('click',function(){var t=document.querySelector('.nt-cite-ref').innerText;if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){c.textContent='Cita copiada';setTimeout(function(){c.textContent='Copiar cita';},2000);});}});
+})();
+</script>
 </body>
 </html>

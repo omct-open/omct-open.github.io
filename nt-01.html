@@ -96,6 +96,19 @@ dialog.nt-dlg::backdrop{background:rgba(12,25,58,.5)}
 .nt-refs[open]>summary{margin-bottom:1rem}
 .nt-refs p{font-size:.86rem;text-align:left;padding-left:1.6em;text-indent:-1.6em;margin-bottom:.6rem}
 .nt-refs p:first-of-type{padding-left:0;text-indent:0}
+
+.nt-abs{background:var(--blue-soft);border-radius:12px;padding:1.6rem 2rem 1.2rem;margin:1.5rem 0 2.4rem;border-top:4px solid #4167BC;gap:0}
+.nt-abs>section{padding:0 2rem}
+.nt-abs>section:first-child{padding-left:0;border-right:1px solid rgba(65,103,188,.28)}
+.nt-abs>section:last-child{padding-right:0}
+.nt-abs h2{border-top:0;padding-top:0;margin:0 0 .8rem;font:500 .78rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:.5rem}
+.nt-abs h2::before{content:"";width:.55rem;height:.55rem;border-radius:2px;background:#4167BC;flex:none}
+.nt-abs p:last-child{margin-bottom:0;padding-top:.7rem;border-top:1px solid rgba(65,103,188,.28)}
+@media (max-width:860px){.nt-abs{padding:1.3rem 1.2rem}.nt-abs>section,.nt-abs>section:first-child,.nt-abs>section:last-child{padding:0;border-right:0}.nt-abs>section+section{margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid rgba(65,103,188,.28)}}
+.nt-decl{margin-top:2.6rem;background:var(--surface);border:1px solid var(--line);border-top:4px solid #41B79D;border-radius:12px;padding:1.4rem 1.6rem .6rem}
+.nt-decl h2{border-top:0;padding-top:0;margin:0 0 1rem;font:500 .78rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.5rem}
+.nt-decl h2::before{content:"";width:.55rem;height:.55rem;border-radius:2px;background:#41B79D;flex:none}
+.nt-decl p{font-size:.9rem;text-align:left;padding-left:.9rem;border-left:2px solid var(--line)}
 </style>
 </head>
 <body data-page="productos" class="nt-page">
@@ -728,10 +741,12 @@ dialog.nt-dlg::backdrop{background:rgba(12,25,58,.5)}
 <p>Universidad Veracruzana. (2026a). <em>Maestría en Ciencias de la Tierra: fundamentos del programa</em>. <a href="https://www.uv.mx/mct/plan-de-estudios/fundamentos-del-programa/">https://www.uv.mx/mct/plan-de-estudios/fundamentos-del-programa/</a></p>
 <p>Universidad Veracruzana. (2026b). <em>Maestría en Ciencias de la Tierra: plan de estudios</em>. <a href="https://www.uv.mx/mct/plan-de-estudios/plan-de-estudios/">https://www.uv.mx/mct/plan-de-estudios/plan-de-estudios/</a></p>
 </details>
+<section class="nt-decl">
 <h2 id="autoria-y-declaracion-de-ia">AUTORÍA Y DECLARACIÓN DE IA</h2>
 <p><strong>Contribuciones (CRediT).</strong> Katia Fernández González: conceptualización, metodología, investigación, curaduría de datos, análisis formal, visualización, redacción del borrador original, y redacción, revisión y edición.</p>
 <p><strong>Conflicto de intereses.</strong> La autora declara no tener conflictos de intereses.</p>
 <p><strong>Uso de herramientas de IA.</strong> En la preparación de esta nota se usó Claude (Anthropic) como apoyo para la recopilación: localizar y leer las páginas de los programas, extraer sus asignaturas y orientaciones, y proponer una primera codificación por esferas. La autora verificó cada fuente, cada codificación de la Tabla 1 y cada referencia, y es responsable de todo el contenido.</p>
+</section>
 </article></div></div>
 </main>
 

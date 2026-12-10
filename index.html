@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desbloquea el Observatorio · OMCT</title>
+<meta name="description" content="El Observatorio Mexicano de Ciencias de la Tierra está cerrado y tiene cuatro cerraduras. Resuelve los retos y entra antes que nadie. Abrimos el 1 de enero de 2027.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Desbloquea el Observatorio · OMCT">
+<meta property="og:description" content="Cuatro cerraduras, cuatro retos de Ciencias de la Tierra. El observatorio abre el 1 de enero de 2027.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:image" content="https://omct-open.github.io/omct-isotipo-512.png">
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="cerraduras.css?v=1">
+</head>
+<body>
+
+<div class="proto"><div class="wrap"><span>OBSERVATORIO CERRADO · abre el 1 de enero de 2027</span></div></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="omct-imagotipo.svg" alt="OMCT" width="160" height="37"><small>Observatorio Mexicano de Ciencias de la Tierra</small>
+    </a>
+    <span class="tag-juego">Desbloquea el Observatorio</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas id="curvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="eyebrow">Desbloquea el Observatorio</span>
+      <h1>El observatorio está cerrado. <em>Tiene cuatro cerraduras.</em></h1>
+      <p class="lead">Cada cuatro días se abre un reto de Ciencias de la Tierra sobre México. Resuélvelo, guarda tu fragmento de la llave y junta los cuatro para entrar antes que nadie. El 1 de enero abrimos para todas las personas.</p>
+      <p class="reloj-lbl">Faltan para la apertura</p>
+      <div class="reloj" role="timer" aria-live="off" aria-label="Cuenta regresiva para el 1 de enero de 2027">
+        <div><b id="cd-d">--</b><small>días</small></div>
+        <div><b id="cd-h">--</b><small>horas</small></div>
+        <div><b id="cd-m">--</b><small>min</small></div>
+        <div><b id="cd-s">--</b><small>seg</small></div>
+      </div>
+      <p class="proxima" id="proxima">Cargando el tablero…</p>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="t-tablero">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Tablero</span>
+        <h2 id="t-tablero">Las cuatro cerraduras</h2>
+        <p>Cada cerradura se abre con una palabra que descubres al resolver el reto. Puedes resolverlas a tu ritmo: todas quedan abiertas hasta el 31 de diciembre.</p>
+      </div>
+      <div class="tablero" id="tablero">
+        <noscript><p>Para jugar necesitas activar JavaScript en tu navegador.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="t-llavero">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Tu llavero · <span id="llavero-resumen">0 de 4 fragmentos</span></span>
+        <h2 id="t-llavero">Fragmentos de la llave</h2>
+      </div>
+      <div class="llavero" aria-label="Fragmentos obtenidos">
+        <span data-slot="1">?</span><span data-slot="2">?</span><span data-slot="3">?</span><span data-slot="4">?</span>
+      </div>
+      <p class="llavero-nota">Tus fragmentos se guardan solo en este navegador. Anótalos también en papel: si cambias de celular o borras el historial, los necesitarás para la cerradura final.</p>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="t-como">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Cómo se juega</span><h2 id="t-como">Observar, deducir, abrir</h2></div>
+      <ol class="pasos">
+        <li><b>Entra al reto</b><p>Cuando una cerradura esté disponible, ábrela desde el tablero. Cada reto usa datos y fenómenos reales de México.</p></li>
+        <li><b>Resuélvelo</b><p>Hay una ruta básica, pensada para cualquier persona desde el celular, y un reto experto opcional.</p></li>
+        <li><b>Junta la llave</b><p>Cada cerradura te da un fragmento. La cuarta los necesita todos para abrir la Sala de fundadores.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="t-calendario">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Calendario</span>
+        <h2 id="t-calendario">Cuándo abre cada cerradura</h2>
+        <p>Horas en todo el país. Las etapas 1 a 3 no son una carrera: puedes resolverlas cuando quieras.</p>
+      </div>
+      <div class="scroll">
+        <table class="tabla">
+          <thead><tr><th>Cerradura</th><th>Centro</th><th>Quintana Roo</th><th>Pacífico*</th><th>Baja California</th></tr></thead>
+          <tbody>
+            <tr><td>01 · Los cuatro extremos · mar 15 dic</td><td>20:00</td><td>21:00</td><td>19:00</td><td>18:00</td></tr>
+            <tr><td>02 · Ojos en órbita · sáb 19 dic</td><td>20:00</td><td>21:00</td><td>19:00</td><td>18:00</td></tr>
+            <tr><td>03 · El último refugio · mié 23 dic</td><td>20:00</td><td>21:00</td><td>19:00</td><td>18:00</td></tr>
+            <tr><td>04 · La llave · dom 27 dic</td><td>12:00</td><td>13:00</td><td>11:00</td><td>10:00</td></tr>
+            <tr><td><b>Apertura del observatorio · vie 1 ene</b></td><td>00:00</td><td>01:00</td><td>23:00 (31 dic)</td><td>22:00 (31 dic)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="llavero-nota">* Pacífico: Sonora, Sinaloa, Nayarit (excepto Bahía de Banderas) y Baja California Sur.</p>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="t-premios">
+    <div class="wrap premios">
+      <div>
+        <div class="head"><span class="eyebrow">Reconocimientos</span><h2 id="t-premios">Observadoras y observadores fundadores</h2></div>
+        <ul>
+          <li>Quien abra las cuatro cerraduras recibe el certificado <i>Observador/a fundador/a</i> y entra a la Sala de fundadores.</li>
+          <li>Habrá <b>cuatro premios, uno por región del país</b>, para las primeras respuestas correctas y bien justificadas de la cerradura final.</li>
+          <li>La cerradura final abre en domingo a mediodía, para que la hora sea justa en todo México.</li>
+        </ul>
+      </div>
+      <div class="aviso">
+        <b>Bases del concurso:</b> se publican aquí antes de que abra la primera cerradura. Participar es gratis y no necesitas compartir, etiquetar ni seguir ninguna cuenta.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 Observatorio Mexicano de Ciencias de la Tierra · Contacto: <a href="mailto:omct.contacto@gmail.com">omct.contacto@gmail.com</a></p>
+    <p>Este sitio cuenta visitas con GoatCounter, sin cookies.</p>
+  </div>
+</footer>
+
+<script>
+/* Curvas de nivel de fondo (estáticas) */
+(function(){
+  var cv=document.getElementById("curvas"); if(!cv||!cv.getContext) return;
+  function dibujar(){
+    var r=window.devicePixelRatio||1, w=cv.clientWidth, h=cv.clientHeight;
+    cv.width=w*r; cv.height=h*r; var x=cv.getContext("2d"); x.scale(r,r);
+    var col=getComputedStyle(document.documentElement).getPropertyValue("--contour")||"rgba(65,103,188,.16)";
+    x.strokeStyle=col; x.lineWidth=1;
+    var cx=w*0.82, cy=h*0.35;
+    for(var k=1;k<=16;k++){
+      x.beginPath();
+      for(var a=0;a<=Math.PI*2+0.05;a+=0.05){
+        var rr=k*26*(1+0.18*Math.sin(3*a+k*0.4)+0.08*Math.cos(5*a-k*0.3));
+        var px=cx+rr*Math.cos(a)*1.25, py=cy+rr*Math.sin(a);
+        a===0?x.moveTo(px,py):x.lineTo(px,py);
+      }
+      x.stroke();
+    }
+  }
+  dibujar(); addEventListener("resize",dibujar);
+})();
+</script>
+<script src="etapas.js?v=1"></script>
+<script src="cerraduras.js?v=1"></script>
+<script data-goatcounter="https://omct-open.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

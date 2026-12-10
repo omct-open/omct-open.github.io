@@ -124,3 +124,98 @@ footer.site p{margin:0}
   .llavero span[data-slot]{min-width:0;flex:1 1 0;padding:.6rem .3rem;font-size:1rem}
   .tabla{font-size:.8rem}.tabla th,.tabla td{padding:.45rem .35rem}
 }
+
+/* ===== v2: ilustración, íconos, movimiento y redes ===== */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero-txt{display:grid;gap:1.1rem}
+.hero-bajo{display:grid;gap:.6rem}
+.hero-ilu{position:relative}
+.observa{width:100%;height:auto;display:block;max-width:30rem;margin-inline:auto;overflow:visible}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-ilu{order:-1;max-width:17rem;margin-inline:auto;width:100%}
+}
+.orbita{stroke:var(--line)}
+.estrellas circle{animation:titila 3.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes titila{50%{opacity:.2}}
+.luz{animation:luz 4s ease-in-out infinite}
+@keyframes luz{50%{opacity:.35}}
+.candado-g{transform-box:fill-box;transform-origin:50% 0;animation:mece 5s ease-in-out infinite}
+@keyframes mece{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-7deg)}82%{transform:rotate(5deg)}88%{transform:rotate(-2deg)}}
+.ins circle{fill:var(--surface);stroke:var(--c);stroke-width:2}
+.ins path{stroke:var(--c)}
+.ins rect{fill:var(--c)}
+.ins text{fill:var(--muted)}
+.ins{animation:pulso 3.6s ease-in-out infinite;animation-delay:var(--d)}
+.ins circle{transform-box:fill-box;transform-origin:center}
+@keyframes pulso{0%,60%,100%{opacity:1}30%{opacity:.55}}
+
+.cerradura{transition:transform .25s ease, box-shadow .25s ease, border-color .25s}
+.cerradura:hover{transform:translateY(-3px);box-shadow:0 10px 26px -14px rgba(12,25,58,.35)}
+.cerradura .candado{transition:transform .3s}
+.cerradura.cerrada:hover .candado{animation:sacude .5s ease}
+@keyframes sacude{25%{transform:rotate(-9deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}
+.c-dibujo{display:flex;align-items:center;justify-content:center;height:5.2rem;margin:.2rem 0 .4rem;border-radius:10px;background:color-mix(in srgb,var(--c) 9%,transparent);color:var(--c)}
+.c-ic{width:3rem;height:3rem}
+.cerradura.cerrada .c-dibujo{filter:saturate(.75)}
+
+.dos-col{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+@media (max-width:760px){.dos-col{grid-template-columns:1fr}}
+.llave-ilu{margin:0;display:grid;gap:.4rem;justify-items:center}
+.llave-ilu svg{width:100%;max-width:24rem;height:auto}
+.llave-ilu figcaption{font-size:.85rem;color:var(--muted)}
+.pieza{fill:transparent;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4;transition:fill .6s ease,stroke .6s ease}
+.pieza.lleno{fill:var(--pc);stroke:var(--pc);stroke-dasharray:none}
+
+.paso-ic{width:2.4rem;height:2.4rem;color:var(--blue);display:block;margin-bottom:.5rem}
+.pasos li:nth-child(2) .paso-ic{color:var(--teal)}
+.pasos li:nth-child(3) .paso-ic{color:var(--ochre)}
+
+.aviso{display:grid;gap:.4rem}
+.medalla{width:3.2rem;height:3.2rem}
+
+.redes-band{background:linear-gradient(135deg,var(--blue-soft),var(--teal-soft))}
+.redes{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem;align-items:center}
+.redes h2{margin:.4rem 0 .6rem}
+.redes p{margin:0;color:var(--muted);max-width:36rem}
+@media (max-width:760px){.redes{grid-template-columns:1fr}}
+.redes-btns{display:grid;gap:.8rem}
+.red{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.red:hover{transform:translateX(4px);border-color:var(--blue)}
+.red svg{width:2.2rem;height:2.2rem;flex:none;color:var(--blue)}
+.red span{display:grid;line-height:1.3}
+.red small{color:var(--muted);font-size:.8rem}
+.pie-redes{display:flex;gap:.7rem}
+.pie-redes a{color:var(--muted)}
+.pie-redes a:hover{color:var(--blue)}
+.pie-redes svg{width:1.5rem;height:1.5rem;display:block}
+
+/* Movimiento (solo con html.anim: JS activo y sin «reducir movimiento»), igual que el sitio del OMCT */
+.split .w{display:inline-block}
+.anim .split .w{opacity:0;transform:translateY(.45em);transition:opacity .55s ease calc(var(--i)*55ms),transform .75s cubic-bezier(.2,.75,.15,1) calc(var(--i)*55ms)}
+.anim .split.in .w{opacity:1;transform:none}
+.anim .eyebrow.tw{clip-path:inset(0 100% 0 0)}
+.anim .eyebrow.tw.in{animation:tw calc(var(--c)*26ms + 240ms) steps(var(--c),end) forwards}
+@keyframes tw{to{clip-path:inset(0 0 0 0)}}
+.anim .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease calc(var(--d,0)*90ms),transform .75s cubic-bezier(.2,.7,.2,1) calc(var(--d,0)*90ms)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .hero .lead,.anim .hero .hero-bajo{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.anim .hero .lead{animation-delay:.55s}.anim .hero .hero-bajo{animation-delay:.75s}
+.anim .hero-ilu{animation:aparece 1.2s cubic-bezier(.2,.7,.2,1) .3s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes aparece{from{opacity:0;transform:scale(.94) rotate(-4deg)}}
+/* Tarjetas del tablero: entrada escalonada con animación (no choca con el efecto al pasar el cursor) */
+.anim .cerradura.rv{transform:none;transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.anim .cerradura.rv:not(.in){opacity:0}
+.anim .cerradura.rv.in{opacity:1;animation:up .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d)*90ms)}
+.anim .cerradura.rv.in:hover{transform:translateY(-3px)}
+.eyebrow{display:inline-block}
+.redes .eyebrow{display:block;width:max-content}
+.hero canvas{opacity:.8}
+@media (max-width:480px){
+  .cerradura{grid-template-columns:auto 1fr;column-gap:.9rem;align-items:center}
+  .cerradura .c-top{grid-column:1/-1}
+  .cerradura .c-dibujo{grid-row:span 3;width:4.2rem;height:4.2rem;margin:0}
+  .cerradura .c-ic{width:2.4rem;height:2.4rem}
+  .cerradura .btn{grid-column:1/-1}
+}

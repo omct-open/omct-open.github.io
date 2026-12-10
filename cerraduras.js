@@ -125,6 +125,17 @@
       '<circle cx="26" cy="34" r="4" fill="#fff"/><rect x="24.5" y="35" width="3" height="8" rx="1.5" fill="#fff"/></svg>';
   }
 
+  /* Íconos clave de cada reto (trazo, 24 × 24) */
+  var ICONOS = {
+    1: '<circle cx="12" cy="12" r="9"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/><path d="M15.2 8.8 13.2 13.2 8.8 15.2 10.8 10.8z"/>',
+    2: '<rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1" transform="rotate(45 12 12)"/><path d="M9.6 9.6 7 7M14.4 14.4 17 17"/><path d="M3.5 6.5 6.5 3.5 9 6 6 9zM15 18l3-3 2.5 2.5-3 3z"/><path d="M16.5 3.6a4.2 4.2 0 0 1 3.9 3.9M16.2 6.3a1.8 1.8 0 0 1 1.5 1.5"/>',
+    3: '<path d="M12 13.2c-3.8 0-5.8-2.8-5.8-7.6 3.8 0 5.8 2.4 5.8 5.8 0-3.4 2-5.8 5.8-5.8 0 4.8-2 7.6-5.8 7.6z"/><path d="M2.5 17.2c2 0 2-1.4 4.4-1.4s2.4 1.4 4.6 1.4 2.4-1.4 4.6-1.4 2.4 1.4 5.4 1.4"/><path d="M2.5 20.6c2 0 2-1.4 4.4-1.4s2.4 1.4 4.6 1.4 2.4-1.4 4.6-1.4 2.4 1.4 5.4 1.4"/>',
+    4: '<path d="M2 12h3.5l2-4.5 3 10 3.2-14 2.6 10.5 1.6-2H22"/>'
+  };
+  function icono(n) {
+    return '<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (ICONOS[n] || "") + '</svg>';
+  }
+
   function pintarTablero() {
     var cfg = window.OMCT_ETAPAS; if (!cfg) return;
     var cont = document.getElementById("tablero"); if (!cont) return;
@@ -134,7 +145,9 @@
       var resuelta = !!ll[e.n];
       var abierta = e.publicada;
       var art = document.createElement("article");
-      art.className = "cerradura " + (resuelta ? "resuelta" : abierta ? "abierta" : "cerrada");
+      art.className = "cerradura rv " + (resuelta ? "resuelta" : abierta ? "abierta" : "cerrada");
+      art.style.setProperty("--d", e.n - 1);
+      if (cont.dataset.pintado) art.classList.add("in");
       art.style.setProperty("--c", e.color);
       var estado, accion = "";
       if (resuelta) { estado = "Abierta por ti"; accion = '<a class="btn ghost" href="' + e.pagina + '">Ver de nuevo</a>'; }
@@ -143,11 +156,19 @@
       else { estado = "Abre el " + fechaCentro(e.abre); }
       art.innerHTML =
         '<div class="c-top">' + candadoSVG(resuelta, e.color) + '<span class="c-num">0' + e.n + '</span></div>' +
+        '<div class="c-dibujo">' + icono(e.n) + '</div>' +
         '<p class="c-tema">' + e.tema + '</p>' +
         '<h3>' + e.titulo + '</h3>' +
         '<p class="c-estado">' + estado + '</p>' + accion;
       cont.appendChild(art);
     });
+    /* aparición escalonada al primer pintado; después, sin animación */
+    if (!cont.dataset.pintado) {
+      cont.dataset.pintado = "1";
+      var cards = cont.querySelectorAll(".cerradura");
+      if (!document.documentElement.classList.contains("anim") || !("IntersectionObserver" in window)) cards.forEach(function (c) { c.classList.add("in"); });
+      else { var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { cards.forEach(function (c) { c.classList.add("in"); }); io.disconnect(); } }); }); io.observe(cont); }
+    }
 
     var slots = document.querySelectorAll("[data-slot]");
     var completos = 0;

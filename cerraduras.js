@@ -211,3 +211,19 @@
     document.querySelectorAll("form[data-cerradura]").forEach(conectarFormulario);
   });
 })();
+
+/* Copiar los fragmentos al portapapeles */
+document.addEventListener("DOMContentLoaded", function () {
+  var b = document.getElementById("copiar-frag"); if (!b) return;
+  var aviso = document.getElementById("copiado");
+  b.addEventListener("click", function () {
+    var ll = window.OMCT_Cerradura.leerLlavero();
+    var n = Object.keys(ll).length;
+    var txt = "OMCT · Desbloquea el Observatorio · Mis fragmentos\n" +
+      [1, 2, 3, 4].map(function (i) { return "Cerradura 0" + i + ": " + (ll[i] || "pendiente"); }).join("\n") +
+      "\nhttps://omct-open.github.io";
+    var listo = function () { aviso.textContent = n ? "Copiado. Pégalo en tus notas o mándatelo por mensaje." : "Aún no tienes fragmentos; copiamos la lista vacía para que la completes."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(listo, function () { aviso.textContent = txt; });
+    else aviso.textContent = txt;
+  });
+});

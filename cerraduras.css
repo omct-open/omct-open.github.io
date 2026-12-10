@@ -219,3 +219,51 @@ footer.site p{margin:0}
   .cerradura .c-ic{width:2.4rem;height:2.4rem}
   .cerradura .btn{grid-column:1/-1}
 }
+
+/* ===== v3 ===== */
+header.site{position:relative}
+header.site::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,#4167BC 0 20%,#40ADB8 20% 40%,#7F7BD0 40% 60%,#C16210 60% 80%,#41B79D 80% 100%)}
+.puntos circle{fill:#fff;animation:titila 3.2s ease-in-out infinite;animation-delay:var(--d)}
+.sello{transform-origin:230px 230px;animation:gira 60s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+.guarda{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:14px;padding:1.3rem 1.3rem 1.1rem;display:grid;gap:.6rem;align-content:start}
+.guarda h3{font-size:1.35rem}
+.guarda p{margin:0;color:var(--muted);font-size:.95rem}
+.guarda-lista{list-style:none;margin:.2rem 0;padding:0;display:grid;gap:.6rem}
+.guarda-lista li{display:flex;gap:.7rem;align-items:flex-start;font-size:.93rem}
+.guarda-lista svg{width:1.5rem;height:1.5rem;flex:none;color:var(--blue);margin-top:.1rem}
+.copiado{font-size:.85rem!important;color:var(--teal)!important;white-space:pre-line}
+
+.descubre{background:var(--surface)}
+.desc-lead{font-size:1.1rem;margin:0 0 .8rem}
+.desc-txt{color:var(--muted);margin:0 0 .8rem}
+.sellos{list-style:none;padding:0;margin:0 0 1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.sellos li{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.04em;padding:.35rem .7rem;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.sellos li:nth-child(2){background:var(--teal-soft);color:var(--teal)}
+.sellos li:nth-child(3){background:var(--ochre-soft);color:var(--ochre)}
+.esf-titulo{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem}
+.esferas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media (max-width:480px){.esferas{grid-template-columns:1fr}}
+.esf{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;display:grid;gap:.2rem;transition:border-color .25s,transform .25s}
+.esf:hover{border-color:var(--c);transform:translateY(-2px)}
+.esf b{font-family:var(--f-display);font-weight:500;font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
+.esf small{color:var(--muted);font-size:.82rem;line-height:1.4}
+.esf-punto{display:block;width:1.6rem;height:.35rem;border-radius:999px;background:var(--c)}
+
+/* Pie de página como el del sitio del OMCT */
+footer.site{position:relative;background:var(--ink);color:var(--bg);border-top:0;padding:0;font-size:1rem}
+@media (prefers-color-scheme: dark){footer.site{background:#060B16;color:#E6ECF5}}
+footer.site::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#4167BC 0 20%,#40ADB8 20% 40%,#7F7BD0 40% 60%,#C16210 60% 80%,#41B79D 80% 100%)}
+footer.site .wrap{padding-block:3rem 2rem;display:grid;gap:2rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:2rem}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+footer.site h4{font:500 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .75rem;opacity:.7}
+footer.site a{color:inherit;text-decoration:none;opacity:.85;display:block;padding:.15rem 0;font-size:.92rem;overflow-wrap:anywhere}
+footer.site a:hover{opacity:1;text-decoration:underline}
+footer.site p{opacity:.8;font-size:.9rem;margin:0}
+.foot-brand{display:flex;align-items:center;gap:.6rem}
+.foot-brand img{width:2.5rem;height:2.5rem}
+.foot-brand b{font-family:"Times New Roman",Times,var(--f-display);font-size:1.6rem;color:inherit;letter-spacing:.02em}
+.legalline{border-top:1px solid rgba(127,140,160,.35);padding-top:1rem;font-size:.85rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer.site .foot-brand,footer.site .foot-brand b{color:#F3F6F8}

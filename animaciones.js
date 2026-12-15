@@ -65,6 +65,27 @@
   document.querySelectorAll(".split").forEach(split);
   document.querySelectorAll(".eyebrow.tw").forEach(function (e) { e.style.setProperty("--c", e.textContent.length); });
 
+  /* Notas a mano retiradas */
+  false && (function () {
+    document.querySelectorAll(".band:not(.descubre) .head h2, .base h2").forEach(function (h) {
+      if (h.querySelector(".gar")) return;
+      h.classList.add("con-gar");
+      h.insertAdjacentHTML("beforeend", '<svg class="gar rv" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9C45 3 85 12 125 7S178 4 197 8"/></svg>');
+    });
+    function nota(sitio, txt, cls) {
+      sitio.insertAdjacentHTML("beforeend", '<div class="nota-v ' + cls + ' rv" aria-hidden="true"><span class="nv-txt"></span>' +
+        '<svg class="nv-flecha" viewBox="0 0 90 70"><path pathLength="1" d="M6 6C40 2 70 20 78 60"/><path pathLength="1" d="M66 52L78 60L84 47" style="animation-delay:1.8s"/></svg></div>');
+      sitio.lastElementChild.querySelector(".nv-txt").textContent = txt;
+    }
+    var NOTAS = { "1": "primera cerradura", "2": "ve más allá de lo visible", "3": "cada decisión cuenta", "4": "la última pieza" };
+    var prog = document.querySelector(".reto-prog[data-n]");
+    var txt = prog ? NOTAS[prog.getAttribute("data-n")] : (document.querySelector(".bases") ? "léelas antes de jugar" : null);
+    var sitio = document.querySelector(".reto-hero .wrap");
+    if (txt && sitio) nota(sitio, txt, "nv-reto");
+    var ilu = document.querySelector(".hero-ilu");
+    if (ilu) nota(ilu, "4 cerraduras, 1 llave", "nv-hero");
+  })();
+
   var marcar = function (el) { el.classList.add("in"); };
   if (reduce || !("IntersectionObserver" in window)) {
     document.querySelectorAll(".split,.rv,.tw").forEach(marcar);

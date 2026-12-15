@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bases del concurso · Desbloquea el Observatorio · OMCT</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Bases del concurso Desbloquea el Observatorio del OMCT: quién participa, cómo se registra, regiones, cómo se elige a quien gana y uso de datos.">
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="cerraduras.css?v=4">
+<link rel="stylesheet" href="retos.css?v=3">
+<style>
+.bases .wrap{max-width:46rem}
+.indice-bases{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.indice-bases ol{margin:.4rem 0 0;padding-left:1.3rem;columns:2;column-gap:1.5rem;font-size:.92rem}
+@media (max-width:560px){.indice-bases ol{columns:1}}
+.indice-bases li{margin-bottom:.25rem}
+.indice-bases a{text-decoration:none}
+.indice-bases a:hover{text-decoration:underline}
+.base{display:grid;gap:.6rem;scroll-margin-top:1rem}
+.base h2{font-size:1.45rem;display:flex;gap:.6rem;align-items:baseline}
+.base h2 .n{font-family:var(--f-mono);font-size:.85rem;color:var(--ochre)}
+.base p,.base ul,.base ol{margin:0}
+.base ul,.base ol{padding-left:1.2rem;display:grid;gap:.35rem}
+.pendiente-b{font-family:var(--f-mono);font-size:.85rem;color:var(--ochre);background:var(--ochre-soft);border-radius:8px;padding:.5rem .7rem}
+.regiones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+@media (max-width:560px){.regiones{grid-template-columns:1fr}}
+.region{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--rc);border-radius:12px;padding:.8rem .9rem;display:grid;gap:.3rem}
+.region b{font-family:var(--f-display);font-weight:500;font-size:1.15rem}
+.region small{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.region p{font-size:.88rem;color:var(--muted)}
+.destacado{background:var(--blue-soft);border-radius:12px;padding:.8rem 1rem}
+.pasos-b{counter-reset:pb;list-style:none;padding:0!important}
+.pasos-b li{counter-increment:pb;display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start}
+.pasos-b li::before{content:counter(pb);display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--f-mono);font-size:.8rem}
+.premio-lista{list-style:none;padding:0!important;display:flex!important;flex-wrap:wrap;gap:.5rem}
+.premio-lista li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:10px;padding:.5rem .8rem;font-size:.92rem}
+.fecha-act{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.base:nth-of-type(4n+1){--bc:#4167BC}.base:nth-of-type(4n+2){--bc:#2E8F7A}.base:nth-of-type(4n+3){--bc:#C16210}.base:nth-of-type(4n){--bc:#2B8A94}
+.b-ic{flex:none;align-self:center;width:2.4rem;height:2.4rem;padding:.45rem;border-radius:10px;color:var(--bc);background:color-mix(in srgb,var(--bc) 12%,transparent)}
+.anim .base .b-ic *{stroke-dasharray:1;stroke-dashoffset:1}
+.anim .base.in .b-ic *{animation:dibuja 1.1s cubic-bezier(.4,0,.2,1) .25s forwards}
+.anim .base.in .b-ic{animation:b-latido 5s ease-in-out 1.6s infinite}
+@keyframes b-latido{0%,80%,100%{transform:none}86%{transform:translateY(-3px) rotate(-6deg)}92%{transform:rotate(3deg)}}
+.anim .base.in :is(ul,ol,.regiones) > *{animation:up .6s cubic-bezier(.2,.7,.2,1) .3s both}
+.anim .base.in :is(ul,ol,.regiones) > :nth-child(2){animation-delay:.4s}
+.anim .base.in :is(ul,ol,.regiones) > :nth-child(3){animation-delay:.5s}
+.anim .base.in :is(ul,ol,.regiones) > :nth-child(4){animation-delay:.6s}
+.anim .base.in :is(ul,ol,.regiones) > :nth-child(5){animation-delay:.7s}
+.premio-lista li{display:flex;align-items:center;gap:.45rem}
+.pr-ic{width:1.15rem;height:1.15rem;flex:none;color:var(--ochre)}
+.region{transition:transform .25s,box-shadow .25s}
+.region:hover{transform:translateY(-3px);box-shadow:0 10px 24px -16px var(--rc)}
+</style>
+</head>
+<body style="--c:#A54402">
+<div class="proto"><div class="wrap"><span>OBSERVATORIO CERRADO · abre el 1 de enero de 2027</span></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="omct-imagotipo.svg" alt="OMCT" width="160" height="37"><small>Observatorio Mexicano de Ciencias de la Tierra</small></a>
+  <a class="tag-juego" href="index.html">← Tablero</a>
+</div></header>
+
+<main class="etapa bases">
+  <section class="reto-hero">
+    <canvas id="red-fondo" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="reto-txt">
+        <span class="eyebrow tw">Desbloquea el Observatorio</span>
+        <h1 class="split">Bases del concurso</h1>
+        <p class="lead">Las reglas para participar por los cuatro premios regionales. Participar es gratis y no necesitas compartir, etiquetar ni seguir ninguna cuenta.</p>
+        <p class="fecha-act">Versión 1.0 · diciembre de 2026</p>
+      </div>
+      <div class="reto-emblema" aria-hidden="true"><svg viewBox="0 0 160 160">
+        <g class="em-giro"><circle cx="80" cy="80" r="74" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 7"/></g>
+        <rect x="38" y="26" width="76" height="100" rx="8" style="fill:var(--surface)" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M52 48h48M52 62h48M52 76h34M52 90h40" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+        <g class="em-nada" style="transform-origin:112px 112px">
+          <path d="M100 118l-8 26 12-6 8 10 4-26zM124 118l8 26-12-6-8 10-4-26z" fill="#C16210"/>
+          <circle cx="112" cy="110" r="20" fill="#4167BC"/><circle cx="112" cy="110" r="14" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+          <path d="M105 110l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="indice-bases" aria-labelledby="t-indice">
+      <b id="t-indice">Contenido</b>
+      <ol>
+        <li><a href="#b-organiza">Quién organiza</a></li>
+        <li><a href="#b-participa">Quién puede participar</a></li>
+        <li><a href="#b-fechas">Fechas</a></li>
+        <li><a href="#b-como">Cómo participar</a></li>
+        <li><a href="#b-regiones">Regiones</a></li>
+        <li><a href="#b-premios">Premios</a></li>
+        <li><a href="#b-eleccion">Cómo se elige a quien gana</a></li>
+        <li><a href="#b-ganadores">Aviso y entrega</a></li>
+        <li><a href="#b-menores">Menores de edad</a></li>
+        <li><a href="#b-juego">Juego limpio</a></li>
+        <li><a href="#b-datos">Tus datos</a></li>
+        <li><a href="#b-cambios">Cambios y dudas</a></li>
+      </ol>
+    </nav>
+
+    <section class="base" id="b-organiza">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M3 20h18M5 20v-7h14v7M5 13a7 7 0 0 1 14 0"/><path pathLength="1" d="M11 9l6-5M10 20v-3h4v3"/></svg><span class="n">01</span>Quién organiza</h2>
+      <p>«Desbloquea el Observatorio» es un juego del <b>Observatorio Mexicano de Ciencias de la Tierra (OMCT)</b>, una iniciativa independiente que genera y comparte conocimiento abierto sobre el territorio y los procesos terrestres de México. Para cualquier duda sobre estas bases, escríbenos a <a href="mailto:omct.contacto@gmail.com">omct.contacto@gmail.com</a>.</p>
+    </section>
+
+    <section class="base" id="b-participa">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle pathLength="1" cx="9" cy="8" r="3"/><path pathLength="1" d="M3 20a6 6 0 0 1 12 0"/><circle pathLength="1" cx="17" cy="9" r="2.5"/><path pathLength="1" d="M15.5 14.3A5 5 0 0 1 21 19"/></svg><span class="n">02</span>Quién puede participar</h2>
+      <ul>
+        <li>Cualquier persona que viva en México, de cualquier edad. Si tienes menos de 18 años, revisa la sección <a href="#b-menores">Menores de edad</a>.</li>
+        <li>Participar es <b>gratis</b>. No hay que comprar nada, ni compartir, etiquetar o seguir ninguna cuenta.</li>
+        <li>Cada persona participa por su cuenta y puede enviar <b>un solo registro</b>.</li>
+        <li>Las personas que forman parte del equipo del OMCT, y sus familiares directos, pueden jugar y recibir el certificado, pero no pueden ganar premios.</li>
+      </ul>
+    </section>
+
+    <section class="base" id="b-fechas">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="3" y="5" width="18" height="16" rx="2"/><path pathLength="1" d="M3 10h18M8 3v4M16 3v4"/><circle pathLength="1" cx="12" cy="15" r="1.6"/></svg><span class="n">03</span>Fechas</h2>
+      <p>Horas del centro de México. En la <a href="index.html#t-calendario">tabla del calendario</a> están las horas de las demás zonas.</p>
+      <div class="scroll"><table class="tabla">
+        <thead><tr><th>Qué pasa</th><th>Cuándo</th></tr></thead>
+        <tbody>
+          <tr><td>Abre la cerradura 01 · Los cuatro extremos</td><td>martes 15 de diciembre, 20:00</td></tr>
+          <tr><td>Abre la cerradura 02 · Ojos en órbita</td><td>sábado 19 de diciembre, 20:00</td></tr>
+          <tr><td>Abre la cerradura 03 · El último refugio</td><td>miércoles 23 de diciembre, 20:00</td></tr>
+          <tr><td><b>Abre la cerradura 04 · La llave</b> y empieza el registro para premios</td><td><b>domingo 27 de diciembre, 12:00</b></td></tr>
+          <tr><td>Cierra el registro para premios</td><td>jueves 31 de diciembre, 23:59</td></tr>
+          <tr><td>Abre el observatorio</td><td>viernes 1 de enero de 2027, 00:00</td></tr>
+          <tr><td>Se publican los resultados</td><td>martes 5 de enero de 2027</td></tr>
+        </tbody>
+      </table></div>
+      <p>Las cerraduras 01 a 03 no son una carrera: puedes resolverlas cuando quieras antes del cierre. La cerradura final abre en domingo a mediodía para que la hora sea justa en todo el país.</p>
+    </section>
+
+    <section class="base" id="b-como">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle pathLength="1" cx="7.5" cy="12" r="4"/><path pathLength="1" d="M11.5 12H21M18 12v3M21 12v2"/></svg><span class="n">04</span>Cómo participar</h2>
+      <ol class="pasos-b">
+        <li><span>Resuelve las cuatro cerraduras. Cada una te da un fragmento de la llave.</span></li>
+        <li><span>En la cerradura 04, escribe tus cuatro fragmentos en orden para abrir la <b>Sala de fundadores</b>.</span></li>
+        <li><span>Dentro de la sala, llena el <b>registro para premios</b>: tus datos, tu entidad y cómo resolviste cada cerradura, con tus propias palabras.</span></li>
+        <li><span>Envía el registro. Guardamos la fecha y la hora en que llega: esa hora es la que cuenta.</span></li>
+      </ol>
+      <p class="destacado">Guarda tus fragmentos (anótalos o toma captura). Se guardan solo en tu navegador: si cambias de celular o borras el historial, los necesitarás para la cerradura final.</p>
+    </section>
+
+    <section class="base" id="b-regiones">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path pathLength="1" d="M9 4v14M15 6v14"/></svg><span class="n">05</span>Regiones</h2>
+      <p>Hay un premio por región. Las regiones siguen las zonas de horario del país, las mismas del calendario. Tu región es la de la entidad donde vives, la que eliges en el registro.</p>
+      <div class="regiones">
+        <div class="region" style="--rc:#4167BC"><b>Noroeste</b><small>1 entidad</small><p>Baja California.</p></div>
+        <div class="region" style="--rc:#2E8F7A"><b>Pacífico</b><small>4 entidades</small><p>Baja California Sur, Nayarit, Sinaloa y Sonora.</p></div>
+        <div class="region" style="--rc:#C16210"><b>Centro</b><small>26 entidades</small><p>Aguascalientes, Campeche, Chiapas, Chihuahua, Ciudad de México, Coahuila, Colima, Durango, Estado de México, Guanajuato, Guerrero, Hidalgo, Jalisco, Michoacán, Morelos, Nuevo León, Oaxaca, Puebla, Querétaro, San Luis Potosí, Tabasco, Tamaulipas, Tlaxcala, Veracruz, Yucatán y Zacatecas.</p></div>
+        <div class="region" style="--rc:#2B8A94"><b>Sureste</b><small>1 entidad</small><p>Quintana Roo.</p></div>
+      </div>
+    </section>
+
+    <section class="base" id="b-premios">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="3" y="9" width="18" height="4" rx="1"/><path pathLength="1" d="M5 13v8h14v-8M12 9v12"/><path pathLength="1" d="M12 9C10 5 6 5 6 7.5S12 9 12 9c2-4 6-4 6-1.5S12 9 12 9"/></svg><span class="n">06</span>Premios</h2>
+      <ul>
+        <li>Hay <b>cuatro premios, uno por región</b>. Los cuatro son iguales: cada persona ganadora recibe un paquete con temática del OMCT, que incluye:</li>
+        <li>Toda persona que abra las cuatro cerraduras recibe el certificado <i>Observador/a fundador/a</i> y entra a la Sala de fundadores, gane o no un premio.</li>
+      </ul>
+      <ul class="premio-lista">
+        <li><svg class="pr-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><b>Calendario 2027</b></span></li>
+        <li><svg class="pr-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span><b>Bolsa de tela</b> (tote bag)</span></li>
+        <li><svg class="pr-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4"/></svg><span><b>Set de stickers</b></span></li>
+        <li><svg class="pr-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="3"/><path d="M7 12c2-3 3 3 5 0s3 3 5 0"/></svg><span><b>Organizador de cables</b></span></li>
+        <li><svg class="pr-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span><b>Audífonos inalámbricos</b></span></li>
+      </ul>
+      <p>El OMCT envía el paquete sin costo a una <b>sucursal de paquetería</b> cercana a ti, en cualquier parte de México, y tú lo recoges ahí. Cuando te avisemos que ganaste, te pediremos tu ciudad y el nombre de la persona que lo recogerá. La paquetería puede pedir una identificación oficial para entregarlo.</p>
+      <p class="destacado"><b>Los premios no se pueden cambiar por dinero ni por otro premio.</b></p>
+    </section>
+
+    <section class="base" id="b-eleccion">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle pathLength="1" cx="10.5" cy="10.5" r="6.5"/><path pathLength="1" d="M15.5 15.5 20 20"/><path pathLength="1" d="M8 10.5l2 2 3.5-4"/></svg><span class="n">07</span>Cómo se elige a quien gana</h2>
+      <p>El <b>equipo del OMCT</b> revisa los registros de cada región <b>en el orden en que llegaron</b>. Gana el primer registro de cada región que cumpla todo esto:</p>
+      <ul>
+        <li>Llegó dentro de las fechas del concurso, con la llave correcta.</li>
+        <li>Las cuatro respuestas son <b>correctas</b>.</li>
+        <li>Las cuatro están <b>bien justificadas</b>: explican con tus palabras cómo llegaste a la respuesta y el razonamiento coincide con el método del reto. No hace falta escribir mucho, pero sí que se entienda que lo resolviste tú.</li>
+      </ul>
+      <p>Si en una región ningún registro cumple, ese premio no se pierde: pasa a la <b>región con mayor demanda</b>, es decir, la que recibió más registros válidos. Ahí lo gana el siguiente registro válido en orden de llegada, después de quien ya ganó el premio de esa región.</p>
+      <ul>
+        <li>Si dos regiones empatan en número de registros válidos, el premio va a la región cuyo siguiente registro válido llegó primero.</li>
+        <li>Si queda más de un premio sin ganar, se reparten: el primero va a la región con mayor demanda, el segundo a la siguiente con más demanda, y así. Ninguna región recibe un segundo premio extra mientras otra región con registros válidos disponibles no haya recibido uno. Solo si ya no queda otra región con registros válidos, el premio vuelve a la de mayor demanda.</li>
+      </ul>
+      <p>La decisión del equipo del OMCT es definitiva.</p>
+    </section>
+
+    <section class="base" id="b-ganadores">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="3" y="5" width="18" height="14" rx="2"/><path pathLength="1" d="M3 7l9 6 9-6"/></svg><span class="n">08</span>Aviso y entrega</h2>
+      <ul>
+        <li>Escribiremos a cada ganadora o ganador al correo de su registro. Si no responde en <b>7 días naturales</b>, el premio pasa al siguiente registro válido de su región.</li>
+        <li>Antes de entregar el premio podemos pedirte que confirmes tu identidad y tu entidad.</li>
+        <li>Publicaremos en el sitio y en nuestras redes el nombre y la entidad de quienes ganen, solo si nos dan su permiso. A las personas menores de edad las mencionaremos solo con su nombre de pila y su entidad.</li>
+      </ul>
+    </section>
+
+    <section class="base" id="b-menores">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle pathLength="1" cx="8" cy="5.5" r="2.5"/><path pathLength="1" d="M8 8.5v6M5 21l3-6.5 3 6.5M5 11.5h8"/><circle pathLength="1" cx="17" cy="11" r="2"/><path pathLength="1" d="M17 13.5v3.5M15 21l2-4 2 4"/></svg><span class="n">09</span>Menores de edad</h2>
+      <ul>
+        <li>Si tienes menos de 18 años, puedes jugar y registrarte, siempre que tu mamá, tu papá o la persona que te cuida sepa que participas y esté de acuerdo. En el registro hay una casilla para confirmarlo.</li>
+        <li>Si ganas, nos pondremos en contacto también con esa persona adulta, y será ella quien recoja el premio en la paquetería.</li>
+      </ul>
+    </section>
+
+    <section class="base" id="b-juego">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path pathLength="1" d="M8.5 12l2.5 2.5 4.5-5"/></svg><span class="n">10</span>Juego limpio</h2>
+      <ul>
+        <li>Las pistas que publicamos en nuestras redes son parte del juego, y está bien resolver los retos con ayuda de libros, mapas o de otras personas.</li>
+        <li>Las justificaciones tienen que ser tuyas. Un registro con respuestas copiadas de otra persona, o enviado a nombre de alguien más, queda fuera.</li>
+        <li>Publicar las respuestas o los fragmentos para que otras personas los usen arruina el juego para todos: por favor, no lo hagas.</li>
+        <li>No está permitido interferir con el sitio ni enviar registros de forma automática.</li>
+      </ul>
+    </section>
+
+    <section class="base" id="b-datos">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="5" y="11" width="14" height="10" rx="2"/><path pathLength="1" d="M8 11V8a4 4 0 0 1 8 0v3"/><circle pathLength="1" cx="12" cy="16" r="1.5"/></svg><span class="n">11</span>Tus datos</h2>
+      <ul>
+        <li>En el registro pedimos tu nombre, correo, entidad, si eres menor de edad y tus respuestas. Solo a quienes ganen les pedimos además los datos para recoger el premio en la paquetería: ciudad y nombre de quien lo recoge. Los usamos <b>solo</b> para revisar tu participación, avisarte si ganas y entregar el premio.</li>
+        <li>No los vendemos ni los compartimos con nadie fuera del equipo del OMCT.</li>
+        <li>Cuando terminemos de entregar los premios, borraremos los registros, salvo el nombre y la entidad de quienes ganen y den su permiso para publicarlos.</li>
+        <li>Puedes pedirnos en cualquier momento que veamos, corrijamos o borremos tus datos, escribiendo a <a href="mailto:omct.contacto@gmail.com">omct.contacto@gmail.com</a>. Si los borras antes de que terminemos de revisar, ya no podrás participar por un premio.</li>
+        <li>Tus fragmentos de la llave se guardan solo en tu navegador: el OMCT no los recibe hasta que envías tu registro.</li>
+      </ul>
+    </section>
+
+    <section class="base" id="b-cambios">
+      <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M20 11A8 8 0 0 0 5.5 6.5M4 3.5v3.5h3.5"/><path pathLength="1" d="M4 13a8 8 0 0 0 14.5 4.5M20 20.5V17h-3.5"/></svg><span class="n">12</span>Cambios y dudas</h2>
+      <p>Si tenemos que ajustar algo de estas bases (por ejemplo, por una falla técnica), lo publicaremos aquí con la fecha del cambio y lo avisaremos en nuestras redes. Un cambio nunca afectará a un registro ya enviado. Al enviar tu registro, aceptas estas bases.</p>
+      <p>¿Dudas? Escríbenos a <a href="mailto:omct.contacto@gmail.com">omct.contacto@gmail.com</a>.</p>
+      <p><a class="btn" href="index.html">Volver al tablero</a></p>
+    </section>
+  </div>
+</main>
+
+<script src="etapas.js?v=3"></script>
+<script src="cerraduras.js?v=5"></script>
+<script src="retos.js?v=2"></script>
+<script src="animaciones.js?v=2"></script>
+</body>
+</html>

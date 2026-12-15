@@ -1,0 +1,207 @@
+/* OMCT · Desbloquea el Observatorio · Movimiento y escena de las páginas de reto.
+   Todo lo animado depende de html.anim (JS activo y sin «reducir movimiento»). */
+
+/* ---------- Portada de cada reto ---------- */
+.etapa{padding-top:0}
+.reto-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);margin-bottom:clamp(1.4rem,4vw,2.2rem);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,transparent),transparent 85%)}
+.reto-hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.etapa .reto-hero .wrap{position:relative;max-width:54rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1rem,4vw,2.5rem);align-items:center;padding-block:clamp(2rem,6vw,3.4rem) clamp(1.6rem,4vw,2.4rem)}
+.reto-txt{display:grid;gap:.8rem}
+.reto-txt h1{font-size:clamp(2.2rem,6vw,3.4rem);letter-spacing:-.01em}
+.reto-emblema{width:clamp(8.5rem,22vw,12.5rem);aspect-ratio:1;color:var(--c)}
+.reto-emblema svg{width:100%;height:100%;display:block;overflow:visible}
+@media (max-width:640px){
+  .etapa .reto-hero .wrap{grid-template-columns:1fr}
+  .reto-emblema{order:-1;width:7rem}
+}
+.reto-prog{list-style:none;margin:0;padding:0;display:flex;gap:.45rem;align-items:center}
+.reto-prog li{width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--pc);background:transparent;transition:transform .3s}
+.reto-prog li.hecho{background:var(--pc)}
+.reto-prog li.aqui{width:1.9rem;border-radius:999px;background:var(--pc)}
+.reto-prog small{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);margin-left:.3rem}
+
+.anim .reto-hero .lead{animation:up .8s cubic-bezier(.2,.7,.2,1) .5s both}
+.anim .reto-prog{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.anim .reto-emblema{animation:aparece 1.1s cubic-bezier(.2,.7,.2,1) .25s both}
+
+/* Emblemas */
+.em-giro{transform-origin:80px 80px;animation:gira 40s linear infinite}
+.em-aguja{transform-origin:80px 80px;animation:brujula 6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes brujula{0%{transform:rotate(-35deg)}18%{transform:rotate(22deg)}30%{transform:rotate(-10deg)}40%,70%{transform:rotate(0)}85%{transform:rotate(80deg)}100%{transform:rotate(-35deg)}}
+.em-orbita{transform-origin:80px 112px;animation:orbita 9s linear infinite}
+@keyframes orbita{from{transform:rotate(-70deg)}to{transform:rotate(290deg)}}
+.em-haz{animation:haz 1.8s ease-in-out infinite}
+@keyframes haz{0%,100%{opacity:.15}50%{opacity:.55}}
+.em-nada{animation:nada 3.2s ease-in-out infinite;transform-origin:80px 90px}
+@keyframes nada{0%,100%{transform:translate(-4px,2px) rotate(-3deg)}50%{transform:translate(4px,-4px) rotate(3deg)}}
+.em-cola{transform-box:fill-box;transform-origin:100% 50%;animation:cola .9s ease-in-out infinite alternate}
+@keyframes cola{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.em-burbuja{animation:burbuja 3.6s ease-in infinite;animation-delay:var(--d)}
+@keyframes burbuja{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-70px);opacity:0}}
+.em-traza{animation:traza-corre 2.4s linear infinite}
+@keyframes traza-corre{to{transform:translateX(-120px)}}
+.em-pluma{transform-origin:118px 30px;animation:pluma .18s ease-in-out infinite alternate}
+@keyframes pluma{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.em-sacudida{animation:sacudida 4s ease-in-out infinite}
+@keyframes sacudida{0%,60%,100%{transform:none}62%{transform:translateX(-3px)}64%{transform:translateX(3px)}66%{transform:translateX(-2px)}68%{transform:translateX(2px)}70%{transform:none}}
+
+/* ---------- Aparición de secciones ---------- */
+.anim .etapa > .wrap > .rv{transition-duration:.7s,.8s}
+
+/* ---------- Candado de la cerradura ---------- */
+.llave-fila{display:flex;align-items:center;gap:.8rem}
+.reto-candado{width:2.6rem;height:2.9rem;flex:none;color:var(--c,var(--blue))}
+.reto-candado .arco{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.reto-candado{overflow:visible}
+.reto-candado .arco{transform-origin:16px 22px}
+.reto-candado.abierto .arco{transform:translateY(-6px) rotate(-24deg)}
+.reto-candado.sacude{animation:sacude .5s ease}
+.reto-candado.abierto{animation:salta .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes salta{40%{transform:translateY(-6px) scale(1.12)}}
+.campo input:focus{border-color:var(--c,var(--blue));box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--blue)) 20%,transparent);outline:none}
+.btn{transition:transform .15s ease,filter .2s}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+
+.anim .resultado.ok{animation:revela .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes revela{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.anim .resultado.no{animation:sacude .45s ease}
+.res-frag b{display:inline-flex;gap:.12em;perspective:400px}
+.res-frag b i{font-style:normal;display:inline-block;min-width:.75em;text-align:center;padding:.1em .18em;border-radius:6px;background:var(--surface);border:1px solid var(--teal)}
+.anim .res-frag b i{animation:voltea .6s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(.35s + var(--i)*.14s)}
+@keyframes voltea{from{transform:rotateX(-100deg);opacity:0}}
+
+/* Confeti de la celebración */
+.confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* ---------- Cerradura 01 · mapa ---------- */
+.mapa{position:relative}
+.anim .mapa .m-pais{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
+.anim .mapa.vivo .m-pais{animation:dibuja 2.4s cubic-bezier(.4,0,.2,1) forwards,rellena .9s ease 1.7s forwards}
+@keyframes dibuja{to{stroke-dashoffset:0}}
+@keyframes rellena{to{fill-opacity:1}}
+.anim .mapa .mapa-estados{opacity:0}
+.anim .mapa.vivo .mapa-estados{animation:aparecer 1.2s ease 2.1s forwards}
+@keyframes aparecer{to{opacity:1}}
+.mapa .m-marco{animation:hormigas 1.4s linear infinite}
+@keyframes hormigas{to{stroke-dashoffset:-24}}
+.anim .mapa .m-marco{opacity:0}
+.anim .mapa.vivo .m-marco{animation:hormigas 1.4s linear infinite,aparecer .6s ease 2.4s forwards}
+.mapa .m-pin{cursor:pointer;transform-box:fill-box;transform-origin:50% 50%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.mapa .m-pin:hover,.mapa .m-pin.foco{transform:scale(1.35)}
+.anim .mapa .m-cae{opacity:0}
+.anim .mapa.vivo .m-cae{animation:cae .7s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:calc(2.6s + var(--i)*.18s)}
+@keyframes cae{from{opacity:0;transform:translateY(-30px) scale(.6)}to{opacity:1;transform:none}}
+.mapa .m-onda{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:50% 50%;opacity:0;pointer-events:none}
+.anim .mapa.vivo .m-onda{animation:onda 2.6s ease-out infinite;animation-delay:calc(3.4s + var(--i)*.45s)}
+.anim .mapa .m-onda.foco{animation:onda 1s ease-out infinite}
+@keyframes onda{0%{transform:scale(1);opacity:.85}100%{transform:scale(3.2);opacity:0}}
+.pista{transition:border-color .25s,transform .25s,box-shadow .25s;cursor:pointer}
+.pista:hover,.pista.foco{border-color:var(--pc);transform:translateY(-2px);box-shadow:0 10px 24px -16px var(--pc)}
+.pista .pin{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pista.foco .pin{transform:scale(1.15) rotate(-8deg)}
+.mapa-ayuda{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);position:absolute;top:1.1rem;right:1.1rem;background:var(--surface);padding:.15rem .5rem;border-radius:999px;border:1px solid var(--line)}
+
+/* ---------- Cerradura 02 · bandas ---------- */
+.scan{position:relative;display:block;border-radius:8px;overflow:hidden}
+.scan::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#7CF5D4;box-shadow:0 0 12px 3px rgba(124,245,212,.7);opacity:0;pointer-events:none}
+.anim .bandas .scan canvas{clip-path:inset(0 0 100% 0)}
+.anim .bandas.vivo .scan canvas{animation:escanea 1.3s linear forwards;animation-delay:calc(var(--i)*.35s)}
+.anim .bandas.vivo .scan::after{animation:linea 1.3s linear forwards;animation-delay:calc(var(--i)*.35s)}
+@keyframes escanea{to{clip-path:inset(0 0 0 0)}}
+@keyframes linea{0%{top:0;opacity:1}96%{opacity:1}100%{top:100%;opacity:0}}
+.banda{transition:transform .25s,border-color .25s}
+.banda:hover{transform:translateY(-3px);border-color:var(--teal)}
+.indice-marco{position:relative;border-radius:8px;overflow:hidden}
+.indice-marco canvas{display:block}
+.barrido{position:absolute;left:0;right:0;height:3px;background:#7CF5D4;box-shadow:0 0 14px 4px rgba(124,245,212,.75);top:0;opacity:0;pointer-events:none}
+.formula select{transition:border-color .2s,box-shadow .2s}
+.formula select:focus{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent);outline:none}
+.anim .lab-res.nuevo{animation:up .45s cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- Cerradura 03 · el canal ---------- */
+.canal{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.canal svg{display:block;width:100%;height:auto}
+.canal figcaption{font-size:.8rem;color:var(--muted);padding:.5rem .9rem .7rem}
+.c-agua{transition:fill 1.2s ease}
+.c-ola{animation:ola 6s linear infinite}
+.c-ola.b{animation-duration:9s;animation-direction:reverse}
+@keyframes ola{to{transform:translateX(-60px)}}
+.c-bicho{transition:opacity .9s ease}
+.c-bicho.fuera{opacity:0}
+.c-nado{animation:nado var(--t,14s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes nado{0%{transform:translateX(0) scaleX(1)}48%{transform:translateX(var(--dx)) scaleX(1)}50%{transform:translateX(var(--dx)) scaleX(-1)}98%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+.c-nado{transform-box:fill-box;transform-origin:50% 50%}
+.c-flota{animation:flota 2.6s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes flota{to{transform:translateY(5px)}}
+.c-refugio{transition:opacity 1s ease,transform 1s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.c-refugio.fuera{opacity:0;transform:scaleY(.2)}
+.c-planta{transform-box:fill-box;transform-origin:50% 100%;animation:mecer 3.4s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes mecer{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.c-burbuja{animation:burbuja 4.5s ease-in infinite;animation-delay:var(--dl,0s)}
+
+.medidor{position:relative}
+.medidor .val{font-family:var(--f-mono);font-size:.78rem;color:var(--ink);float:right}
+.delta{position:absolute;right:0;top:-.2rem;font-family:var(--f-mono);font-size:.8rem;font-weight:600;pointer-events:none;animation:delta 1.4s ease-out forwards}
+.delta.sube{color:var(--teal)}.delta.baja{color:var(--ochre)}
+@keyframes delta{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-22px)}}
+.barra i{transition:width .9s cubic-bezier(.3,1.3,.5,1)}
+
+.hist-prog{display:flex;gap:.35rem}
+.hist-prog i{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .5s}
+.hist-prog i.ok{background:var(--teal)}.hist-prog i.mal{background:var(--ochre)}.hist-prog i.aqui{background:color-mix(in srgb,var(--ochre) 45%,var(--line))}
+.anim .historia > *{animation:up .55s cubic-bezier(.2,.7,.2,1) both}
+.anim .historia > :nth-child(2){animation-delay:.08s}
+.anim .historia > :nth-child(3){animation-delay:.16s}
+.anim .historia > :nth-child(4){animation-delay:.24s}
+.anim .opciones .opcion{animation:up .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.25s + var(--i)*.1s)}
+.opcion{transition:border-color .2s,transform .2s,opacity .35s,background .3s,box-shadow .2s}
+.opcion:hover:not(:disabled){transform:translateX(4px);box-shadow:0 8px 20px -14px rgba(12,25,58,.5)}
+.opcion b{display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:50%;background:var(--blue-soft);flex:none;transition:background .3s,color .3s}
+.opcion.elegida{border-color:var(--blue);background:var(--blue-soft)}
+.opcion.elegida b{background:var(--blue);color:#fff}
+.opcion.apagada{opacity:.35}
+.opcion:disabled{cursor:default}
+.efecto{display:flex;gap:.8rem;align-items:flex-start}
+.efecto svg{width:1.8rem;height:1.8rem;flex:none}
+.efecto .trazo{stroke-dasharray:1;stroke-dashoffset:1;animation:dibuja .5s ease .35s forwards}
+.muestreo{display:flex;gap:1rem;flex-wrap:wrap;font-family:var(--f-mono);font-size:.8rem;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:.6rem .8rem;color:var(--muted)}
+.muestreo b{color:var(--ink);font-weight:500}
+
+/* ---------- Cerradura 04 · sismos ---------- */
+.sismo{transition:border-color .3s}
+.anim .sismo .s-traza{clip-path:inset(0 100% 0 0)}
+.anim .sismos.vivo .s-traza{animation:barre-x var(--dur,3.2s) linear forwards;animation-delay:var(--dl,0s)}
+@keyframes barre-x{to{clip-path:inset(0 0 0 0)}}
+.anim .sismo .s-marca{opacity:0}
+.anim .sismos.vivo .s-marca{animation:marca .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--dl,0s)}
+@keyframes marca{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.s-pluma{opacity:0}
+.anim .sismos.vivo .s-pluma{animation:pluma-va var(--dur,3.2s) linear forwards;animation-delay:var(--dl0,0s)}
+@keyframes pluma-va{0%{opacity:1;transform:translateX(0)}97%{opacity:1}100%{opacity:0;transform:translateX(var(--px))}}
+.m4-onda{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:50% 50%;animation:onda 2.8s ease-out infinite;animation-delay:var(--dl,0s);pointer-events:none}
+.final{position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 32% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 58% 18%,#fff,transparent),radial-gradient(1px 1px at 76% 64%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 30%,#fff,transparent),radial-gradient(1px 1px at 46% 88%,#fff,transparent);
+  animation:titila 4s ease-in-out infinite}
+.final > *{position:relative}
+.llave-final-ilu{width:100%;max-width:20rem;height:auto;justify-self:center}
+.lf-pieza{fill:transparent;stroke:#55627A;stroke-width:1.5;stroke-dasharray:4 4;transition:fill .6s,stroke .6s}
+.lf-pieza.lleno{fill:var(--pc);stroke:var(--pc);stroke-dasharray:none}
+.anim .lf-pieza.lleno{animation:encaja .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*.15s + .3s);transform-box:fill-box;transform-origin:50% 50%}
+@keyframes encaja{from{transform:translateY(-14px) scale(.8);opacity:0}}
+.anim .sala{animation:revela .8s cubic-bezier(.2,.9,.3,1.2) both}
+.mapa svg{overflow:visible}
+.mapa .m-cae{transform-box:fill-box;transform-origin:50% 50%}
+.llave-final-ilu.sacude{animation:sacude .5s ease}
+.muestreo{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.35rem 1rem}
+.anim details[open] > :not(summary){animation:up .4s cubic-bezier(.2,.7,.2,1)}
+summary{transition:color .2s}summary:hover{color:var(--c,var(--blue))}
+.hist-prog i.hecho{background:var(--blue)}
+.lapso-txt{font-size:.95rem;color:var(--muted);min-height:3em}
+.anim .lapso-txt{animation:up .5s ease}
+.por-que{background:var(--bg)}
+.por-que p{margin:.5rem 0 0;font-size:.92rem}
+.em-branquia{animation:branquia 2.2s ease-in-out infinite alternate}
+@keyframes branquia{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}

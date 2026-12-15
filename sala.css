@@ -1,0 +1,111 @@
+/* OMCT · Sala de fundadores */
+.sala-in{display:grid;gap:1.2rem}
+.sala-portada{position:relative;overflow:hidden;text-align:center;display:grid;justify-items:center;gap:.7rem;padding:2.2rem 1.2rem 1.6rem;border-radius:18px;background:#0C193A;color:#F3F6F8;isolation:isolate}
+.sala-portada::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.6;
+  background-image:radial-gradient(1.5px 1.5px at 8% 20%,#fff,transparent),radial-gradient(1px 1px at 22% 72%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 12%,#fff,transparent),radial-gradient(1px 1px at 62% 82%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 26%,#fff,transparent),radial-gradient(1px 1px at 90% 64%,#fff,transparent),radial-gradient(1px 1px at 52% 40%,#fff,transparent);
+  animation:titila 4s ease-in-out infinite}
+.sala-rayos{position:absolute;left:50%;top:5.2rem;width:34rem;height:34rem;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+.sala-rayos-g{transform-origin:200px 200px;animation:gira 50s linear infinite}
+.sala-iso{width:8.5rem;height:8.5rem;filter:drop-shadow(0 10px 30px rgba(65,183,157,.35))}
+.sala-eyebrow{color:#E19A55!important}
+.sala-titulo{color:#F3F6F8;font-size:clamp(1.6rem,4.6vw,2.3rem);max-width:20ch}
+.sala-frase{font-family:var(--f-mono);font-size:clamp(.95rem,3vw,1.25rem);letter-spacing:.12em;margin:.2rem 0;display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}
+.sala-frase span{padding:.3rem .6rem;border-radius:8px;background:color-mix(in srgb,var(--pc) 30%,transparent);border:1px solid var(--pc)}
+.sala-lead{max-width:36rem;color:#C9D3E3;margin:0}
+.sala-indice{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.4rem}
+.sala-indice a{color:#F3F6F8;text-decoration:none;font-size:.88rem;padding:.4rem .8rem;border-radius:999px;border:1px solid #33405A;transition:background .2s,border-color .2s}
+.sala-indice a:hover{background:#1C2848;border-color:#7F9BEA}
+.sala-indice b{font-family:var(--f-mono);color:#E19A55;margin-right:.3rem}
+.sala .sala-indice{display:none}
+.anim .sala-iso{animation:sala-iso 1.4s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes sala-iso{from{opacity:0;transform:scale(.4) rotate(-120deg)}}
+.anim .sala-frase span{animation:voltea .7s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(.8s + var(--i)*.22s)}
+.anim .sala-titulo,.anim .sala-lead,.anim .sala-indice{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.sala-lema{margin:0;font-family:var(--f-display);font-style:italic;font-size:clamp(1.15rem,3vw,1.4rem);color:#E19A55;max-width:34rem;line-height:1.3}
+.anim .sala-lema{animation:up .8s cubic-bezier(.2,.7,.2,1) 1.8s both}
+.anim .sala-titulo{animation-delay:.5s}.anim .sala-lead{animation-delay:1.7s}.anim .sala-indice{animation-delay:1.9s}
+
+.sala .sala-bloque{position:relative;padding:1.3rem 1.3rem 1.2rem;gap:.7rem}
+.sala .sala-bloque h3{font-family:var(--f-display);font-weight:500;font-size:1.45rem}
+.sala-num{font-family:var(--f-mono);font-size:.78rem;color:var(--ochre);letter-spacing:.1em}
+.anim .sala .sala-bloque{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.anim .sala #sala-cert{animation-delay:2.1s}.anim .sala #sala-premios{animation-delay:2.25s}.anim .sala #sala-adelanto{animation-delay:2.4s}
+
+/* Certificado */
+.cert-marco{margin:0;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(12,25,58,.6);border:1px solid var(--line);background:#FFFDF6}
+.cert-marco img{display:block;width:100%;height:auto}
+.anim .cert-marco:not([hidden]){animation:cert-in .9s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes cert-in{from{opacity:0;transform:perspective(900px) rotateX(18deg) translateY(20px) scale(.96)}}
+.cert-acciones{display:flex;flex-wrap:wrap;gap:.6rem}
+@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0}}
+
+/* Formulario de premios */
+.premios-form{display:grid;gap:.9rem}
+.pf-fila{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:600px){.pf-fila{grid-template-columns:1fr}}
+.premios-form label{display:grid;gap:.3rem;font-size:.88rem;font-weight:500}
+.premios-form input[type=text],.premios-form input[type=email],.premios-form select,.premios-form textarea{font:inherit;font-weight:400;padding:.6rem .75rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s,box-shadow .2s}
+.premios-form textarea{resize:vertical;min-height:4.5rem}
+.premios-form :is(input,select,textarea):focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 20%,transparent)}
+.premios-form .invalido{border-color:var(--ochre)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ochre) 18%,transparent)!important}
+.pf-just{border:1px dashed var(--line);border-radius:12px;padding:.9rem;margin:0;display:grid;gap:.8rem}
+.pf-just legend{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;color:var(--muted);padding:0 .3rem}
+.pf-just span b{font-family:var(--f-mono);color:var(--ochre);margin-right:.3rem}
+.premios-form .pf-check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.pf-check input{margin-top:.3rem;accent-color:var(--teal);width:1.05rem;height:1.05rem;flex:none}
+.pf-envio{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.pf-envio .res-nota{margin:0}
+.pf-listo{display:flex;gap:1rem;align-items:center;background:var(--teal-soft);border:1px solid var(--teal);border-radius:12px;padding:1rem}
+.pf-listo svg{width:3rem;height:3rem;flex:none}
+.pf-listo p{margin:0}
+.anim .pf-listo:not([hidden]){animation:revela .7s cubic-bezier(.2,.9,.3,1.2) both}
+.pf-listo .trazo{stroke-dasharray:1;stroke-dashoffset:1;animation:dibuja .6s ease .3s forwards}
+
+/* Adelanto: los recursos del OMCT alrededor del logotipo */
+.ad-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.4rem;align-items:center}
+@media (max-width:680px){.ad-grid{grid-template-columns:1fr}.ad-logo{max-width:16rem;justify-self:center}}
+.ad-logo{margin:0;display:grid;gap:.5rem;justify-items:center}
+.ad-logo svg{width:100%;height:auto;display:block;overflow:visible}
+.ad-orbita{stroke:var(--line)}
+.ad-iso{transform-origin:150px 150px}
+.ad-giro{transform-origin:150px 150px;animation:gira 70s linear infinite}
+.ad-sat{transform-box:fill-box;transform-origin:50% 50%;transition:transform .3s cubic-bezier(.3,1.6,.5,1),opacity .3s;stroke:#fff;stroke-width:1.5}
+.ad-giro.hay-foco .ad-sat{fill-opacity:.3}
+.ad-giro.hay-foco .ad-sat.foco{fill-opacity:1;stroke:var(--ink);stroke-width:2.5}
+.ad-chips{display:none}
+.ad-sat{cursor:pointer}
+.ad-sat:focus-visible{outline:none;stroke:var(--ink);stroke-width:3}
+.ad-ic{pointer-events:none}
+.ad-ic-rot{transform-origin:0 0;animation:gira 70s linear infinite reverse}
+.anim .adelanto .ad-ic{opacity:0}
+.anim .adelanto.vivo .ad-ic{animation:aparecer .5s ease forwards;animation-delay:calc(1.1s + var(--i,0)*.06s)}
+.ad-sat{transition:fill-opacity .3s}
+/* Solo el logotipo con sus bolitas y la ficha: sin títulos ni lista de recursos */
+.adelanto .ad-sec-t,.adelanto .ad-chips,.adelanto .ad-chip{display:none!important}
+.adelanto .ad-secciones > :not(:has(#ad-detalle)):not(#ad-detalle){display:none!important}
+.ad-cuenta{display:flex;gap:1rem;font-size:.85rem;color:var(--muted)}
+.ad-cuenta b{font-family:var(--f-mono);font-size:1.15rem;color:var(--ink)}
+.ad-secciones{display:grid;gap:.9rem}
+.ad-sec-t{font-size:.85rem;color:var(--muted);margin:0 0 .45rem!important}
+.ad-sec-t b{font-family:var(--f-display);font-weight:500;font-size:1.2rem;color:var(--sc)}
+.ad-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.ad-chip{font:inherit;font-size:.82rem;padding:.35rem .7rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--pc) 45%,var(--line));background:color-mix(in srgb,var(--pc) 9%,var(--bg));color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,transform .2s,color .2s}
+.ad-chip:hover{transform:translateY(-2px);border-color:var(--pc)}
+.ad-chip.foco{background:var(--pc);border-color:var(--pc);color:#fff}
+.ad-detalle{border-radius:12px;padding:.8rem 1rem;background:var(--bg);border:1px dashed var(--line);min-height:6.2rem}
+.ad-detalle.lleno{border-style:solid;border-color:var(--pc,var(--line))}
+.ad-detalle p{margin:0}
+.ad-det-t{font-family:var(--f-display);font-size:1.2rem}
+.ad-det-d{font-size:.9rem;color:var(--muted)}
+.ad-det-f{font-size:.8rem;font-family:var(--f-mono);color:var(--muted);margin-top:.35rem!important}
+.anim .ad-detalle.cambia{animation:up .35s ease}
+.anim .adelanto .ad-iso{opacity:0}
+.anim .adelanto.vivo .ad-iso{animation:iso-ver 1.4s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes iso-ver{from{opacity:0;transform:scale(.4) rotate(-120deg)}to{opacity:1;transform:none}}
+.anim .adelanto .ad-orbita{opacity:0}
+.anim .adelanto.vivo .ad-orbita{animation:aparecer .8s ease .6s forwards,hormigas 3s linear infinite}
+.anim .adelanto .ad-sat,.anim .adelanto .ad-chip{opacity:0}
+.anim .adelanto.vivo .ad-sat{animation:sat-ver .5s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:calc(1s + var(--i)*.06s)}
+.anim .adelanto.vivo .ad-chip{animation:sube-ver .45s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(1.1s + var(--i)*.06s)}
+@keyframes sat-ver{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes sube-ver{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}

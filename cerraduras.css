@@ -235,7 +235,8 @@ header.site::after{content:"";position:absolute;left:0;right:0;bottom:-3px;heigh
 .guarda-lista svg{width:1.5rem;height:1.5rem;flex:none;color:var(--blue);margin-top:.1rem}
 .copiado{font-size:.85rem!important;color:var(--teal)!important;white-space:pre-line}
 
-.descubre{background:var(--surface)}
+.descubre{background:var(--blue-soft)}
+.descubre .sellos li{background:var(--surface)}
 .desc-lead{font-size:1.1rem;margin:0 0 .8rem}
 .desc-txt{color:var(--muted);margin:0 0 .8rem}
 .sellos{list-style:none;padding:0;margin:0 0 1rem;display:flex;gap:.5rem;flex-wrap:wrap}
@@ -275,3 +276,57 @@ footer.site .foot-brand,footer.site .foot-brand b{color:#F3F6F8}
 .desc-col .desc-lead{margin:0;font-size:clamp(1.05rem,2vw,1.2rem)}
 .desc-col .desc-txt{margin:0}
 .desc-col .sellos{justify-content:center;margin:0}
+/* (decoración retirada) */
+/*RETIRADO
+.descubre{position:relative;overflow:hidden}
+.descubre .desc-col{position:relative;z-index:1}
+.desc-deco{position:absolute;inset:0;pointer-events:none;color:var(--blue)}
+.dd{position:absolute;width:13rem}
+.dd-izq{left:max(1.5rem,calc(50% - 38rem));top:1.6rem}
+.dd-der{right:max(1.5rem,calc(50% - 38rem));bottom:1rem}
+.dd-dibujo{width:100%;height:auto;display:block;overflow:visible}
+.dd-nota{position:absolute;--r:-8deg;transform:rotate(var(--r));font-family:var(--f-display);font-style:italic;font-size:1.15rem;line-height:1.15;white-space:nowrap;color:var(--ochre);background:var(--surface);padding:.2rem .6rem;border:1px dashed currentColor;border-radius:8px}
+.dd-izq .dd-nota{left:52%;top:-.4rem}
+.dd-der .dd-nota{--r:6deg;right:48%;bottom:-.2rem;color:var(--teal)}
+.dd-flecha{position:absolute;width:7.5rem;height:auto;overflow:visible;color:var(--ochre)}
+.dd-izq .dd-flecha{left:100%;top:1.6rem}
+.dd-der .dd-flecha{right:100%;bottom:3.2rem;color:var(--teal)}
+.dd-haz{opacity:.25}
+.anim .desc-deco path[pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
+.anim .desc-deco.in path[pathLength]{animation:dd-traza 1.3s cubic-bezier(.4,0,.2,1) var(--dl,.2s) forwards}
+@keyframes dd-traza{to{stroke-dashoffset:0}}
+.anim .desc-deco.in .dd-nota{animation:dd-nota-in .7s cubic-bezier(.3,1.5,.5,1) .9s both,dd-flota 4.5s ease-in-out 1.6s infinite}
+.anim .dd-der .dd-nota{animation-delay:1.3s,2s!important}
+@keyframes dd-nota-in{from{opacity:0;transform:rotate(calc(var(--r) * 3)) scale(.6)}}
+@keyframes dd-flota{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(calc(var(--r) * .4)) translateY(-6px)}}
+.anim .dd-humo circle{animation:dd-humo 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.dd-humo circle:nth-child(2){animation-delay:.5s}.dd-humo circle:nth-child(3){animation-delay:1s}
+@keyframes dd-humo{0%{opacity:0;transform:translateY(8px) scale(.6)}30%{opacity:.8}100%{opacity:0;transform:translateY(-10px) scale(1.2)}}
+.anim .dd-sat{animation:dd-sat 3.4s ease-in-out infinite}
+@keyframes dd-sat{50%{transform:translate(-6px,-5px)}}
+.anim .dd-haz{animation:dd-haz 1.8s ease-in-out infinite}
+@keyframes dd-haz{50%{opacity:.5}}
+@media (max-width:1400px){.dd-flecha{display:none}}
+@media (max-width:1200px){.desc-deco{display:none}}
+/* ===== v5: notas a mano en todo el sitio ===== */
+.con-gar{position:relative}
+.gar{position:absolute;left:0;bottom:-.42em;width:min(5.5em,70%);height:.45em;overflow:visible;fill:none;stroke:var(--ochre);stroke-width:2.4;stroke-linecap:round;opacity:.75;pointer-events:none}
+.base h2 .gar{left:3rem}
+.anim .gar path,.anim .nota-v path[pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
+.anim .gar.in path{animation:dd-traza 1s cubic-bezier(.4,0,.2,1) .5s forwards}
+.anim .nota-v.in path[pathLength]{animation:dd-traza 1s cubic-bezier(.4,0,.2,1) 1.1s forwards}
+.nota-v{position:absolute;z-index:2;pointer-events:none;color:var(--ochre)}
+.nv-txt{display:inline-block;--r:-7deg;transform:rotate(var(--r));font-family:var(--f-display);font-style:italic;font-size:1.1rem;line-height:1.15;white-space:nowrap;background:var(--surface);padding:.2rem .6rem;border:1px dashed currentColor;border-radius:8px}
+.nv-flecha{position:absolute;width:4.5rem;height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.anim .nota-v.in .nv-txt{animation:dd-nota-in .7s cubic-bezier(.3,1.5,.5,1) .7s both,dd-flota 4.5s ease-in-out 1.4s infinite}
+.nv-reto{top:clamp(.6rem,2.4vw,1.3rem);right:calc(clamp(8.5rem,22vw,12.5rem) - 1.5rem)}
+.nv-reto .nv-flecha{right:-3.6rem;top:1.6rem}
+.nv-hero{top:4%;left:-2%;color:var(--teal)}
+.nv-hero .nv-flecha{right:-3rem;top:1.8rem}
+@media (max-width:640px){
+  .nv-reto{right:auto;left:8.5rem;top:2.2rem}
+  .nv-reto .nv-flecha{right:auto;left:-3.4rem;top:1.8rem;transform:scaleX(-1)}
+  .nv-txt{font-size:.95rem}
+}
+RETIRADO*/
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

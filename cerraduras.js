@@ -53,6 +53,7 @@
   function conectarFormulario(form) {
     var n = form.getAttribute("data-cerradura");
     var paquete = JSON.parse(document.getElementById("paquete-" + n).textContent);
+    var paquetes = Array.isArray(paquete) ? paquete : [paquete]; /* varias formas válidas de la misma respuesta */
     var salida = form.querySelector("[data-resultado]");
     var boton = form.querySelector("button[type=submit]");
     var intentos = 0;
@@ -74,6 +75,7 @@
       var a = document.createElement("a"); a.href = "index.html"; a.className = "btn"; a.textContent = "Volver al tablero";
       salida.append(a);
       guardarFragmento(n, contenido.fragmento);
+      document.dispatchEvent(new CustomEvent("omct:abierta", { detail: { n: n, form: form, el: salida } }));
     }
 
     form.addEventListener("submit", async function (ev) {
@@ -82,10 +84,12 @@
       if (!normalizar(r)) return;
       boton.disabled = true; boton.textContent = "Comprobando…";
       try {
-        var contenido = await abrir(paquete, r);
+        var contenido = null;
+        for (var i = 0; i < paquetes.length && !contenido; i++) contenido = await abrir(paquetes[i], r);
         if (contenido) { mostrar(contenido); form.querySelector(".campo").hidden = true; }
         else {
           intentos++;
+          document.dispatchEvent(new CustomEvent("omct:fallo", { detail: { n: n, form: form, el: salida } }));
           salida.hidden = false; salida.className = "resultado no";
           salida.textContent = intentos < 3
             ? "La cerradura no cede. Revisa las pistas e inténtalo de nuevo."

@@ -31,6 +31,8 @@
 .region small{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
 .region p{font-size:.88rem;color:var(--muted)}
 .destacado{background:var(--blue-soft);border-radius:12px;padding:.8rem 1rem}
+.destacado.dest-cert{background:var(--teal-soft)}
+.cert-nombre{color:var(--teal);font-weight:600}
 .pasos-b{counter-reset:pb;list-style:none;padding:0!important}
 .pasos-b li{counter-increment:pb;display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start}
 .pasos-b li::before{content:counter(pb);display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--f-mono);font-size:.8rem}
@@ -160,9 +162,9 @@
 
     <section class="base" id="b-premios">
       <h2><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="3" y="9" width="18" height="4" rx="1"/><path pathLength="1" d="M5 13v8h14v-8M12 9v12"/><path pathLength="1" d="M12 9C10 5 6 5 6 7.5S12 9 12 9c2-4 6-4 6-1.5S12 9 12 9"/></svg><span class="n">06</span>Premios</h2>
+      <p class="destacado dest-cert">Toda persona que abra las cuatro cerraduras recibe <b class="cert-nombre">el certificado <i>Observador/a fundador/a</i></b> y entra a la Sala de fundadores, gane o no un premio.</p>
       <ul>
         <li>Hay <b>cuatro premios, uno por región</b>. Los cuatro son iguales: cada persona ganadora recibe un paquete con temática del OMCT, que incluye:</li>
-        <li>Toda persona que abra las cuatro cerraduras recibe el certificado <i>Observador/a fundador/a</i> y entra a la Sala de fundadores, gane o no un premio.</li>
       </ul>
       <ul class="premio-lista">
         <li><svg class="pr-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span><b>Calendario 2027</b></span></li>

@@ -79,14 +79,14 @@
   if (tb && "MutationObserver" in window) { new MutationObserver(function () { tablero(); }).observe(tb, { childList: true }); }
   tablero();
 
-  /* 8 · Reto 1: nota a mano junto al título «Pistas», con flecha hacia las tarjetas */
-  var hp = document.querySelector('section[aria-label="Pistas"] > h2');
-  if (hp && !hp.querySelector(".gb-pistas")) {
-    hp.classList.add("gb-pistas-h");
-    var np = document.createElement("span"); np.className = "gb-mano gb-nota gb-pistas"; np.setAttribute("aria-hidden", "true");
-    np.textContent = "4 pistas, 4 extremos"; np.style.setProperty("--gd", ".5s");
-    np.appendChild(trazo("abajo", "gb-flecha-abajo", ".8s")); hp.appendChild(ver(np));
-    np.querySelectorAll(".gb").forEach(ver);
+  /* 8 · Portada, sección de redes: nota a mano que señala dónde salen las pistas */
+  var rb = document.querySelector(".redes-btns");
+  if (rb && !rb.querySelector(".gb-redes")) {
+    rb.classList.add("gb-redes-h");
+    var nr = document.createElement("span"); nr.className = "gb-mano gb-nota gb-redes"; nr.setAttribute("aria-hidden", "true");
+    nr.textContent = "¡aquí salen las pistas!"; nr.style.setProperty("--gd", ".6s");
+    nr.appendChild(trazo("abajo", "gb-flecha-abajo", ".9s")); rb.insertBefore(ver(nr), rb.firstChild);
+    nr.querySelectorAll(".gb").forEach(ver);
   }
 
   /* 7 · Retos: festejo alrededor del fragmento ganado */

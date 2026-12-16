@@ -1,0 +1,63 @@
+/* ===== Garabatos a mano · OMCT (v1) =====
+   Trazos de lápiz que se dibujan solos al aparecer y luego se quedan quietos.
+   Regla: máximo uno o dos por pantalla; nunca en formularios, textos legales ni dentro de un reto. */
+.gb{position:absolute;pointer-events:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;z-index:2}
+.gb-lapiz{filter:url(#gb-grafito)}
+.gb-mano{font-family:"Caveat",cursive;font-weight:600;line-height:1;white-space:nowrap;pointer-events:none}
+.anim .gb path{stroke-dasharray:1;stroke-dashoffset:1}
+.anim .gb.in path{animation:gb-traza .7s cubic-bezier(.45,0,.2,1) forwards;animation-delay:calc(var(--gd,.3s) + var(--pi,0) * .22s)}
+@keyframes gb-traza{to{stroke-dashoffset:0}}
+.anim .gb-mano.gb-nota{opacity:0;transform:rotate(var(--r,-6deg)) translateY(4px)}
+.anim .gb-mano.gb-nota.in{animation:gb-nota .5s ease-out forwards;animation-delay:var(--gd,.6s)}
+@keyframes gb-nota{to{opacity:1;transform:rotate(var(--r,-6deg))}}
+
+/* 1 · Portada: subrayado doble bajo «Tiene cuatro cerraduras.» */
+.gb-sub-h{position:relative}
+.gb-sub{left:-4%;bottom:-.28em;width:110%;height:.42em;color:var(--ochre);opacity:.85}
+
+/* 2 · Rayitas de énfasis junto a «Faltan para la apertura» (como el megáfono de la portada) */
+.reloj-lbl.gb-ray-h{position:relative;display:inline-block;padding-left:1.7rem}
+.gb-ray{left:0;top:50%;width:1.3rem;height:1.3rem;transform:translateY(-55%);color:var(--teal)}
+
+/* 3 · Tablero: círculo a mano en «Disponible» + nota «¡empieza aquí!» con flecha */
+.cerradura{position:relative}
+.c-estado.gb-circ-h{position:relative;justify-self:start;padding-inline:.15rem}
+.gb-circ{left:-14%;top:-38%;width:128%;height:176%;color:var(--ochre);opacity:.9}
+.gb-empieza{position:absolute;right:.9rem;bottom:.95rem;color:var(--ochre);font-size:1.35rem;--r:-7deg;z-index:2}
+.gb-flecha-izq{right:calc(100% + .1rem);top:.35rem;width:2.6rem;height:1.6rem;color:var(--ochre)}
+/* palomita a mano en cerraduras ya abiertas */
+.c-estado.gb-check-h{position:relative;padding-right:1.6rem;justify-self:start}
+.gb-check{right:0;top:-.1rem;width:1.3rem;height:1.3rem;color:var(--teal)}
+
+/* 4 · Títulos con chispa (solo Reconocimientos) */
+.gb-chispa-h{position:relative;display:inline-block}
+.gb-chispa{right:-1.9rem;top:-.55rem;width:1.5rem;height:1.5rem;color:var(--ochre)}
+
+/* 5 · Bases: signos ¡! y chispas junto al recuadro del certificado */
+.destacado.dest-cert{position:relative}
+.gb-admira{right:-.2rem;top:-1.5rem;width:2.8rem;height:3.1rem;stroke-width:2.6;color:var(--teal)}
+
+/* 6 · Viñetas a mano en las listas de las bases */
+.base ul.gb-lista{list-style:none;padding-left:1.5rem}
+.base ul.gb-lista>li{position:relative}
+.base ul.gb-lista>li::before{content:"";position:absolute;left:-1.35rem;top:.42em;width:.95rem;height:.8rem;background:var(--teal);opacity:.85;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M3 9C6 7 10 6.5 16 7.5M12 3.5L16.5 7.6 12.4 12' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M3 9C6 7 10 6.5 16 7.5M12 3.5L16.5 7.6 12.4 12' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* 7 · Retos: rayos de festejo alrededor del fragmento ganado */
+.res-frag.gb-frag-h{position:relative}
+.gb-rayos-i,.gb-rayos-d{top:50%;width:2rem;height:2.4rem;transform:translateY(-50%);color:var(--ochre)}
+.gb-rayos-i{left:-2.4rem}.gb-rayos-d{right:-2.4rem}
+
+/* 8 · Reto 1: «Pistas» */
+.gb-pistas-h{position:relative}
+.gb-pistas{position:absolute;left:5.2rem;top:-.35rem;font-size:1.3rem;color:var(--ochre);--r:-5deg;font-weight:600}
+.gb-flecha-abajo{left:calc(100% + .2rem);top:.3rem;width:1.9rem;height:2.1rem;color:var(--ochre)}
+
+@media (max-width:640px){
+  .gb-empieza{position:static;display:block;margin-top:.35rem;font-size:1.2rem;--r:-3deg}
+  .gb-empieza .gb-flecha-izq{display:none}
+  .gb-chispa{right:-1.1rem;top:-.7rem;width:1rem;height:1rem}
+  .gb-rayos-i,.gb-rayos-d{display:none}
+}
+@media print{.gb,.gb-mano{display:none}}

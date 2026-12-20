@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cerradura 02 · Ojos en órbita · OMCT</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="cerraduras.css?v=4">
+<link rel="stylesheet" href="retos.css?v=3">
+<style>
+.bandas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+@media (max-width:640px){.bandas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.banda{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.5rem;display:grid;gap:.35rem}
+.banda canvas,.lab canvas{width:100%;height:auto;image-rendering:pixelated;border-radius:8px;display:block}
+.banda b{font-family:var(--f-mono);font-size:.85rem}
+.banda span{font-size:.8rem;color:var(--muted)}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem;display:grid;gap:.9rem}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-family:var(--f-mono);font-size:1.05rem}
+.formula select{font:inherit;padding:.4rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.escala{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted)}
+.escala i{flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,#8C510A,#D8B365,#F6F2E6,#7FBF7B,#1B7837)}
+.lab-res{font-size:.92rem;color:var(--muted);margin:0}
+.umbral{display:grid;gap:.3rem;font-size:.88rem}
+.umbral output{font-family:var(--f-mono);color:var(--ink)}
+.umbral input{width:100%;accent-color:var(--teal)}
+.pregunta{background:var(--ochre-soft);border-radius:14px;padding:1rem 1.1rem}
+.pregunta h2{font-size:1.35rem;margin-bottom:.4rem}.pregunta p{margin:0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+summary{cursor:pointer;font-weight:600}
+.aviso-sim{font-size:.85rem;background:var(--blue-soft);border-radius:10px;padding:.7rem .9rem;margin:0}
+</style>
+<link rel="stylesheet" href="garabatos.css?v=3">
+</head>
+<body style="--c:#2E8F7A">
+<div class="proto"><div class="wrap"><span>OBSERVATORIO CERRADO · abre el 1 de enero de 2027</span></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="omct-imagotipo.svg" alt="OMCT" width="160" height="37"><small>Observatorio Mexicano de Ciencias de la Tierra</small></a>
+  <a class="tag-juego" href="index.html">← Tablero</a>
+</div></header>
+
+<main class="etapa">
+  <section class="reto-hero">
+    <canvas id="red-fondo" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="reto-txt">
+        <ol class="reto-prog" data-n="2"></ol>
+        <span class="eyebrow tw">Cerradura 02 · Teledetección</span>
+        <h1 class="split">Ojos en órbita</h1>
+        <p class="lead">Un satélite no toma una sola foto: toma varias, cada una con un color de luz distinto, llamadas <b>bandas</b>. Algunas ven luz que nuestros ojos no pueden ver. Combinándolas se descubren cosas que en una foto normal pasan desapercibidas.</p>
+      </div>
+      <div class="reto-emblema" aria-hidden="true"><svg viewBox="0 0 160 160"><defs><clipPath id="em-tierra"><circle cx="80" cy="112" r="36"/></clipPath></defs>
+<ellipse cx="80" cy="112" rx="62" ry="62" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 6" opacity=".6"/>
+<circle cx="80" cy="112" r="36" fill="#4167BC" opacity=".9"/>
+<g clip-path="url(#em-tierra)"><g class="em-giro" style="transform-origin:80px 112px;animation-duration:24s"><path d="M52 96c8-6 18-4 22 2s-2 12 4 16 14-2 16 6-10 14-20 12-14-10-20-14-12-14-2-22z" fill="#5CC49A"/><path d="M92 82c6 0 12 4 10 10s-10 6-12 0 0-10 2-10z" fill="#5CC49A"/><path d="M60 136c6-2 12 2 10 6s-10 2-10-6z" fill="#5CC49A"/></g></g>
+<circle cx="80" cy="112" r="36" fill="none" stroke="#0C193A" stroke-opacity=".25" stroke-width="1.5"/>
+<g class="em-orbita"><path class="em-haz" d="M80 58 L64 92 L96 92Z" fill="#7CF5D4"/>
+<g transform="translate(80 50)"><rect x="-7" y="-6" width="14" height="12" rx="2" fill="currentColor"/><rect x="-27" y="-4" width="17" height="8" fill="#4167BC" stroke="#fff" stroke-width="1"/><rect x="10" y="-4" width="17" height="8" fill="#4167BC" stroke="#fff" stroke-width="1"/><line x1="-10" y1="0" x2="-7" y2="0" stroke="currentColor" stroke-width="2"/><line x1="7" y1="0" x2="10" y2="0" stroke="currentColor" stroke-width="2"/><circle cx="0" cy="8" r="2.5" fill="#7CF5D4"/></g></g></svg></div>
+    </div>
+  </section>
+  <div class="wrap">
+    <p class="aviso-sim"><b>Escena simulada.</b> Estas bandas no son de una imagen real: las generamos con valores típicos de reflectancia para que el reto funcione igual en cualquier celular. Usamos los nombres de las bandas del satélite Sentinel-2.</p>
+
+    <section aria-labelledby="t-bandas">
+      <h2 id="t-bandas" style="font-size:1.35rem;margin-bottom:.6rem">1 · Las cuatro bandas de la escena</h2>
+      <p style="margin:0 0 .8rem">Un lago, un pueblo y un campo de cultivo. Más claro significa que esa superficie refleja más luz de esa banda.</p>
+      <div class="bandas" data-anima>
+        <figure class="banda" style="margin:0"><span class="scan" style="--i:0"><canvas id="c-B3" width="150" height="100" role="img" aria-label="Banda B3, luz verde"></canvas></span><b>B3</b><span>Luz verde</span></figure>
+        <figure class="banda" style="margin:0"><span class="scan" style="--i:1"><canvas id="c-B4" width="150" height="100" role="img" aria-label="Banda B4, luz roja"></canvas></span><b>B4</b><span>Luz roja</span></figure>
+        <figure class="banda" style="margin:0"><span class="scan" style="--i:2"><canvas id="c-B8" width="150" height="100" role="img" aria-label="Banda B8, infrarrojo cercano"></canvas></span><b>B8</b><span>Infrarrojo cercano</span></figure>
+        <figure class="banda" style="margin:0"><span class="scan" style="--i:3"><canvas id="c-B11" width="150" height="100" role="img" aria-label="Banda B11, infrarrojo de onda corta"></canvas></span><b>B11</b><span>Infrarrojo de onda corta</span></figure>
+      </div>
+    </section>
+
+    <section class="lab" aria-labelledby="t-lab">
+      <h2 id="t-lab" style="font-size:1.35rem;margin:0">2 · Tu laboratorio de índices</h2>
+      <p style="margin:0">Un <b>índice normalizado</b> compara dos bandas: (A − B) ÷ (A + B). El resultado va de −1 a 1. Elige A y B, y mira qué aparece.</p>
+      <div class="formula">
+        <span>(</span>
+        <label class="sr-only" for="selA">Banda A</label>
+        <select id="selA"><option value="B3">B3 verde</option><option value="B4" selected>B4 rojo</option><option value="B8">B8 infrarrojo cercano</option><option value="B11">B11 infrarrojo onda corta</option></select>
+        <span>−</span>
+        <label class="sr-only" for="selB">Banda B</label>
+        <select id="selB"><option value="B3" selected>B3 verde</option><option value="B4">B4 rojo</option><option value="B8">B8 infrarrojo cercano</option><option value="B11">B11 infrarrojo onda corta</option></select>
+        <span>) ÷ ( A + B )</span>
+      </div>
+      <div class="indice-marco"><canvas id="c-indice" width="300" height="200" role="img" aria-label="Resultado del índice elegido"></canvas><i class="barrido" aria-hidden="true"></i></div>
+      <div class="escala"><span>−1</span><i></i><span>+1</span></div>
+      <p class="lab-res" id="lab-res" aria-live="polite"></p>
+      <div class="umbral"><label for="umbral">Resaltar valores mayores que <output id="umbral-v">—</output></label><input type="range" id="umbral" min="-1" max="1" step="0.005" value="-1"></div>
+      <label style="font-size:.88rem;display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="gris"> Ver en escala de grises</label>
+    </section>
+
+    <section class="pregunta" aria-labelledby="t-preg">
+      <h2 id="t-preg">La pregunta de la cerradura</h2>
+      <p>Hay una palabra escondida en el campo de cultivo. Las plantas que la forman están solo un poco más sanas que las de alrededor: con la combinación correcta de bandas apenas se nota, y tendrás que afinar el umbral para leerla. ¿Cuál es?</p>
+    </section>
+
+    <form class="campo-llave" data-cerradura="2" autocomplete="off">
+      <label for="respuesta"><b>Tu llave</b> · la palabra que apareció</label>
+      <div class="campo">
+        <input id="respuesta" name="respuesta" type="text" autocapitalize="off" spellcheck="false" required>
+        <button class="btn" type="submit">Probar la llave</button>
+      </div>
+      <div class="resultado" data-resultado role="status" aria-live="polite" hidden></div>
+    </form>
+
+    <details>
+      <summary>Pista</summary>
+      <p>Piensa en qué hace una hoja con la luz que usa para la fotosíntesis, y en qué hace con la luz que no le sirve. Y desconfía de lo que veas en una sola banda.</p>
+    </details>
+
+    <p class="llavero-nota">Valores de reflectancia aproximados, usados con fines didácticos. Cómo funcionan las bandas y el NDVI: Universitat de València (índices de vegetación con Sentinel-2); ESRI. El índice de agua usado aquí es el de McFeeters: (B3 − B8) ÷ (B3 + B8).</p>
+  </div>
+</main>
+
+<script type="application/json" id="paquete-2">[{"v": 1, "iter": 250000, "sal": "2B+jEMlBZSczaJOqwEh0eA==", "iv": "t0VMezY/oWb2G4TI", "ct": "sdiklt+TXYXaAD+khyJOtvfPCVj90b6C1MntyOAlTgqFbTMuSXeTa7C1GvC6gZS557vWhZk3i6koTLufaL+G/u59XGRkl7NchNlT6K6itPnEX6tP0BXL7a8nXn8RKuLTrX5pyy73hChES1l/Dwz3piMuaQDryODruHhzzjHgW8/mDaaO5W7+OUvpoCHUlPMqXYy6XBY1VWUWeMvbR7h69ibuv8Lz2r4idC/FxOaeHfkx7BRC+HRd5CbWS2JCod5fC79LZPTthmTqf45UFEPAz3Y9tSQBX+Tp75jXQ9lTv7+LFlNVhipAGXAbNmbrQmoe8F8IgDeqEOZSb2vKNWUbR8JZwya6y1NqZ1Ah4vU9y9o0DgXTQgXb53dtAAJJP6Q/PUGWcc4sv23Oaslf3cPlg0+11BdYaMAbSUti2zh8qf+F0KJndv87L6Q+869kBg2acR8JF1gK568IyO0c+pr9tLMjLtKxVHduifb+bqt6XDbyl4JN80EQSiWKZ7Jrd6M/UUoNJnrjmDxRuef5larepTVkngcMMgnTZoipR2qTMzzE3weYJAiqo6SkcKQmPxH+Mei6t78poowx5w=="}, {"v": 1, "iter": 250000, "sal": "kmQgs8oJSkd4vW0vQ9w84w==", "iv": "NOCSgH3FTHQUoj02", "ct": "EqcRa5+LPXx1hDZ85WaEsRzszhkquHgEBHJBJYhetUV1fEDRT6H7qwEFqJQiGNYGFWAoMl0lw2S6ZEZZ6i3VqLS8fQF6Q7P2q3gsZJ6R7D3V4XMN3Fn30d0xfOjr5n2YXaf30AGzkTLGYdMfDhQJM6QYYcYLBBm6wZo6fQrcD1KGlbtWJl2UCG7afjajeIGgOB5ir/+VTQV/NOTMPc581DuM58mHDfVWrsra6AA7ftnnGPuCvCis0vghGfTBCOKflwc3c6/wBZkv9JXlvqt89mncEdIXxO7zVtqO85plyc1BOqkB24x6NpHPwquGoIuPaGWwr0+71Vwfs/xYHHdd6r32QXBrJPcYmfGxNYzPKgbF1tmHq3HXuWa9U3GiVFcQgq7ghQGDIbnm3DP0BGFg9rcYxiwGdtz38nLLNMMZzlwHqsZp2cahOooS34E0OKmRO/5bGX+tNswxSQN/rnV7fPMZ4EVkwWPjp9kQ1dO4IEW7i8lisrBW1QlObSlWVi/FLvLx/lAB+B2HNg9tAJBG+MzOcXFIGytgEGZ88aK5WlRpgXfx5DlJCSnRKcTLRQyRe05ex4szUQMFOg=="}]</script>
+<script>
+(function () {
+  "use strict";
+  var W = 300, H = 200;
+  /* Valores típicos aproximados de reflectancia (fines didácticos) */
+  var R = {
+    agua:     { B3: 0.06, B4: 0.04, B8: 0.02, B11: 0.01 },
+    sana:     { B3: 0.09, B4: 0.04, B8: 0.48, B11: 0.20 },
+    estres:   { B3: 0.09, B4: 0.045, B8: 0.41, B11: 0.20 },
+    suelo:    { B3: 0.12, B4: 0.18, B8: 0.25, B11: 0.35 },
+    pueblo:   { B3: 0.15, B4: 0.17, B8: 0.20, B11: 0.25 },
+    bosque:   { B3: 0.06, B4: 0.03, B8: 0.38, B11: 0.15 }
+  };
+  /* Máscara con la palabra escondida */
+  var m = document.createElement("canvas"); m.width = W; m.height = H;
+  var mc = m.getContext("2d");
+  mc.fillStyle = "#000"; mc.fillRect(0, 0, W, H);
+  mc.fillStyle = "#fff"; mc.font = "bold 46px Arial, Helvetica, sans-serif"; mc.textBaseline = "middle"; mc.textAlign = "center";
+  mc.fillText("MILPA", 205, 128);
+  var mask = mc.getImageData(0, 0, W, H).data;
+  /* Señuelo: una sombra con forma de palabra. Cambia el brillo de todas las bandas por igual, así que el índice normalizado la borra */
+  var d = document.createElement("canvas"); d.width = W; d.height = H;
+  var dc = d.getContext("2d");
+  dc.fillStyle = "#000"; dc.fillRect(0, 0, W, H);
+  dc.fillStyle = "#fff"; dc.font = "bold 40px Georgia, serif"; dc.textBaseline = "middle"; dc.textAlign = "center";
+  dc.save(); dc.translate(214, 126); dc.rotate(-0.12); dc.fillText("SOMBRA", 0, 0); dc.restore();
+  var decoy = dc.getImageData(0, 0, W, H).data;
+  /* Letras al azar que suben o bajan B4 y B8 por igual: solo el NDVI (B8 − B4) las borra; en cualquier otra combinación esconden la palabra */
+  var ru = document.createElement("canvas"); ru.width = W; ru.height = H;
+  var rc = ru.getContext("2d"), letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", ss = 777;
+  function r2() { ss = (ss * 16807) % 2147483647; return ss / 2147483647; }
+  rc.fillStyle = "#000"; rc.fillRect(0, 0, W, H);
+  rc.globalCompositeOperation = "lighter"; rc.font = "bold 46px Arial, Helvetica, sans-serif"; rc.textBaseline = "middle"; rc.textAlign = "center";
+  for (var q = 0; q < 44; q++) {
+    rc.fillStyle = q % 2 ? "rgb(80,0,0)" : "rgb(0,80,0)";
+    rc.save(); rc.translate(140 + r2() * 160, 64 + r2() * 128); rc.rotate((r2() - 0.5) * 0.6);
+    rc.fillText(letras[Math.floor(r2() * 26)], 0, 0); rc.restore();
+  }
+  var ruido = rc.getImageData(0, 0, W, H).data;
+  /* Ruido determinista */
+  var s = 12345; function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
+  var bandas = { B3: new Float32Array(W * H), B4: new Float32Array(W * H), B8: new Float32Array(W * H), B11: new Float32Array(W * H) };
+  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+    var i = y * W + x, tipo;
+    var lago = Math.pow((x - 62) / 52, 2) + Math.pow((y - 92) / 62, 2) < 1;
+    if (lago) tipo = "agua";
+    else if (x < 128 && y < 30) tipo = "bosque";
+    else if (x < 128 && y > 165) tipo = "pueblo";
+    else if (x >= 128 && x < 138) tipo = "suelo";
+    else if (x >= 138 && y > 62 && y < 194) tipo = mask[i * 4] > 128 ? "sana" : "estres";
+    else if (x >= 138) tipo = "bosque";
+    else tipo = "suelo";
+    /* Sombras del relieve: cambian el brillo de todas las bandas por igual */
+    var luz = lago ? 1 : 0.75 + 0.25 * Math.sin(x / 23 + y / 31);
+    var fr = 1;
+    if (x >= 138 && y > 62 && y < 194) { luz = decoy[i * 4] > 128 ? 0.5 : 1; fr = Math.exp((ruido[i * 4] - ruido[i * 4 + 1]) / 80 * 0.69); }
+    for (var b in bandas) {
+      var v = R[tipo][b] * luz * (b === "B4" || b === "B8" ? fr : 1) * (1 + (rnd() - 0.5) * 0.12);
+      bandas[b][i] = Math.max(0.001, v);
+    }
+  }
+  function pintarBanda(id, arr) {
+    var cv = document.getElementById(id), cx = cv.getContext("2d"), img = cx.createImageData(150, 100);
+    for (var y = 0; y < 100; y++) for (var x = 0; x < 150; x++) {
+      var v = Math.min(255, arr[(y * 2) * W + x * 2] / 0.5 * 255), k = (y * 150 + x) * 4;
+      img.data[k] = img.data[k + 1] = img.data[k + 2] = v; img.data[k + 3] = 255;
+    }
+    cx.putImageData(img, 0, 0);
+  }
+  ["B3", "B4", "B8", "B11"].forEach(function (b) { pintarBanda("c-" + b, bandas[b]); });
+  var PAL = [[140, 81, 10], [216, 179, 101], [246, 242, 230], [127, 191, 123], [27, 120, 55]];
+  function color(v) {
+    var t = (v + 1) / 2 * 4, k = Math.min(3, Math.floor(t)), f = t - k, a = PAL[k], c = PAL[k + 1];
+    return [a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f, a[2] + (c[2] - a[2]) * f];
+  }
+  var selA = document.getElementById("selA"), selB = document.getElementById("selB"), gris = document.getElementById("gris");
+  var cv = document.getElementById("c-indice"), cx = cv.getContext("2d"), res = document.getElementById("lab-res");
+  /* El resultado se dibuja con un barrido, como si el satélite pasara de nuevo */
+  var rapido = false, barra = document.querySelector(".barrido"), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, anim = 0;
+  function barrer(img) {
+    cancelAnimationFrame(anim);
+    if (quieto || rapido) { barra.style.opacity = 0; cx.putImageData(img, 0, 0); return; }
+    var t0 = performance.now(), dur = 700, hecho = 0;
+    (function paso(now) {
+      var f = Math.min(1, (now - t0) / dur), filas = Math.round(f * H);
+      if (filas > hecho) { cx.putImageData(img, 0, 0, 0, hecho, W, filas - hecho); hecho = filas; }
+      barra.style.opacity = f < 1 ? 1 : 0; barra.style.top = (f * 100) + "%";
+      if (f < 1) anim = requestAnimationFrame(paso);
+    })(t0);
+  }
+  function calcular() {
+    var A = bandas[selA.value], B = bandas[selB.value], img = cx.createImageData(W, H);
+    if (selA.value === selB.value) {
+      cancelAnimationFrame(anim); barra.style.opacity = 0;
+      cx.fillStyle = "#F6F2E6"; cx.fillRect(0, 0, W, H);
+      res.textContent = "Elegiste la misma banda dos veces: el índice vale 0 en todas partes. Prueba con dos bandas distintas.";
+      return;
+    }
+    var u = parseFloat(umbral.value), usa = u > -1, campo = [];
+    umbralV.textContent = usa ? u.toFixed(3) : "—";
+    for (var i = 0; i < W * H; i++) {
+      var v = (A[i] - B[i]) / (A[i] + B[i]), c, px = i % W, py = (i / W) | 0;
+      if (px >= 138 && py > 62 && py < 194 && (i & 7) === 0) campo.push(v);
+      if (gris.checked) { var g = (v + 1) / 2 * 255; c = [g, g, g]; } else c = color(v);
+      if (usa) c = v > u ? [242, 193, 78] : [c[0] * 0.25 + 20, c[1] * 0.25 + 25, c[2] * 0.25 + 40];
+      img.data[i * 4] = c[0]; img.data[i * 4 + 1] = c[1]; img.data[i * 4 + 2] = c[2]; img.data[i * 4 + 3] = 255;
+    }
+    barrer(img);
+    /* Solo datos, sin decir cuál es el índice correcto: el rango que toma en el campo de cultivo */
+    campo.sort(function (x, y) { return x - y; });
+    var p5 = campo[Math.floor(campo.length * 0.05)], p95 = campo[Math.floor(campo.length * 0.95)];
+    res.textContent = "(" + selA.value + " − " + selB.value + ") ÷ (" + selA.value + " + " + selB.value + "). En el campo de cultivo, la mayoría de los valores va de " + p5.toFixed(2) + " a " + p95.toFixed(2) + ".";
+    res.classList.remove("nuevo"); void res.offsetWidth; res.classList.add("nuevo");
+  }
+  var umbral = document.getElementById("umbral"), umbralV = document.getElementById("umbral-v"), espera = 0;
+  selA.addEventListener("change", calcular); selB.addEventListener("change", calcular); gris.addEventListener("change", calcular);
+  umbral.addEventListener("input", function () { clearTimeout(espera); espera = setTimeout(function () { rapido = true; calcular(); rapido = false; }, 40); });
+  calcular();
+})();
+</script>
+<script src="etapas.js?v=12"></script>
+<script src="cerraduras.js?v=5"></script>
+<script src="retos.js?v=2"></script>
+<script src="animaciones.js?v=2"></script>
+<script src="garabatos.js?v=3"></script>
+</body>
+</html>

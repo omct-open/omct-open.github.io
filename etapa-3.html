@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cerradura 03 · El último refugio · OMCT</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="cerraduras.css?v=4">
+<link rel="stylesheet" href="retos.css?v=3">
+<style>
+.historia{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;display:grid;gap:.9rem}
+.paso{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);letter-spacing:.06em}
+.historia h2{font-size:1.4rem;margin:0}
+.historia p{margin:0}
+.opciones{display:grid;gap:.6rem}
+.opcion{text-align:left;font:inherit;padding:.8rem 1rem;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;gap:.7rem;align-items:flex-start}
+.opcion:hover{border-color:var(--blue)}
+.opcion b{font-family:var(--f-mono);color:var(--blue)}
+.efecto{border-radius:12px;padding:.8rem 1rem;background:var(--blue-soft)}
+.efecto.bien{background:var(--teal-soft)}.efecto.mal{background:var(--ochre-soft)}
+.medidores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+@media (max-width:560px){.medidores{grid-template-columns:1fr}}
+.medidor{font-size:.82rem;color:var(--muted);display:grid;gap:.25rem}
+.barra{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--teal)}
+.barra.inv i{background:var(--ochre)}
+.cadena{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.85rem}
+.cadena span{padding:.25rem .55rem;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+</style>
+<link rel="stylesheet" href="garabatos.css?v=3">
+</head>
+<body style="--c:#C16210">
+<div class="proto"><div class="wrap"><span>OBSERVATORIO CERRADO · abre el 1 de enero de 2027</span></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="omct-imagotipo.svg" alt="OMCT" width="160" height="37"><small>Observatorio Mexicano de Ciencias de la Tierra</small></a>
+  <a class="tag-juego" href="index.html">← Tablero</a>
+</div></header>
+
+<main class="etapa">
+  <section class="reto-hero">
+    <canvas id="red-fondo" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="reto-txt">
+        <ol class="reto-prog" data-n="3"></ol>
+        <span class="eyebrow tw">Cerradura 03 · Biósfera</span>
+        <h1 class="split">El último refugio</h1>
+        <p class="lead">Xochimilco, 2027. Te unes a un grupo de chinamperas, chinamperos y biólogos que quieren salvar al ajolote. En 1998 había unos <b>seis mil ajolotes por kilómetro cuadrado</b> en los canales; en 2014 quedaban unos <b>36</b>. Tienes cuatro decisiones para cambiar esta historia.</p>
+      </div>
+      <div class="reto-emblema" aria-hidden="true"><svg viewBox="0 0 160 160"><circle cx="82" cy="88" r="68" fill="#2E8F7A" opacity=".1"/>
+<path d="M8 128c16-6 28 6 44 0s28-6 44 0 28 6 56 0" fill="none" stroke="#2E8F7A" stroke-width="2" opacity=".45"/>
+<path d="M20 136c8-4 14 0 20-2M120 136c10-5 18-1 26-3" fill="none" stroke="#2E8F7A" stroke-width="1.5" opacity=".3"/>
+<circle class="em-burbuja" style="--d:0s" cx="22" cy="70" r="3.5" fill="none" stroke="#2E8F7A" stroke-width="1.4"/><circle class="em-burbuja" style="--d:1.2s" cx="14" cy="78" r="2.3" fill="none" stroke="#2E8F7A" stroke-width="1.4"/><circle class="em-burbuja" style="--d:2.3s" cx="28" cy="62" r="2.8" fill="none" stroke="#2E8F7A" stroke-width="1.4"/>
+<g class="em-nada">
+<g class="em-branquia" style="transform-origin:58px 78px;animation-delay:-0.0s"><path d="M57.6 75.7L54.1 78.4M57.6 75.7L61.8 77.0M57.2 73.5L54.0 76.1M57.2 73.5L61.1 74.8M56.8 71.2L53.9 73.7M56.8 71.2L60.4 72.6M56.4 68.9L53.8 71.4M56.4 68.9L59.7 70.4M56.0 66.6L53.6 69.1M56.0 66.6L59.0 68.1M55.6 64.4L53.5 66.8M55.6 64.4L58.4 65.9" stroke="#D0607F" stroke-width="1.2" stroke-linecap="round"/><path d="M58 78L55.4 63.2" stroke="#C9496C" stroke-width="2.6" stroke-linecap="round"/></g>
+<path d="M66 103Q64.6 109.6 64 114L67 113Q71.6 108.5 75 103Z" fill="#E89AAE"/><path d="M64 114l3.0 4" stroke="#E89AAE" stroke-width="1.8" stroke-linecap="round"/><path d="M64 114l0.6 4" stroke="#E89AAE" stroke-width="1.8" stroke-linecap="round"/><path d="M64 114l-1.8 4" stroke="#E89AAE" stroke-width="1.8" stroke-linecap="round"/><path d="M64 114l-4.2 4" stroke="#E89AAE" stroke-width="1.8" stroke-linecap="round"/><path d="M110 102Q113.4 108.6 120 113L123 112Q120.4 107.5 119 102Z" fill="#E89AAE"/><path d="M120 113l-3.0 4" stroke="#E89AAE" stroke-width="1.8" stroke-linecap="round"/><path d="M120 113l-0.6 4" stroke="#E89AAE" stroke-width="1.8" stroke-linecap="round"/><path d="M120 113l1.8 4" stroke="#E89AAE" stroke-width="1.8" stroke-linecap="round"/><path d="M120 113l4.2 4" stroke="#E89AAE" stroke-width="1.8" stroke-linecap="round"/>
+<path class="em-aleta" d="M66 84C88 70 122 74 155 92C128 86 98 82 66 86Z" fill="#FBD3DE" stroke="#F0A0B4" stroke-width=".8"/>
+<path d="M98 104C122 106 142 100 155 92C140 104 120 111 98 108Z" fill="#FBD3DE" stroke="#F0A0B4" stroke-width=".8"/>
+<path d="M46 83C70 80 96 80 116 84C133 87 146 90 155 92C144 98 128 103 110 105C90 107 68 108 50 105Z" fill="#F7B6C6"/>
+<path d="M74 89q1.5 7 0 14" fill="none" stroke="#EBA0B3" stroke-width="1"/><path d="M79 89q1.5 7 0 14" fill="none" stroke="#EBA0B3" stroke-width="1"/><path d="M84 89q1.5 7 0 14" fill="none" stroke="#EBA0B3" stroke-width="1"/><path d="M89 89q1.5 7 0 14" fill="none" stroke="#EBA0B3" stroke-width="1"/><path d="M94 89q1.5 7 0 14" fill="none" stroke="#EBA0B3" stroke-width="1"/><path d="M99 89q1.5 7 0 14" fill="none" stroke="#EBA0B3" stroke-width="1"/>
+<path d="M18 93C18 79 32 72 48 73C61 74 69 82 69 93C69 103 59 108 44 108C29 108 18 103 18 93Z" fill="#F7B6C6"/>
+<g class="em-branquia" style="transform-origin:58px 80px;animation-delay:-0.4s"><path d="M58.7 77.8L54.3 78.5M58.7 77.8L61.9 80.9M59.4 75.6L55.2 76.3M59.4 75.6L62.4 78.7M60.1 73.4L56.1 74.2M60.1 73.4L63.0 76.4M60.9 71.2L57.0 72.0M60.9 71.2L63.5 74.1M61.6 69.0L57.9 69.9M61.6 69.0L64.0 71.9M62.3 66.8L58.8 67.8M62.3 66.8L64.5 69.6M63.0 64.6L59.7 65.6M63.0 64.6L65.1 67.4M63.7 62.4L60.6 63.5M63.7 62.4L65.6 65.1M64.4 60.2L61.5 61.3M64.4 60.2L66.1 62.8" stroke="#E07592" stroke-width="1.2" stroke-linecap="round"/><path d="M58 80L64.8 59.1" stroke="#D9577A" stroke-width="2.6" stroke-linecap="round"/></g><g class="em-branquia" style="transform-origin:62px 83px;animation-delay:-0.8s"><path d="M63.6 81.4L59.4 79.9M63.6 81.4L65.1 85.6M65.3 79.7L61.2 78.5M65.3 79.7L66.5 83.8M66.9 78.1L63.0 77.0M66.9 78.1L68.0 82.0M68.6 76.4L64.7 75.5M68.6 76.4L69.5 80.3M70.2 74.8L66.5 74.0M70.2 74.8L71.0 78.5M71.8 73.2L68.3 72.5M71.8 73.2L72.5 76.7M73.5 71.5L70.1 71.0M73.5 71.5L74.0 74.9M75.1 69.9L71.8 69.5M75.1 69.9L75.5 73.2M76.7 68.3L73.6 68.0M76.7 68.3L77.0 71.4" stroke="#E07592" stroke-width="1.2" stroke-linecap="round"/><path d="M62 83L77.6 67.4" stroke="#D9577A" stroke-width="2.6" stroke-linecap="round"/></g><g class="em-branquia" style="transform-origin:65px 88px;animation-delay:-1.2s"><path d="M67.2 87.1L63.9 84.2M67.2 87.1L66.8 91.5M69.5 86.2L66.2 83.5M69.5 86.2L69.0 90.4M71.7 85.3L68.5 82.9M71.7 85.3L71.1 89.2M73.9 84.4L70.9 82.2M73.9 84.4L73.2 88.1M76.1 83.5L73.2 81.5M76.1 83.5L75.4 87.0M78.4 82.6L75.5 80.9M78.4 82.6L77.5 85.8M80.6 81.7L77.8 80.2M80.6 81.7L79.6 84.7" stroke="#E07592" stroke-width="1.2" stroke-linecap="round"/><path d="M65 88L81.7 81.3" stroke="#D9577A" stroke-width="2.6" stroke-linecap="round"/></g>
+<path d="M60 104Q57.8 111.2 56 116L59 115Q64.8 110.0 69 104Z" fill="#F7B6C6"/><path d="M56 116l3.0 4" stroke="#F7B6C6" stroke-width="1.8" stroke-linecap="round"/><path d="M56 116l0.6 4" stroke="#F7B6C6" stroke-width="1.8" stroke-linecap="round"/><path d="M56 116l-1.8 4" stroke="#F7B6C6" stroke-width="1.8" stroke-linecap="round"/><path d="M56 116l-4.2 4" stroke="#F7B6C6" stroke-width="1.8" stroke-linecap="round"/><path d="M104 103Q107.8 110.2 115 115L118 114Q114.8 109.0 113 103Z" fill="#F7B6C6"/><path d="M115 115l-3.0 4" stroke="#F7B6C6" stroke-width="1.8" stroke-linecap="round"/><path d="M115 115l-0.6 4" stroke="#F7B6C6" stroke-width="1.8" stroke-linecap="round"/><path d="M115 115l1.8 4" stroke="#F7B6C6" stroke-width="1.8" stroke-linecap="round"/><path d="M115 115l4.2 4" stroke="#F7B6C6" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M21 97Q30 102.5 42 99.5" fill="none" stroke="#B8506C" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="33" cy="87" r="2.8" fill="#0C193A"/><circle cx="34" cy="86" r=".9" fill="#fff"/>
+<ellipse cx="40" cy="98" rx="4" ry="2.2" fill="#F08BA5" opacity=".5"/>
+<circle cx="40" cy="80" r="1.1" fill="#E68AA2" opacity=".55"/><circle cx="46" cy="83" r="0.9" fill="#E68AA2" opacity=".55"/><circle cx="30" cy="82" r="0.8" fill="#E68AA2" opacity=".55"/><circle cx="84" cy="86" r="1" fill="#E68AA2" opacity=".55"/><circle cx="98" cy="85" r="0.9" fill="#E68AA2" opacity=".55"/><circle cx="120" cy="89" r="1" fill="#E68AA2" opacity=".55"/><circle cx="70" cy="86" r="0.8" fill="#E68AA2" opacity=".55"/>
+</g></svg></div>
+    </div>
+  </section>
+  <div class="wrap">
+
+    <section aria-label="Cadena trófica">
+      <p class="paso">QUIÉN COME A QUIÉN EN EL CANAL</p>
+      <div class="cadena"><span>Algas y plantas</span>→<span>Zooplancton e insectos acuáticos</span>→<span>Ajolote</span>→<span>Garzas</span></div>
+      <p class="llavero-nota" style="margin-top:.5rem">Las carpas y tilapias, peces introducidos en los años sesenta, entran a esta cadena: se comen los huevos y las crías del ajolote y compiten por su alimento.</p>
+    </section>
+
+    <figure class="canal" aria-label="Escena del canal">
+      <svg viewBox="0 0 600 240" role="img" aria-label="Corte de un canal de Xochimilco. El color del agua y el número de ajolotes, carpas, tilapias y plantas cambian con tus decisiones." id="escena">
+        <defs><linearGradient id="s-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3F2"/><stop offset="1" stop-color="#EEF5FA"/></linearGradient><g id="s-ajo"><path d="M-30 0c-10-2-16-9-15-15 6 4 12 7 20 8z" fill="#F0A0B4"/><ellipse cx="-6" cy="0" rx="24" ry="9" fill="#F7B6C6"/><path d="M-16 7l-4 8M2 7l3 8M-18-6l-5-5M3-7l4-5" stroke="#E68AA2" stroke-width="3.4" stroke-linecap="round"/><g stroke="#D9577A" stroke-width="2.2" stroke-linecap="round"><path d="M16-9l-4-9M20-9l1-10M24-6l6-7M16 9l-5 8M21 10l0 9M25 7l7 5"/></g><ellipse cx="20" cy="0" rx="14" ry="12" fill="#F7B6C6"/><circle cx="26" cy="-3" r="2.2" fill="#0C193A"/><path d="M23 4q5 3 9-1" fill="none" stroke="#0C193A" stroke-width="1.4" stroke-linecap="round"/></g><g id="s-pez"><path d="M-22 0l-10-9v18z" fill="#B8742E"/><ellipse cx="0" cy="0" rx="22" ry="10" fill="#D08A3A"/><path d="M-4-9q6-8 14-2" fill="#B8742E"/><circle cx="14" cy="-2" r="1.8" fill="#0C193A"/><path d="M-6-6v12M2-7v14" stroke="#B8742E" stroke-width="1" opacity=".6"/></g><g id="s-tila"><path d="M-20 0l-9-8v16z" fill="#6E7A86"/><ellipse cx="0" cy="0" rx="20" ry="11" fill="#8E99A4"/><path d="M-10-10q10-8 22 0" fill="#6E7A86"/><circle cx="13" cy="-2" r="1.8" fill="#0C193A"/><path d="M-8-8v16M0-10v20M8-8v16" stroke="#6E7A86" stroke-width="1.2" opacity=".7"/></g></defs>
+        <rect width="600" height="70" fill="url(#s-cielo)"/>
+        <path d="M0 70V44h60q20-4 40 0h20v26z" fill="#7A6142"/><path d="M0 44h120" stroke="#5E9E4E" stroke-width="5"/>
+        <path d="M600 70V40h-64q-14-3-30 0v30z" fill="#7A6142"/><path d="M600 40h-94" stroke="#5E9E4E" stroke-width="5"/>
+        <g><rect x="18.5" y="6.0" width="3" height="38" fill="#6B4F2E"/><ellipse cx="20" cy="8.0" rx="7" ry="22" fill="#3E8E5A"/><ellipse cx="20" cy="4.0" rx="4" ry="14" fill="#56A86D"/></g><g><rect x="106.5" y="6.0" width="3" height="38" fill="#6B4F2E"/><ellipse cx="108" cy="8.0" rx="7" ry="22" fill="#3E8E5A"/><ellipse cx="108" cy="4.0" rx="4" ry="14" fill="#56A86D"/></g><g><rect x="528.5" y="2.0" width="3" height="38" fill="#6B4F2E"/><ellipse cx="530" cy="4.0" rx="7" ry="22" fill="#3E8E5A"/><ellipse cx="530" cy="0.0" rx="4" ry="14" fill="#56A86D"/></g><g><rect x="583.5" y="2.0" width="3" height="38" fill="#6B4F2E"/><ellipse cx="585" cy="4.0" rx="7" ry="22" fill="#3E8E5A"/><ellipse cx="585" cy="0.0" rx="4" ry="14" fill="#56A86D"/></g>
+        <g class="c-flota"><g transform="translate(70 20)"><path d="M0 34l-4 14M6 34l2 14" stroke="#33405A" stroke-width="1.6"/><ellipse cx="2" cy="28" rx="13" ry="8" fill="#fff" stroke="#C7D0DD"/><path d="M10 24q8-10 2-20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M10 24q8-10 2-20" fill="none" stroke="#C7D0DD" stroke-width="1"/><circle cx="12" cy="3" r="4" fill="#fff" stroke="#C7D0DD"/><path d="M15 3l11 2-11 1z" fill="#E1A93A"/></g></g>
+        <rect class="c-agua" id="agua" x="0" y="70" width="600" height="170" fill="#8C8A4E"/>
+        <rect x="0" y="70" width="600" height="170" fill="url(#s-cielo)" opacity=".12"/>
+        <g class="c-ola"><path d="M-60 70q15 -5 30 0t30 0q15 -5 30 0t30 0q15 -5 30 0t30 0q15 -5 30 0t30 0q15 -5 30 0t30 0q15 -5 30 0t30 0q15 -5 30 0t30 0q15 -5 30 0t30 0q15 -5 30 0t30 0q15 -5 30 0t30 0q15 -5 30 0t30 0q15 -5 30 0t30 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></g>
+        <g class="c-ola b"><path d="M-60 82q15 -4 30 0t30 0q15 -4 30 0t30 0q15 -4 30 0t30 0q15 -4 30 0t30 0q15 -4 30 0t30 0q15 -4 30 0t30 0q15 -4 30 0t30 0q15 -4 30 0t30 0q15 -4 30 0t30 0q15 -4 30 0t30 0q15 -4 30 0t30 0q15 -4 30 0t30 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/></g>
+        <g id="plantas"><path class="c-bicho c-planta fuera" style="--dl:-2.1s" d="M40 240c-6-11 6-16 0-27M45 240c4-8 -6-14 2-22M35 240c-4-8 5-12 -3-18" fill="none" stroke="#3E8E5A" stroke-width="3" stroke-linecap="round"/><path class="c-bicho c-planta fuera" style="--dl:-2.3s" d="M95 240c-6-14 6-20 0-34M100 240c4-10 -6-17 2-27M90 240c-4-10 5-15 -3-22" fill="none" stroke="#3E8E5A" stroke-width="3" stroke-linecap="round"/><path class="c-bicho c-planta fuera" style="--dl:-2.6s" d="M150 240c-6-18 6-27 0-45M155 240c4-14 -6-22 2-36M145 240c-4-14 5-20 -3-29" fill="none" stroke="#3E8E5A" stroke-width="3" stroke-linecap="round"/><path class="c-bicho c-planta fuera" style="--dl:-1.0s" d="M215 240c-6-12 6-17 0-29M220 240c4-9 -6-14 2-23M210 240c-4-9 5-13 -3-19" fill="none" stroke="#3E8E5A" stroke-width="3" stroke-linecap="round"/><path class="c-bicho c-planta fuera" style="--dl:-0.9s" d="M285 240c-6-12 6-19 0-31M290 240c4-9 -6-16 2-25M280 240c-4-9 5-14 -3-20" fill="none" stroke="#3E8E5A" stroke-width="3" stroke-linecap="round"/><path class="c-bicho c-planta fuera" style="--dl:-0.1s" d="M350 240c-6-10 6-16 0-26M355 240c4-8 -6-13 2-21M345 240c-4-8 5-12 -3-17" fill="none" stroke="#3E8E5A" stroke-width="3" stroke-linecap="round"/><path class="c-bicho c-planta fuera" style="--dl:-2.7s" d="M445 240c-6-11 6-17 0-28M450 240c4-8 -6-14 2-22M440 240c-4-8 5-13 -3-18" fill="none" stroke="#3E8E5A" stroke-width="3" stroke-linecap="round"/><path class="c-bicho c-planta fuera" style="--dl:-2.2s" d="M520 240c-6-14 6-21 0-35M525 240c4-10 -6-18 2-28M515 240c-4-10 5-16 -3-23" fill="none" stroke="#3E8E5A" stroke-width="3" stroke-linecap="round"/><path class="c-bicho c-planta fuera" style="--dl:-0.1s" d="M575 240c-6-14 6-22 0-36M580 240c4-11 -6-18 2-29M570 240c-4-11 5-16 -3-23" fill="none" stroke="#3E8E5A" stroke-width="3" stroke-linecap="round"/></g>
+        <g class="c-refugio fuera" id="refugio"><path d="M436 240V64" stroke="#7A6A3A" stroke-width="3" stroke-linecap="round"/><ellipse cx="436" cy="61" rx="2.6" ry="8" fill="#8E7B43"/><path d="M440 240V65" stroke="#7A6A3A" stroke-width="3" stroke-linecap="round"/><ellipse cx="440" cy="57" rx="2.6" ry="8" fill="#8E7B43"/><path d="M444 240V61" stroke="#7A6A3A" stroke-width="3" stroke-linecap="round"/><ellipse cx="444" cy="54" rx="2.6" ry="8" fill="#8E7B43"/><path d="M448 240V57" stroke="#7A6A3A" stroke-width="3" stroke-linecap="round"/><ellipse cx="448" cy="62" rx="2.6" ry="8" fill="#8E7B43"/><text x="458" y="86" font-size="11" font-family="IBM Plex Mono, monospace" fill="#fff">REFUGIO →</text></g>
+        <g id="peces"><g class="c-bicho c-pez" transform="translate(80 110) scale(.6)"><g class="c-nado" style="--dx:102px;--t:11s;--dl:-4s"><use href="#s-pez"/></g></g><g class="c-bicho c-pez" transform="translate(200 130) scale(-.6 .6)"><g class="c-nado" style="--dx:145px;--t:11s;--dl:-4s"><use href="#s-tila"/></g></g><g class="c-bicho c-pez" transform="translate(300 100) scale(-.6 .6)"><g class="c-nado" style="--dx:170px;--t:10s;--dl:-9s"><use href="#s-pez"/></g></g><g class="c-bicho c-pez" transform="translate(140 175) scale(.6)"><g class="c-nado" style="--dx:175px;--t:10s;--dl:-2s"><use href="#s-tila"/></g></g><g class="c-bicho c-pez" transform="translate(380 200) scale(-.6 .6)"><g class="c-nado" style="--dx:148px;--t:9s;--dl:-0s"><use href="#s-pez"/></g></g><g class="c-bicho c-pez" transform="translate(260 160) scale(-.6 .6)"><g class="c-nado" style="--dx:92px;--t:10s;--dl:-4s"><use href="#s-tila"/></g></g><g class="c-bicho c-pez" transform="translate(60 200) scale(.6)"><g class="c-nado" style="--dx:155px;--t:8s;--dl:-3s"><use href="#s-pez"/></g></g><g class="c-bicho c-pez" transform="translate(350 130) scale(-.6 .6)"><g class="c-nado" style="--dx:170px;--t:8s;--dl:-7s"><use href="#s-tila"/></g></g><g class="c-bicho c-pez" transform="translate(220 95) scale(.6)"><g class="c-nado" style="--dx:122px;--t:9s;--dl:-6s"><use href="#s-pez"/></g></g><g class="c-bicho c-pez" transform="translate(420 150) scale(.6)"><g class="c-nado" style="--dx:125px;--t:9s;--dl:-1s"><use href="#s-tila"/></g></g></g>
+        <g id="ajolotes"><g class="c-bicho c-ajo fuera" transform="translate(110 140) scale(-.62 .62)"><g class="c-flota" style="--dl:-0.2s"><g class="c-nado" style="--dx:95px;--t:18s;--dl:-7s"><use href="#s-ajo"/></g></g></g><g class="c-bicho c-ajo fuera" transform="translate(250 185) scale(-.62 .62)"><g class="c-flota" style="--dl:-0.1s"><g class="c-nado" style="--dx:73px;--t:18s;--dl:-8s"><use href="#s-ajo"/></g></g></g><g class="c-bicho c-ajo fuera" transform="translate(470 120) scale(.62)"><g class="c-flota" style="--dl:-0.1s"><g class="c-nado" style="--dx:142px;--t:20s;--dl:-8s"><use href="#s-ajo"/></g></g></g><g class="c-bicho c-ajo fuera" transform="translate(330 150) scale(.62)"><g class="c-flota" style="--dl:-1.6s"><g class="c-nado" style="--dx:92px;--t:13s;--dl:-4s"><use href="#s-ajo"/></g></g></g><g class="c-bicho c-ajo fuera" transform="translate(520 195) scale(-.62 .62)"><g class="c-flota" style="--dl:-1.7s"><g class="c-nado" style="--dx:66px;--t:16s;--dl:-12s"><use href="#s-ajo"/></g></g></g><g class="c-bicho c-ajo fuera" transform="translate(180 210) scale(.62)"><g class="c-flota" style="--dl:-0.3s"><g class="c-nado" style="--dx:84px;--t:16s;--dl:-10s"><use href="#s-ajo"/></g></g></g><g class="c-bicho c-ajo fuera" transform="translate(420 175) scale(.62)"><g class="c-flota" style="--dl:-1.7s"><g class="c-nado" style="--dx:73px;--t:17s;--dl:-10s"><use href="#s-ajo"/></g></g></g><g class="c-bicho c-ajo fuera" transform="translate(560 145) scale(-.62 .62)"><g class="c-flota" style="--dl:-0.5s"><g class="c-nado" style="--dx:116px;--t:15s;--dl:-7s"><use href="#s-ajo"/></g></g></g></g>
+        <circle class="c-burbuja" style="--dl:-1.2s" cx="186" cy="229" r="3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle class="c-burbuja" style="--dl:-1.6s" cx="109" cy="198" r="3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle class="c-burbuja" style="--dl:-0.8s" cx="484" cy="198" r="2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle class="c-burbuja" style="--dl:-1.0s" cx="192" cy="201" r="3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle class="c-burbuja" style="--dl:-0.0s" cx="75" cy="209" r="2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle class="c-burbuja" style="--dl:-1.5s" cx="401" cy="198" r="3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle class="c-burbuja" style="--dl:-0.4s" cx="242" cy="207" r="2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle class="c-burbuja" style="--dl:-0.5s" cx="93" cy="183" r="3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle class="c-burbuja" style="--dl:-0.7s" cx="183" cy="218" r="2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>
+      </svg>
+      <figcaption>Tu canal hoy. Tus decisiones lo cambiarán, pero los efectos solo se verán al final, cuando pase el tiempo.</figcaption>
+    </figure>
+
+    <div class="medidores" aria-label="Estado del ecosistema">
+      <div class="medidor"><span>Ajolotes <span class="val" id="v-ajo"></span></span><div class="barra"><i id="m-ajo" style="width:15%"></i></div></div>
+      <div class="medidor"><span>Calidad del agua <span class="val" id="v-agua"></span></span><div class="barra"><i id="m-agua" style="width:35%"></i></div></div>
+      <div class="medidor"><span>Carpas y tilapias <span class="val" id="v-exo"></span></span><div class="barra inv"><i id="m-exo" style="width:85%"></i></div></div>
+    </div>
+
+    <section class="historia" id="historia" aria-live="polite"></section>
+
+    <form class="campo-llave" data-cerradura="3" autocomplete="off" hidden id="form3">
+      <input name="respuesta" id="respuesta" type="hidden">
+      <div class="campo" hidden><button class="btn" type="submit">Abrir</button></div>
+      <div class="resultado" data-resultado role="status" aria-live="polite" hidden></div>
+    </form>
+
+    <p class="llavero-nota">Esta es una historia para aprender, no un modelo: las consecuencias están simplificadas. Se basan en el trabajo del Laboratorio de Restauración Ecológica del Instituto de Biología de la UNAM y en reportajes sobre él: proyecto Chinampa Refugio y densidad de ajolotes 1998–2014 (UNAM Global, Chilango); carpas y tilapias introducidas en los años sesenta y plan para reducirlas (Mongabay, 2024); refugios separados por biofiltros (TecScience); depredación de nidos y crías por especies exóticas (UNAM Global).</p>
+  </div>
+</main>
+
+<script type="application/json" id="paquete-3">{"v": 1, "iter": 250000, "sal": "YdwBQp07SN2tzvfCQ8dVoQ==", "iv": "4W/GYZXWmMOpTc/8", "ct": "alsv/Pd3lqY/LBRL7QtY8rcl57hnYiKwfyZwj2yim2TpxpkRH1JitswixP3JHFbgHZNMtB7XuRea51ZFJ76dzzdQMUajEfSApf2IAaKRWKW2S0wCyzR80cfs8C+srvkhp7JFaoHLRLXBDkAe4uor0fUGqw7w9DMFDIGqx2t9DFirOCLFavaTI3jFVIRCQ1ENlNdojoXpNYmiSalFuBaKxTJ6sqGcpSVSx6yuNeW9+0LEjYpcaS9+YYVd3rJ7WRowI5FHFECRLobII1fg4duTZzCkN/bhJvg68H4w6wVRpi+NQta4EYUrnSbnS3BYBnfvGfHLanuRbdX+q1wUvtrcRXaqrQSKw9f6nrwxG+8+ZhOqyePSCPCn6X5LqEqxBZDzdmxFb+BBy/9C1yQeV2AA4AP5BeXtNWTVifIuj60m6cWyyvsuTNX4F9ls9hM5uk2/H/uMaQ1eK1UelIu2a0Uf9lRqHKGMSnuxRg0DACgJo726ZMIy+heNDcMkQY/O+pXRmL9GiydJRSoAAYnuOEASwXLVCYujqWYXegwfG32ZEzFf05QAtLTKPoIUXPLnmYdn7IsBA2HOyFb3ZsnAQUF+3gQqZQ=="}</script>
+<script>
+(function () {
+  "use strict";
+  var DEC = [
+    { t: "Los ajolotes casi no se reproducen en los canales. ¿Qué haces primero?",
+      o: [
+        { l: "Criar ajolotes en acuarios y liberarlos por cientos en los canales.", ok: false, e: "Los ajolotes liberados llegaron a canales donde carpas y tilapias se comen los huevos y las crías. Muy pocos pasaron la primera temporada.", d: [3, 0, 0] },
+        { l: "Construir una chinampa-refugio: un canal separado del resto por biofiltros.", ok: true, e: "Los biofiltros detienen a carpas y tilapias y filtran parte de los contaminantes. Dentro del refugio, los ajolotes pudieron poner huevos.", d: [15, 10, -10] },
+        { l: "Declarar los canales zona protegida y prohibir la entrada de lanchas.", ok: false, e: "El decreto se publicó, pero los peces exóticos, el agua sucia y los huevos comidos siguieron igual. Proteger en el papel no cambia el canal.", d: [2, 0, 0] } ] },
+    { t: "Al refugio llega agua con agroquímicos y aguas residuales. ¿Qué propones?",
+      o: [
+        { l: "Llevar los ajolotes a estanques con agua de pozo, lejos de los canales.", ok: false, e: "Los ajolotes sobrevivieron en los estanques, pero el refugio se quedó vacío y el canal siguió contaminado. Salvar animales no es lo mismo que salvar su hogar.", d: [-5, 0, 0] },
+        { l: "Instalar un filtro de carbón activado a la entrada del refugio.", ok: false, e: "El filtro limpió el agua que entraba por el canal, pero los agroquímicos llegaban sobre todo de las chinampas vecinas, con la lluvia y el riego. Se saturó en semanas.", d: [0, 5, 0] },
+        { l: "Trabajar con quienes cultivan las chinampas cercanas para producir sin agroquímicos.", ok: true, e: "Cortaste el problema en su origen: el agua mejoró y las chinampas siguieron produciendo. Cuidar el ajolote también es cuidar a la gente que vive del canal.", d: [10, 25, 0] } ] },
+    { t: "Fuera del refugio, los canales principales siguen mal. Antes de decidir, tu equipo hizo un muestreo. ¿Qué atacas primero?",
+      m: ["Por cada ajolote: <b>unas 40 carpas y tilapias</b>", "Plantas del fondo: <b>casi ninguna</b>", "Agua: <b>turbia, con lodo suspendido</b>"],
+      o: [
+        { l: "Retirar carpas y tilapias con pesca constante, junto con pescadores de la zona.", ok: true, e: "Atacaste la causa de las tres señales. Las carpas remueven el fondo al buscar comida: enturbian el agua y arrancan las plantas. Al retirarlas, el agua se aclaró, las plantas volvieron y bajó la presión sobre huevos y crías.", d: [15, 10, -35] },
+        { l: "Extender los biofiltros a todos los canales principales.", ok: false, e: "Los biofiltros funcionan en canales pequeños como el refugio. En los canales principales el agua y las trajineras tienen que circular, y las carpas y tilapias ya estaban adentro: un filtro no saca a las que ya llegaron.", d: [0, 5, 0] },
+        { l: "Replantar plantas acuáticas en el fondo para que las crías tengan dónde esconderse.", ok: false, e: "Buena idea, pero en el orden equivocado. Las carpas removieron el fondo y arrancaron lo sembrado, y el agua turbia no dejaba pasar la luz.", d: [2, 0, 0] } ] },
+    { t: "Pasaron varios meses. ¿Cómo sabrás si el plan funciona?",
+      o: [
+        { l: "Contar cada fin de semana los ajolotes que se ven desde una trajinera.", ok: false, e: "El ajolote vive en el fondo y casi no sube: contar lo que se ve desde arriba subestima la población y no dice nada del agua ni de los peces exóticos.", d: [0, 0, 0] },
+        { l: "Ponerle un chip a cada ajolote del refugio y seguir sus movimientos.", ok: false, e: "Aprendiste mucho de esos ajolotes, pero nada sobre si los canales mejoraron o si las carpas regresaron.", d: [2, 0, 3] },
+        { l: "Hacer censos periódicos con el mismo método, medir la calidad del agua y publicar los datos.", ok: true, e: "Con datos comparables en el tiempo se puede saber qué funciona y corregir a tiempo. Para el OMCT, compartirlos es la mejor parte.", d: [10, 5, -5] } ] }
+  ];
+  /* El orden visible de las opciones se mezcla; el código del camino usa la letra original (A, B, C) */
+  var ORDEN = [[1, 0, 2], [2, 0, 1], [1, 2, 0], [0, 2, 1]];
+  var INICIO = [15, 35, 85];
+  var st, caja = document.getElementById("historia");
+  var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NS = "http://www.w3.org/2000/svg";
+  function cl(v) { return Math.max(0, Math.min(100, v)); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+
+  /* ---------- Escena del canal ---------- */
+  var ajos = document.querySelectorAll(".c-ajo"), peces = document.querySelectorAll(".c-pez"), plantas = document.querySelectorAll(".c-planta");
+  var agua = document.getElementById("agua"), refugio = document.getElementById("refugio");
+  function mezcla(a, b, f) { return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * f); }).join(",") + ")"; }
+  function mostrarN(lista, n) { lista.forEach(function (x, i) { x.classList.toggle("fuera", i >= n); }); }
+  function escena(fiesta) {
+    mostrarN(ajos, fiesta ? ajos.length : Math.round(cl(st.m[0]) / 65 * ajos.length));
+    mostrarN(peces, Math.round(cl(st.m[2]) / 85 * peces.length));
+    mostrarN(plantas, Math.round(cl(st.m[1] - 20) / 60 * plantas.length));
+    agua.style.fill = mezcla([140, 138, 78], [79, 169, 184], cl(st.m[1]) / 100);
+    refugio.classList.toggle("fuera", !st.refugio);
+  }
+
+  /* ---------- Medidores con números que cuentan ---------- */
+  var IDS = ["ajo", "agua", "exo"];
+  function medidores(prev) {
+    IDS.forEach(function (id, j) {
+      var v = cl(st.m[j]);
+      document.getElementById("m-" + id).style.width = Math.max(3, v) + "%";
+      var out = document.getElementById("v-" + id), desde = prev ? cl(prev[j]) : v;
+      if (quieto || desde === v) out.textContent = v; else contar(out, desde, v);
+      if (prev && v !== desde) {
+        var d = el("span", "delta " + ((j === 2 ? v < desde : v > desde) ? "sube" : "baja"), (v > desde ? "+" : "") + (v - desde));
+        out.closest(".medidor").appendChild(d); setTimeout(function () { d.remove(); }, 1500);
+      }
+    });
+  }
+  function contar(out, a, b) {
+    var t0 = performance.now();
+    (function paso(now) { var f = Math.min(1, (now - t0) / 800); out.textContent = Math.round(a + (b - a) * (1 - Math.pow(1 - f, 3))); if (f < 1) requestAnimationFrame(paso); })(t0);
+  }
+
+  /* ---------- Historia ---------- */
+  function progreso() {
+    var bar = el("div", "hist-prog"); bar.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 4; i++) { var x = el("i"); if (i < st.res.length) x.className = "hecho"; else if (i === st.paso) x.className = "aqui"; bar.append(x); }
+    return bar;
+  }
+  function mostrarPaso() {
+    var d = DEC[st.paso]; caja.innerHTML = "";
+    caja.append(progreso(), el("p", "paso", "DECISIÓN " + (st.paso + 1) + " DE 4"), el("h2", null, d.t));
+    if (d.m) {
+      var mu = el("div", "muestreo"); mu.setAttribute("aria-label", "Resultados del muestreo");
+      d.m.forEach(function (x) { var s = el("span"); s.innerHTML = x; mu.append(s); });
+      caja.append(mu);
+    }
+    var ops = el("div", "opciones");
+    ORDEN[st.paso].forEach(function (k, n) {
+      var o = d.o[k], b = el("button", "opcion"); b.type = "button"; b.style.setProperty("--i", n);
+      b.append(el("b", null, String.fromCharCode(97 + n)), el("span", null, o.l));
+      b.addEventListener("click", function () { elegir(k, b, ops); });
+      ops.append(b);
+    });
+    caja.append(ops);
+    caja.querySelector(".opcion").focus({ preventScroll: true });
+  }
+  var ICON_BIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="#4366AF"/><path class="trazo" pathLength="1" d="M8 8h8M8 12h8M8 16h5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+  function elegir(k, boton, ops) {
+    var o = DEC[st.paso].o[k];
+    ops.querySelectorAll(".opcion").forEach(function (b) { b.disabled = true; b.classList.add(b === boton ? "elegida" : "apagada"); });
+    st.camino += "ABC"[k]; if (o.ok) st.buenas++; st.res.push(o.ok); st.elegidas.push(o);
+    setTimeout(function () {
+      caja.innerHTML = "";
+      var ef = el("div", "efecto"); ef.innerHTML = ICON_BIT;
+      var tx = el("div"); tx.append(el("p", "paso", "ANOTADO EN LA BITÁCORA"), el("p", null, o.l));
+      ef.append(tx);
+      caja.append(progreso(), el("p", "paso", "DECISIÓN " + (st.paso + 1) + " DE 4"), ef,
+        el("p", "res-nota", st.paso < 3 ? "En la restauración, las consecuencias tardan en verse. Las conocerás al final." : "Ya tomaste las cuatro decisiones. Veamos qué pasa con el canal en los próximos años."));
+      var sig = el("button", "btn", st.paso < 3 ? "Siguiente decisión" : "Adelantar el tiempo"); sig.type = "button";
+      sig.addEventListener("click", function () { st.paso++; if (st.paso < 4) mostrarPaso(); else final(); });
+      caja.append(sig); sig.focus({ preventScroll: true });
+    }, quieto ? 0 : 450);
+  }
+  function espera(ms) { return new Promise(function (r) { setTimeout(r, quieto ? 0 : ms); }); }
+  /* El tiempo avanza: cada decisión cambia el canal, una por una */
+  async function lapso() {
+    caja.innerHTML = "";
+    var t = el("p", "paso", ""), txt = el("p", "lapso-txt", "");
+    caja.append(el("h2", null, "Pasa el tiempo…"), t, txt);
+    document.getElementById("escena").scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "center" });
+    await espera(700);
+    for (var i = 0; i < 4; i++) {
+      var o = st.elegidas[i], prev = st.m.slice();
+      for (var j = 0; j < 3; j++) st.m[j] += o.d[j];
+      if (i === 0 && o.ok) st.refugio = true;
+      t.textContent = "TEMPORADA " + (i + 1) + " DE 4";
+      txt.textContent = o.l;
+      medidores(prev); escena();
+      await espera(1500);
+    }
+  }
+  var FINALES = [
+    ["Final: colapso", "Sin refugio, con agua contaminada y con carpas y tilapias por todas partes, el ajolote desaparece de los canales. Cuando cae un eslabón, la cadena entera se debilita."],
+    ["Final: colapso", "Sin refugio, con agua contaminada y con carpas y tilapias por todas partes, el ajolote desaparece de los canales. Cuando cae un eslabón, la cadena entera se debilita."],
+    ["Final: degradación", "Algunas acciones ayudaron, pero no bastaron. El ajolote sobrevive en pocos lugares y depende de la cría en cautiverio."],
+    ["Final: recuperación parcial", "Vas muy bien: el ajolote se recupera en el refugio, pero un eslabón quedó débil."]
+  ];
+  async function final() {
+    await lapso();
+    caja.innerHTML = "";
+    if (st.buenas === 4) {
+      caja.append(el("p", "paso", "COMPROBANDO TU CAMINO…"));
+      var paq = JSON.parse(document.getElementById("paquete-3").textContent);
+      var cont = await window.OMCT_Cerradura.abrir(paq, st.camino);
+      if (cont) { mostrarExito(cont); return; }
+    }
+    var f = FINALES[Math.min(st.buenas, 3)];
+    caja.innerHTML = "";
+    caja.append(el("p", "paso", "TU FINAL"), el("h2", null, f[0]), el("p", null, f[1]),
+      el("p", "res-nota", "Acertaste " + st.buenas + " de 4 decisiones. No te diremos cuáles: fíjate en cómo cambió el canal en cada temporada y vuelve a pensar en cada eslabón de la cadena."));
+    var r = el("button", "btn", "Intentar de nuevo"); r.type = "button";
+    r.addEventListener("click", reiniciar); caja.append(r);
+  }
+  function mostrarExito(c) {
+    caja.innerHTML = "";
+    escena(true);
+    caja.append(el("h2", null, c.titulo), el("p", null, c.mensaje));
+    var f = el("p", "res-frag"); f.innerHTML = "Tu fragmento de la llave: <b></b>"; f.querySelector("b").textContent = c.fragmento;
+    caja.append(f, el("p", "res-nota", "Para el formulario final, recuerda: " + c.pregunta));
+    var por = el("details", "por-que"); por.append(el("summary", null, "Por qué funcionó cada decisión"));
+    st.elegidas.forEach(function (o, i) { var q = el("p"); q.append(el("b", null, (i + 1) + ". "), document.createTextNode(o.e)); por.append(q); });
+    caja.append(por);
+    var a = el("a", "btn", "Volver al tablero"); a.href = "index.html"; caja.append(a);
+    try { var ll = JSON.parse(localStorage.getItem("omct-llavero-v1") || "{}"); ll[3] = c.fragmento; localStorage.setItem("omct-llavero-v1", JSON.stringify(ll)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("omct:abierta", { detail: { n: "3", form: null, el: caja } }));
+  }
+  function reiniciar() { var prev = st ? st.m.slice() : null; st = { paso: 0, buenas: 0, camino: "", m: INICIO.slice(), res: [], elegidas: [], refugio: false }; medidores(prev); escena(); mostrarPaso(); }
+  reiniciar();
+})();
+</script>
+<script src="etapas.js?v=13"></script>
+<script src="cerraduras.js?v=5"></script>
+<script src="retos.js?v=2"></script>
+<script src="animaciones.js?v=2"></script>
+<script src="garabatos.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aviso de privacidad del concurso · OMCT</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Bases del concurso Desbloquea el Observatorio del OMCT: quién participa, cómo se registra, regiones, cómo se elige a quien gana y uso de datos.">
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="cerraduras.css?v=4">
+<link rel="stylesheet" href="retos.css?v=3">
+<style>
+.bases .wrap{max-width:46rem}
+.indice-bases{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.indice-bases ol{margin:.4rem 0 0;padding-left:1.3rem;columns:2;column-gap:1.5rem;font-size:.92rem}
+@media (max-width:560px){.indice-bases ol{columns:1}}
+.indice-bases li{margin-bottom:.25rem}
+.indice-bases a{text-decoration:none}
+.indice-bases a:hover{text-decoration:underline}
+.base{display:grid;gap:.6rem;scroll-margin-top:1rem}
+.base h2{font-size:1.45rem;display:flex;gap:.6rem;align-items:baseline}
+.base h2 .n{font-family:var(--f-mono);font-size:.85rem;color:var(--ochre)}
+.base p,.base ul,.base ol{margin:0}
+.base ul,.base ol{padding-left:1.2rem;display:grid;gap:.35rem}
+.pendiente-b{font-family:var(--f-mono);font-size:.85rem;color:var(--ochre);background:var(--ochre-soft);border-radius:8px;padding:.5rem .7rem}
+.regiones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+@media (max-width:560px){.regiones{grid-template-columns:1fr}}
+.region{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--rc);border-radius:12px;padding:.8rem .9rem;display:grid;gap:.3rem}
+.region b{font-family:var(--f-display);font-weight:500;font-size:1.15rem}
+.region small{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.region p{font-size:.88rem;color:var(--muted)}
+.destacado{background:var(--blue-soft);border-radius:12px;padding:.8rem 1rem}
+.pasos-b{counter-reset:pb;list-style:none;padding:0!important}
+.pasos-b li{counter-increment:pb;display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start}
+.pasos-b li::before{content:counter(pb);display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--f-mono);font-size:.8rem}
+.premio-lista{list-style:none;padding:0!important;display:flex!important;flex-wrap:wrap;gap:.5rem}
+.premio-lista li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:10px;padding:.5rem .8rem;font-size:.92rem}
+.fecha-act{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.base:nth-of-type(4n+1){--bc:#4167BC}.base:nth-of-type(4n+2){--bc:#2E8F7A}.base:nth-of-type(4n+3){--bc:#C16210}.base:nth-of-type(4n){--bc:#2B8A94}
+.b-ic{flex:none;align-self:center;width:2.4rem;height:2.4rem;padding:.45rem;border-radius:10px;color:var(--bc);background:color-mix(in srgb,var(--bc) 12%,transparent)}
+.anim .base .b-ic *{stroke-dasharray:1;stroke-dashoffset:1}
+.anim .base.in .b-ic *{animation:dibuja 1.1s cubic-bezier(.4,0,.2,1) .25s forwards}
+.anim .base.in .b-ic{animation:b-latido 5s ease-in-out 1.6s infinite}
+@keyframes b-latido{0%,80%,100%{transform:none}86%{transform:translateY(-3px) rotate(-6deg)}92%{transform:rotate(3deg)}}
+.anim .base.in :is(ul,ol,.regiones) > *{animation:up .6s cubic-bezier(.2,.7,.2,1) .3s both}
+.anim .base.in :is(ul,ol,.regiones) > :nth-child(2){animation-delay:.4s}
+.anim .base.in :is(ul,ol,.regiones) > :nth-child(3){animation-delay:.5s}
+.anim .base.in :is(ul,ol,.regiones) > :nth-child(4){animation-delay:.6s}
+.anim .base.in :is(ul,ol,.regiones) > :nth-child(5){animation-delay:.7s}
+.premio-lista li{display:flex;align-items:center;gap:.45rem}
+.pr-ic{width:1.15rem;height:1.15rem;flex:none;color:var(--ochre)}
+.region{transition:transform .25s,box-shadow .25s}
+.region:hover{transform:translateY(-3px);box-shadow:0 10px 24px -16px var(--rc)}
+</style>
+<link rel="stylesheet" href="garabatos.css?v=3">
+</head>
+<body style="--c:#A54402">
+<div class="proto"><div class="wrap"><span>OBSERVATORIO CERRADO · abre el 1 de enero de 2027</span></div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="omct-imagotipo.svg" alt="OMCT" width="160" height="37"><small>Observatorio Mexicano de Ciencias de la Tierra</small></a>
+  <a class="tag-juego" href="index.html">← Tablero</a>
+</div></header>
+
+<main class="etapa bases">
+  <!-- BORRADOR PARA REVISIÓN LEGAL: no publicar hasta que el abogado lo apruebe y se defina la fecha límite de la sección 06 -->
+  <section class="reto-hero">
+    <canvas id="red-fondo" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="reto-txt">
+        <span class="eyebrow tw">Desbloquea el Observatorio</span>
+        <h1 class="split">Aviso de privacidad del concurso</h1>
+        <p class="lead">Qué datos pedimos en el registro para premios, para qué los usamos y cómo puedes ejercer tus derechos.</p>
+        <p class="fecha-act">Última actualización: 27 de diciembre de 2026</p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="base" id="p-responsable">
+      <h2><span class="n">01</span>Quién es responsable de tus datos</h2>
+      <p>Katia Fernández González, responsable del Observatorio Mexicano de Ciencias de la Tierra (OMCT), con domicilio en Díaz Mirón N.º 17, Colonia Centro, C.P. 73800, Teziutlán, Puebla, México.</p>
+      <p>Contacto para todo lo relacionado con tus datos: <a href="mailto:omct.contacto@gmail.com">omct.contacto@gmail.com</a> (también puedes copiar la dirección y escribirnos desde tu correo).</p>
+      <p>El OMCT es una iniciativa independiente sin figura jurídica constituida; por eso la responsable es una persona física.</p>
+    </section>
+    <section class="base" id="p-datos">
+      <h2><span class="n">02</span>Qué datos recabamos</h2>
+      <p>Jugar los retos no requiere registro ni datos personales. Solo si llenas el <b>registro para premios</b> de la Sala de fundadores, recabamos:</p>
+      <ul>
+        <li>Tu nombre, correo electrónico y la entidad donde vives (con ella asignamos tu región).</li>
+        <li>Si eres menor de 18 años y la confirmación de que tu mamá, tu papá o la persona que te cuida está de acuerdo.</li>
+        <li>Tus respuestas a las cuatro cerraduras, tu llave y la fecha y hora de envío.</li>
+      </ul>
+      <p>Solo a quienes ganen les pedimos además la ciudad donde recogerán el premio y el nombre de la persona que lo recogerá.</p>
+      <p><b>No recabamos datos personales sensibles</b> (salud, origen étnico, creencias, entre otros). Te pedimos no incluirlos en tus respuestas.</p>
+    </section>
+    <section class="base" id="p-para">
+      <h2><span class="n">03</span>Para qué los usamos</h2>
+      <ol>
+        <li>Revisar tu participación y elegir a quienes ganan, como dicen las bases.</li>
+        <li>Avisarte si ganas y entregarte el premio.</li>
+        <li>Publicar el nombre y la entidad de quienes ganen, <b>solo si dan su permiso</b>.</li>
+        <li>Atender tus dudas y tus solicitudes sobre tus datos.</li>
+      </ol>
+      <p><b>No usamos tus datos para publicidad, no los vendemos y no te enviaremos boletines</b> sin pedirte permiso antes.</p>
+    </section>
+    <section class="base" id="p-menores">
+      <h2><span class="n">04</span>Si tienes menos de 18 años</h2>
+      <p>Puedes registrarte si tu mamá, tu papá o la persona que te cuida está de acuerdo; en el registro hay una casilla para confirmarlo. Si ganas, también nos comunicaremos con esa persona adulta, y será ella quien recoja el premio.</p>
+      <p>De las personas menores ganadoras solo publicamos su nombre de pila y su entidad. Nunca publicamos fotografías, edad ni escuela, y nunca te escribiremos por mensaje directo en redes sociales.</p>
+    </section>
+    <section class="base" id="p-comparte">
+      <h2><span class="n">05</span>Con quién se comparten</h2>
+      <p>No transferimos tus datos a terceros, salvo en los casos que la ley permite sin tu consentimiento (por ejemplo, por orden de una autoridad). Para operar el concurso usamos servicios que tratan tus datos por cuenta del OMCT:</p>
+      <div class="scroll"><table class="tabla">
+        <thead><tr><th>Servicio</th><th>Para qué</th><th>Qué datos</th></tr></thead>
+        <tbody>
+          <tr><td>Formularios de Google</td><td>Recibir y guardar tu registro</td><td>Todos los datos del registro</td></tr>
+          <tr><td>Gmail (Google)</td><td>Avisarte si ganas y atender tus mensajes</td><td>Tu correo y tus mensajes</td></tr>
+          <tr><td>Empresa de paquetería</td><td>Enviar el premio a la sucursal (solo ganadores)</td><td>Ciudad y nombre de quien recoge</td></tr>
+          <tr><td>GitHub Pages</td><td>Alojar el sitio</td><td>Tu dirección IP, que GitHub registra por seguridad</td></tr>
+        </tbody>
+      </table></div>
+      <p>El sitio no usa cookies propias. Contamos las visitas con GoatCounter, que no usa cookies ni guarda datos que te identifiquen.</p>
+    </section>
+    <section class="base" id="p-tiempo">
+      <h2><span class="n">06</span>Cuánto tiempo los conservamos</h2>
+      <p>Borramos los registros cuando terminemos de entregar los premios, a más tardar el <b>31 de marzo de 2027</b>. Solo conservamos el nombre y la entidad de quienes ganen y den permiso de publicarlos.</p>
+    </section>
+    <section class="base" id="p-derechos">
+      <h2><span class="n">07</span>Tus derechos (ARCO)</h2>
+      <p>Puedes pedir <b>acceder</b> a tus datos, <b>rectificarlos</b>, <b>cancelarlos</b> u <b>oponerte</b> a un uso, y también revocar tu consentimiento. Escribe a omct.contacto@gmail.com con el asunto «Derechos ARCO»: tu nombre y un medio para responderte, un documento que acredite tu identidad (o la de tu representante), qué derecho quieres ejercer y sobre qué datos.</p>
+      <p>Te respondemos en un máximo de 20 días y, si procede, lo hacemos efectivo en los 15 días siguientes. Es gratuito. Si cancelas tus datos antes de que terminemos de revisar, ya no podrás participar por un premio.</p>
+      <p>Si no estás conforme con nuestra respuesta, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, autoridad en materia de protección de datos personales en posesión de particulares.</p>
+    </section>
+    <section class="base" id="p-cambios">
+      <h2><span class="n">08</span>Cambios a este aviso</h2>
+      <p>Si cambiamos este aviso, publicaremos la nueva versión en esta página con su fecha. Si el cambio afecta las finalidades, te avisaremos al correo de tu registro antes de aplicarlo.</p>
+      <p>Este aviso se basa en la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y complementa el aviso de privacidad integral del OMCT, que se publica completo con la apertura del sitio el 1 de enero de 2027.</p>
+      <p><a class="btn ghost" href="bases.html">Volver a las bases</a></p>
+    </section>
+  </div>
+</main>
+
+<script src="etapas.js?v=3"></script>
+<script src="cerraduras.js?v=5"></script>
+<script src="retos.js?v=2"></script>
+<script src="animaciones.js?v=2"></script>
+<script src="garabatos.js?v=3"></script>
+<script data-goatcounter="https://omct-open.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

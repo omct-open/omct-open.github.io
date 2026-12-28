@@ -8,9 +8,9 @@
   var CONTACTO = "omct.contacto@gmail.com";
   /* Formulario de Google de la cuenta del OMCT que recibe los registros */
   var GFORM = "https://docs.google.com/forms/d/e/1FAIpQLSeJOI5GHH67XHcypteIAR9kJFJDkEWB_mFvjFQZAXtODOBzpg/formResponse";
-  var GCAMPOS = { nombre: "entry.1707210458", correo: "entry.1040523445", entidad: "entry.1657836738", region: "entry.143315802", edad: "entry.707566270",
-    permiso: "entry.1102475497", r1: "entry.1817468370", r2: "entry.1250531384", r3: "entry.206207105", r4: "entry.22636376",
-    llave: "entry.256489528", enviado: "entry.652737053", acepto: "entry.217008061" };
+  var GCAMPOS = { nombre: "entry.665875284", correo: "entry.800331015", entidad: "entry.206645746", region: "entry.1446802239", edad: "entry.991613980",
+    permiso: "entry.1201972174", r1: "entry.709416149", r2: "entry.524548442", r3: "entry.1615036041", r4: "entry.966591519",
+    llave: "entry.2134520521", enviado: "entry.2100210888", acepto: "entry.1504876041" };
   var CIERRE = new Date("2026-12-31T23:59:59-06:00").getTime();
   var REGION = { "Baja California": "Noroeste", "Baja California Sur": "Pacífico", "Nayarit": "Pacífico", "Sinaloa": "Pacífico", "Sonora": "Pacífico", "Quintana Roo": "Sureste" };
   function regionDe(ent) { return REGION[ent] || "Centro"; }
@@ -138,7 +138,7 @@
       return;
     }
     /* si ya envió desde este navegador, mostrarlo */
-    try { var prev = localStorage.getItem("omct-registro-enviado"); if (prev) { f.hidden = true; listo.hidden = false; listoTxt.textContent = "Ya enviaste tu registro desde este navegador el " + new Date(prev).toLocaleString("es-MX") + ". Si ganas, te escribiremos."; } } catch (e) {}
+    try { var prev = localStorage.getItem("omct-registro-enviado-v2"); if (prev) { f.hidden = true; listo.hidden = false; listoTxt.textContent = "Ya enviaste tu registro desde este navegador el " + new Date(prev).toLocaleString("es-MX") + ". Si ganas, te escribiremos."; } } catch (e) {}
     function validar() {
       var malos = [];
       ["nombre", "correo", "entidad", "edad", "r1", "r2", "r3", "r4"].forEach(function (k) {
@@ -170,7 +170,7 @@
       } catch (err) { guardado = false; }
       boton.disabled = false; boton.textContent = "Enviar mi registro";
       if (guardado) {
-        try { localStorage.setItem("omct-registro-enviado", reg.enviado); } catch (e2) {}
+        try { localStorage.setItem("omct-registro-enviado-v2", reg.enviado); } catch (e2) {}
         f.hidden = true; listo.hidden = false;
         listoTxt.textContent = "Guardamos tu participación con la hora de envío (" + new Date(reg.enviado).toLocaleString("es-MX") + "). Si ganas, te escribiremos a " + reg.correo + ".";
         if (window.OMCT_Retos) OMCT_Retos.fiesta();

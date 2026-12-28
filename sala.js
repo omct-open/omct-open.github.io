@@ -10,7 +10,7 @@
   var GFORM = "https://docs.google.com/forms/d/e/1FAIpQLSeJOI5GHH67XHcypteIAR9kJFJDkEWB_mFvjFQZAXtODOBzpg/formResponse";
   var GCAMPOS = { nombre: "entry.665875284", correo: "entry.800331015", entidad: "entry.206645746", region: "entry.1446802239", edad: "entry.991613980",
     permiso: "entry.1201972174", r1: "entry.709416149", r2: "entry.524548442", r3: "entry.1615036041", r4: "entry.966591519",
-    llave: "entry.2134520521", enviado: "entry.2100210888", acepto: "entry.1504876041" };
+    llave: "entry.2134520521", enviado: "entry.2100210888", acepto: "entry.1504876041", previo: "entry.533980840" };
   var CIERRE = new Date("2026-12-31T23:59:59-06:00").getTime();
   var REGION = { "Baja California": "Noroeste", "Baja California Sur": "Pacífico", "Nayarit": "Pacífico", "Sinaloa": "Pacífico", "Sonora": "Pacífico", "Quintana Roo": "Sureste" };
   function regionDe(ent) { return REGION[ent] || "Centro"; }
@@ -138,7 +138,8 @@
       return;
     }
     /* si ya envió desde este navegador, mostrarlo */
-    try { var prev = localStorage.getItem("omct-registro-enviado-v2"); if (prev) { f.hidden = true; listo.hidden = false; listoTxt.textContent = "Ya enviaste tu registro desde este navegador el " + new Date(prev).toLocaleString("es-MX") + ". Si ganas, te escribiremos."; } } catch (e) {}
+    try { var viejo = localStorage.getItem("omct-registro-enviado"); if (viejo && !localStorage.getItem("omct-registro-enviado-v2")) { var av = document.createElement("p"); av.className = "aviso-previo"; av.style.cssText = "border:2px solid #C16210;border-radius:12px;padding:.7rem 1rem;background:#F6E8DA;"; av.textContent = "Detectamos un registro anterior desde este navegador (" + new Date(viejo).toLocaleString("es-MX") + "). Por una falla técnica no se guardó: vuelve a enviarlo y respetaremos esa hora."; f.parentNode.insertBefore(av, f); } } catch (eP) {}
+      try { var prev = localStorage.getItem("omct-registro-enviado-v2"); if (prev) { f.hidden = true; listo.hidden = false; listoTxt.textContent = "Ya enviaste tu registro desde este navegador el " + new Date(prev).toLocaleString("es-MX") + ". Si ganas, te escribiremos."; } } catch (e) {}
     function validar() {
       var malos = [];
       ["nombre", "correo", "entidad", "edad", "r1", "r2", "r3", "r4"].forEach(function (k) {
@@ -158,7 +159,7 @@
         if (malos[0] === f.permiso) estado.textContent = "Si tienes menos de 18 años, marca la casilla de permiso.";
         malos[0].focus(); if (window.OMCT_Retos) OMCT_Retos.sacudir(boton); return;
       }
-      var reg = { nombre: f.nombre.value.trim(), correo: f.correo.value.trim(), entidad: f.entidad.value, edad: f.edad.value, permiso: !!f.permiso.checked,
+      var reg = { previo: (function () { try { return localStorage.getItem("omct-registro-enviado") || ""; } catch (eV) { return ""; } })(), nombre: f.nombre.value.trim(), correo: f.correo.value.trim(), entidad: f.entidad.value, edad: f.edad.value, permiso: !!f.permiso.checked,
         r1: f.r1.value.trim(), r2: f.r2.value.trim(), r3: f.r3.value.trim(), r4: f.r4.value.trim(), llave: llave, enviado: new Date().toISOString(), region: regionDe(f.entidad.value) };
       boton.disabled = true; boton.textContent = "Enviando…"; estado.textContent = "";
       /* 1) Formulario de Google del OMCT (sitio público). 2) Base de datos del artefacto (vista de revisión en claude.ai). 3) Correo. */

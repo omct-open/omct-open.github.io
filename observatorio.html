@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El observatorio · OMCT</title>
+<meta name="description" content="Quiénes somos, misión, visión, metodología editorial y equipo del Observatorio Mexicano de Ciencias de la Tierra.">
+<meta property="og:title" content="El observatorio · OMCT">
+<meta property="og:description" content="Quiénes somos, misión, visión, metodología editorial y equipo del Observatorio Mexicano de Ciencias de la Tierra.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://omct-open.github.io/omct-isotipo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css?v=24">
+</head>
+<body data-page="observatorio">
+
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-img" src="omct-imagotipo.svg" alt="OMCT" width="160" height="37"><small>Observatorio Mexicano de Ciencias de la Tierra</small>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menú</button>
+    <nav class="main" id="mainNav" aria-label="Principal">
+      <a href="index.html" data-p="inicio">Inicio</a>
+      <a href="fuentes.html" data-p="fuentes">Fuentes</a>
+      <a href="aprende.html" data-p="aprende">Aprende</a>
+      <a href="productos.html" data-p="productos">Productos</a>
+      <a href="observatorio.html" data-p="observatorio">Observatorio</a>
+      <a href="vinculacion.html" data-p="vinculacion">Vinculación</a>
+      <a href="citar.html" data-p="citar">Cómo citarnos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="band">
+    <div class="wrap">
+      <div class="who">
+      <div class="prose">
+        <div class="head" style="margin-bottom:var(--s2)"><span class="eyebrow">Sobre el observatorio</span><h2>Quiénes somos</h2></div>
+        <p class="lead" style="color:var(--ink)">El Observatorio Mexicano de Ciencias de la Tierra nace de una convicción: la comprensión del territorio mexicano debe construirse a partir de evidencia organizada, métodos científicos, tecnologías de observación de la Tierra y colaboración entre especialistas, instituciones y sociedad.</p>
+        <p>Nuestro propósito es identificar, documentar, interpretar y comunicar información sobre los componentes físicos y ambientales del territorio nacional, para entender mejor los procesos naturales que influyen en la sociedad y en la toma de decisiones.</p>
+      </div>
+      <figure class="globe-fig">
+        <canvas id="globe" width="320" height="320" role="img" aria-label="Globo terrestre girando con su inclinación axial de 23.44 grados; el Trópico de Cáncer cruza México"></canvas>
+        <figcaption>Inclinación axial de 23.44° · <span style="color:var(--ochre)">Trópico de Cáncer</span> · el punto marca la Ciudad de México</figcaption>
+      </figure>
+      </div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap two">
+      <div class="panel"><span class="eyebrow">Misión</span><p style="color:var(--ink);font-size:1.05rem">Generar, integrar, preservar y difundir conocimiento abierto sobre el territorio, el ambiente y los procesos terrestres mediante investigación científica, monitoreo, teledetección y colaboración ciudadana.</p></div>
+      <div class="panel"><span class="eyebrow">Visión</span><p style="color:var(--ink);font-size:1.05rem">Ser una referencia nacional en la generación y democratización del conocimiento en Ciencias de la Tierra, con acceso abierto a datos, herramientas, metodologías y resultados.</p></div>
+    </div>
+  </div>
+  <div class="band" id="lineas">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Líneas de trabajo</span><h2>Observamos la Tierra por esferas</h2><p class="lead">Estudiamos el territorio mexicano como un sistema: cada esfera tiene sus propios datos y procesos, y todas se conectan entre sí.</p></div>
+      <div class="spheres">
+        <article class="sphere" style="--sc:var(--esf-atm)">
+          <div class="sphere-top"><svg class="esf-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#FFFFFF"></circle><circle cx="32" cy="32" r="30.4" fill="none" stroke="#4167BC" stroke-width="1.2"></circle><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g stroke="#C16210"><circle cx="40" cy="21" r="5"></circle><path d="M40 11.5v2.5M47 14l-1.8 1.8M49.5 21H47M33 14l1.8 1.8"></path></g><path d="M20.5 37h21a6 6 0 0 0 .6-12 8.5 8.5 0 0 0-16.2-1.6A6.8 6.8 0 0 0 20.5 37Z" fill="#FFFFFF" stroke="#4167BC"></path><path d="M22 43h20M27 48h15" stroke="#2EA1E8"></path></g></svg><h3>Atmósfera</h3></div>
+          <p>La capa de gases que regula el tiempo y el clima del país.</p>
+          <ul><li>Tiempo y clima</li><li>Radiación solar</li><li>Monzón y huracanes</li><li>Calidad del aire</li></ul>
+        </article>
+        <article class="sphere" style="--sc:var(--esf-hid)">
+          <div class="sphere-top"><svg class="esf-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#FFFFFF"></circle><circle cx="32" cy="32" r="30.4" fill="none" stroke="#2EA1E8" stroke-width="1.2"></circle><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12c-5 7-7.5 10.5-7.5 14.5a7.5 7.5 0 0 0 15 0c0-4-2.5-7.5-7.5-14.5Z" stroke="#2EA1E8"></path><path d="M29.2 28.5a3.6 3.6 0 0 0 3.8 3.4" stroke="#4366AF"></path><path d="M16 41.5c2.7-2.2 5.3-2.2 8 0s5.3 2.2 8 0 5.3-2.2 8 0 5.3 2.2 8 0" stroke="#2EA1E8"></path><path d="M16 48c2.7-2.2 5.3-2.2 8 0s5.3 2.2 8 0 5.3-2.2 8 0 5.3 2.2 8 0" stroke="#4366AF"></path></g></svg><h3>Hidrósfera</h3></div>
+          <p>El agua de océanos, ríos, lagos y acuíferos, en dos litorales y un territorio con zonas áridas.</p>
+          <ul><li>Temperatura del mar</li><li>Cuencas y ríos</li><li>Acuíferos</li><li>Nivel del mar</li></ul>
+        </article>
+        <article class="sphere" style="--sc:var(--esf-cri)">
+          <div class="sphere-top"><svg class="esf-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#FFFFFF"></circle><circle cx="32" cy="32" r="30.4" fill="none" stroke="#7F7BD0" stroke-width="1.2"></circle><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 46 26 27l7 10 6-7 11 16Z" stroke="#4B4796"></path><path d="M22 33.5l3.5-2 3 2.5 2.5-2" stroke="#7F7BD0"></path><path d="M45 11v12M39.8 14l10.4 6M39.8 20l10.4-6" stroke="#7F7BD0"></path><path d="M19 51.5h26" stroke="#7F7BD0" stroke-dasharray="4 4"></path></g></svg><h3>Criósfera</h3></div>
+          <p>El agua congelada: pequeña en México, pero un indicador sensible del cambio climático.</p>
+          <ul><li>Glaciares de alta montaña</li><li>Nieve y heladas</li><li>Retroceso glaciar</li></ul>
+        </article>
+        <article class="sphere" style="--sc:var(--esf-geo)">
+          <div class="sphere-top"><svg class="esf-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#FFFFFF"></circle><circle cx="32" cy="32" r="30.4" fill="none" stroke="#C16210" stroke-width="1.2"></circle><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 47 26 29h12l12 18Z" fill="#FFFFFF" stroke="#A54402"></path><path d="M28.5 29l3.5 6 3.5-6" stroke="#C16210"></path><circle cx="36" cy="20" r="3" stroke="#C16210"></circle><circle cx="41.5" cy="13.5" r="2.2" stroke="#C16210"></circle><path d="M18 52.5h28" stroke="#C16210"></path></g></svg><h3>Geósfera</h3></div>
+          <p>La Tierra sólida: México se ubica en la interacción de cinco placas tectónicas.</p>
+          <ul><li>Sismos y volcanes</li><li>Relieve y geología</li><li>Suelos</li><li>Riesgos geológicos</li></ul>
+        </article>
+        <article class="sphere" style="--sc:var(--esf-bio)">
+          <div class="sphere-top"><svg class="esf-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#FFFFFF"></circle><circle cx="32" cy="32" r="30.4" fill="none" stroke="#41B79D" stroke-width="1.2"></circle><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 44c0-16 10-26 26-26 0 16-10 26-26 26Z" stroke="#2E8F7A"></path><path d="M20 44l18-18M27 37h7M31 33v-7" stroke="#41B79D"></path><path d="M24 51h16" stroke="#41B79D"></path></g></svg><h3>Biósfera</h3></div>
+          <p>La vida y su relación con el ambiente, en uno de los países megadiversos del mundo.</p>
+          <ul><li>Vegetación y uso de suelo</li><li>Ecosistemas</li><li>Interacción planta-atmósfera</li></ul>
+        </article>
+        <article class="sphere" style="--sc:var(--esf-sis)">
+          <div class="sphere-top"><svg class="esf-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#FFFFFF"></circle><circle cx="32" cy="32" r="30.4" fill="none" stroke="#55627A" stroke-width="1.2"></circle><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="cp-st"><circle cx="32" cy="32" r="17"></circle></clipPath></defs><g clip-path="url(#cp-st)"><path d="M10 25C18 19 26 31 34 24S48 15 56 19" stroke="#C16210" stroke-width="3.6"></path><path d="M8 33C17 27 26 39 35 32S49 23 56 27" stroke="#4167BC" stroke-width="3.6"></path><path d="M8 41C17 35 26 47 35 40S49 31 56 35" stroke="#41B79D" stroke-width="3.6"></path><path d="M10 49C18 43 27 55 36 48S49 39 56 43" stroke="#40ADB8" stroke-width="3.6"></path></g><circle cx="32" cy="32" r="17" stroke="#55627A"></circle></g></svg><h3>Sistema Tierra</h3></div>
+          <p>Las esferas no funcionan aisladas: una sequía une atmósfera, hidrósfera y biósfera.</p>
+          <ul><li>Ciclo del agua</li><li>Ciclo del carbono</li><li>Balance de energía</li></ul>
+        </article>
+      </div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <div class="head" style="display:flex;justify-content:space-between;align-items:end;gap:var(--s4);flex-wrap:wrap">
+        <div style="display:grid;gap:var(--s3)"><span class="eyebrow">Equipo</span><h2>Las personas detrás del OMCT</h2></div>
+        
+      </div>
+      <div class="two">
+        <div class="panel" style="grid-template-columns:auto minmax(0,1fr);gap:var(--s4)"><div class="person" style="border:none;padding:0"><div class="av" style="width:5rem;height:5rem"></div></div><div style="display:grid;gap:.3rem;align-content:start"><span class="eyebrow">Dirección General</span><h3>Katia Fernández González</h3><p>Maestra en Ciencias de la Tierra, especializada en datos solarimétricos.</p><small class="mono" style="color:var(--muted)">ORCID <a href="https://orcid.org/0009-0004-2619-3143">0009-0004-2619-3143</a></small></div></div>
+        <div class="panel" style="grid-template-columns:auto minmax(0,1fr);gap:var(--s4)"><div class="person" style="border:none;padding:0"><div class="av" style="width:5rem;height:5rem;background:var(--teal-soft)"></div></div><div style="display:grid;gap:.3rem;align-content:start"><span class="eyebrow">Coordinación Científica</span><h3>José Ángel Bonilla Osorio</h3><p>Licenciado en Ciencias Atmosféricas, especializado en la interacción planta-atmósfera.</p><small class="mono" style="color:var(--muted)">ORCID <a href="https://orcid.org/0009-0000-9815-024X">0009-0000-9815-024X</a></small></div></div>
+        <div class="panel" style="grid-template-columns:auto minmax(0,1fr);gap:var(--s4)"><div class="person" style="border:none;padding:0"><div class="av" style="width:5rem;height:5rem;background:var(--lavanda-suave)"></div></div><div style="display:grid;gap:.3rem;align-content:start"><span class="eyebrow">Secretaría Técnica</span><h3>María Fernanda Llera Aguilar</h3><p>Estudiante de la Licenciatura en Ciencias Atmosféricas, Universidad Veracruzana.</p><small class="mono" style="color:var(--muted)">ORCID <a href="https://orcid.org/0009-0003-9032-8463">0009-0003-9032-8463</a></small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="display:grid;gap:var(--s3);align-content:start">
+        <div class="brand foot-brand"><img src="omct-isotipo-128.png" alt="O" width="40" height="40"><b>MCT</b></div>
+        <p>Observatorio Mexicano de Ciencias de la Tierra. Datos abiertos, explicados y citables.</p>
+      </div>
+      <div><h4>Explorar</h4><a href="fuentes.html">Fuentes</a><a href="aprende.html">Aprende</a><a href="productos.html">Productos</a></div>
+      <div><h4>Observatorio</h4><a href="observatorio.html">Quiénes somos</a><a href="vinculacion.html">Vinculación</a><a href="citar.html">Cómo citarnos</a></div>
+      <div><h4>Legal</h4><a href="citar.html">Licencias</a><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a></div>
+    </div>
+    <div class="legalline">
+      <p>© 2027 Observatorio Mexicano de Ciencias de la Tierra. Salvo indicación contraria, el contenido se publica bajo licencia CC BY 4.0.</p>
+      <p>El material de terceros conserva la licencia de su titular.</p>
+      <p class="visits" id="visits" hidden></p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+<script data-goatcounter="https://omct-open.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="main.js?v=16"></script>
+</body>
+</html>

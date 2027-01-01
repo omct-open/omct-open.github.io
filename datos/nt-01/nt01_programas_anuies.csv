@@ -1,0 +1,29 @@
+programa_id,programa,institucion,entidad,nivel,matricula_total,matricula_por_sede,plan_id,codificado,motivo_no_codificado
+A01,Licenciatura en Ciencias de la Tierra,Universidad Nacional Autónoma de México (UNAM),"Ciudad de México, Querétaro, Yucatán",Licenciatura,529,Ciudad de México: 410; Querétaro: 71; Yucatán: 48,P05; P06; P07,sí,
+A02,Licenciatura en Geociencias,"UNAM, ENES Unidad Morelia",Michoacán,Licenciatura,65,,P04,sí,
+A03,Licenciatura en Ciencias de la Tierra,Universidad de Ciencias y Artes de Chiapas (UNICACH),Chiapas,Licenciatura,41,,P02,sí,
+A04,Licenciatura en Ciencias del Agua y la Tierra,Universidad Intercultural del Estado de México (UIEM),Estado de México,Licenciatura,29,,P03,sí,
+A05,Ingeniería en Geociencias,Universidad Estatal de Sonora (UES),Sonora,Licenciatura,476,,P16,sí,
+A06,Ingeniería en Geociencias,TecNM: Instituto Tecnológico Superior de Cajeme (ITESCA),Sonora,Licenciatura,149,,P11,sí,
+A07,Ingeniería en Geociencias,TecNM: Instituto Tecnológico de Ciudad Madero,Tamaulipas,Licenciatura,143,,P11,sí,
+A08,Ingeniería en Geociencias,TecNM: Instituto Tecnológico Superior de Las Choapas,Veracruz,Licenciatura,82,,P11,sí,
+A09,Ingeniería en Geociencias,TecNM: Instituto Tecnológico Superior de Poza Rica,Veracruz,Licenciatura,65,,P11,sí,
+A10,Ingeniería en Geociencias,Universidad Autónoma de Ciudad Juárez (UACJ),Chihuahua,Licenciatura,50,,P12,sí,
+A11,Ingeniería en Geociencias,TecNM: Instituto Tecnológico Superior de Tacámbaro,Michoacán,Licenciatura,41,,,no,Sin documento curricular publicado durante la consulta
+A12,Ingeniería en Geociencias,TecNM: Instituto Tecnológico de la Chontalpa,Tabasco,Licenciatura,41,,P11,sí,
+A13,Ingeniería en Geociencias,TecNM: Instituto Tecnológico Superior de Venustiano Carranza,Puebla,Licenciatura,36,,,no,Sin documento curricular publicado durante la consulta
+A14,Ingeniería en Geociencias y Recursos Hídricos,Universidad Autónoma de Coahuila (UAdeC),Coahuila,Licenciatura,13,,P09,sí,
+A15,Maestría en Ciencias de la Tierra,Universidad Nacional Autónoma de México (UNAM),"Ciudad de México, Querétaro, Michoacán",Maestría,156,Ciudad de México: 128; Querétaro: 26; Michoacán: 2,P08,sí,
+A16,Doctorado en Ciencias de la Tierra,Universidad Nacional Autónoma de México (UNAM),"Ciudad de México, Querétaro, Michoacán",Doctorado,111,Ciudad de México: 85; Querétaro: 18; Michoacán: 8,P08,sí,
+A17,Maestría en Ciencias en Ciencias de la Tierra,Centro de Investigación Científica y de Educación Superior de Ensenada (CICESE),Baja California,Maestría,27,,P17,sí,
+A18,Doctorado en Ciencias en Ciencias de la Tierra,Centro de Investigación Científica y de Educación Superior de Ensenada (CICESE),Baja California,Doctorado,26,,P17,sí,
+A19,Maestría en Geociencias y Planificación del Territorio,Universidad Michoacana de San Nicolás de Hidalgo (UMSNH),Michoacán,Maestría,35,,P10,sí,
+A20,Doctorado en Geociencias,Universidad de Sonora (UNISON),Sonora,Doctorado,32,,P14,sí,
+A21,Doctorado en Geociencias Aplicadas,Instituto Potosino de Investigación Científica y Tecnológica (IPICYT),San Luis Potosí,Doctorado,21,,P13,sí,
+A22,Maestría en Geociencias y Administración de los Recursos Naturales,Instituto Politécnico Nacional (IPN),Ciudad de México,Maestría,16,,,no,Solo se encontraron las líneas de investigación
+A23,Maestría en Geociencias Aplicadas,Instituto Potosino de Investigación Científica y Tecnológica (IPICYT),San Luis Potosí,Maestría,11,,P13,sí,
+A24,Maestría en Ciencias de la Tierra,Universidad Autónoma de Nuevo León (UANL),Nuevo León,Maestría,10,,P15,sí,
+A25,Maestría en Ciencias de la Tierra y el Espacio,Universidad Autónoma de Sinaloa (UAS),Sinaloa,Maestría,10,,P18,sí,
+A26,Maestría en Ciencias de la Tierra,Universidad Veracruzana (UV),Veracruz,Maestría,10,,P01,sí,
+A27,Doctorado en Ciencias de la Tierra,Universidad Autónoma de Nuevo León (UANL),Nuevo León,Doctorado,9,,,no,"El plan solo enumera revisiones, seminarios, unidades de libre elección y tesis"
+A28,Doctorado en Ciencias de la Tierra y el Espacio,Universidad Autónoma de Sinaloa (UAS),Sinaloa,Doctorado,6,,,no,Las optativas del plan no tienen nombre

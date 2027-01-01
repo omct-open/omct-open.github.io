@@ -1,0 +1,27 @@
+archivo,variable,tipo,descripcion,valores_o_unidad
+nt01_planes_codificacion.csv,plan_id,texto,Identificador del plan de estudios codificado (unidad de análisis de la Tabla 1),P01–P18
+nt01_planes_codificacion.csv,programa,texto,Nombre del programa o de los programas que comparten el plan,
+nt01_planes_codificacion.csv,institucion,texto,Institución y escuela o plantel que imparte el plan,
+nt01_planes_codificacion.csv,entidad,texto,Entidad federativa de la sede o sedes,
+nt01_planes_codificacion.csv,nivel,texto,Nivel de estudios,Licenciatura; Maestría; Doctorado; Posgrado (maestría y doctorado con catálogo común)
+nt01_planes_codificacion.csv,documento_consultado,texto,Documento curricular usado para codificar,
+nt01_planes_codificacion.csv,fuente_url,texto,Enlace o enlaces al documento curricular; varios se separan con « | »,URL
+nt01_planes_codificacion.csv,fecha_consulta,fecha,Fecha de consulta de cada enlace en el mismo orden que fuente_url. Si la referencia no registra un día exacto se da el periodo de consulta de la Tabla 1,AAAA-MM-DD o intervalo AAAA-MM-DD/AAAA-MM-DD
+nt01_planes_codificacion.csv,geosfera,entero,Esfera representada en el plan (1) o no identificada (0),0; 1
+nt01_planes_codificacion.csv,atmosfera,entero,Esfera representada en el plan (1) o no identificada (0),0; 1
+nt01_planes_codificacion.csv,hidrosfera,entero,Esfera representada en el plan (1) o no identificada (0),0; 1
+nt01_planes_codificacion.csv,criosfera,entero,Esfera representada en el plan (1) o no identificada (0),0; 1
+nt01_planes_codificacion.csv,biosfera,entero,Esfera representada en el plan (1) o no identificada (0),0; 1
+nt01_planes_codificacion.csv,social,entero,Dimensión social representada en el plan (1) o no identificada (0),0; 1
+nt01_planes_codificacion.csv,n_esferas_ambientales,entero,Suma de geosfera a biosfera (sin la dimensión social),0–5
+nt01_planes_codificacion.csv,matricula_anuies,entero,Estudiantes inscritos en los programas que comparten el plan según la ANUIES (suma de nt01_programas_anuies.csv),estudiantes; ciclo 2025-2026
+nt01_programas_anuies.csv,programa_id,texto,Identificador del registro de la ANUIES,A01–A28
+nt01_programas_anuies.csv,programa,texto,Nombre del programa como lo registra la ANUIES,
+nt01_programas_anuies.csv,institucion,texto,Institución como la registra la ANUIES,
+nt01_programas_anuies.csv,entidad,texto,Entidad o entidades federativas,
+nt01_programas_anuies.csv,nivel,texto,Nivel de estudios,Licenciatura; Maestría; Doctorado
+nt01_programas_anuies.csv,matricula_total,entero,Matrícula total del programa (Tabla 2),estudiantes; ciclo 2025-2026
+nt01_programas_anuies.csv,matricula_por_sede,texto,Desglose de la matrícula por sede cuando la ANUIES registra un programa en varias entidades,
+nt01_programas_anuies.csv,plan_id,texto,Plan de nt01_planes_codificacion.csv al que corresponde el programa; vacío si no se codificó,
+nt01_programas_anuies.csv,codificado,texto,Indica si el programa entró en la clasificación por esferas,sí; no
+nt01_programas_anuies.csv,motivo_no_codificado,texto,Razón por la que el programa no se codificó,

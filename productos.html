@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Productos · OMCT</title>
+<meta name="description" content="Mapas, bases de datos e informes del OMCT con DOI, metodología documentada y licencia abierta.">
+<meta property="og:title" content="Productos · OMCT">
+<meta property="og:description" content="Mapas, bases de datos e informes del OMCT con DOI, metodología documentada y licencia abierta.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://omct-open.github.io/omct-isotipo-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css?v=24">
+</head>
+<body data-page="productos">
+
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="brand-img" src="omct-imagotipo.svg" alt="OMCT" width="160" height="37"><small>Observatorio Mexicano de Ciencias de la Tierra</small>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menú</button>
+    <nav class="main" id="mainNav" aria-label="Principal">
+      <a href="index.html" data-p="inicio">Inicio</a>
+      <a href="fuentes.html" data-p="fuentes">Fuentes</a>
+      <a href="aprende.html" data-p="aprende">Aprende</a>
+      <a href="productos.html" data-p="productos">Productos</a>
+      <a href="observatorio.html" data-p="observatorio">Observatorio</a>
+      <a href="vinculacion.html" data-p="vinculacion">Vinculación</a>
+      <a href="citar.html" data-p="citar">Cómo citarnos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><span class="head-ic" data-ic="mapas" aria-hidden="true"></span><span class="eyebrow">Producción propia</span><h2>Productos OMCT</h2><p class="lead">Resultados de investigación del observatorio, con DOI en Zenodo, metodología documentada y licencia abierta, para que puedan citarse en tesis y artículos científicos.</p></div>
+      <div class="filters">
+        <div class="chips" id="prodType" role="group" aria-label="Filtrar por tipo de producto"></div>
+        <div class="chips" id="prodEsf" role="group" aria-label="Filtrar por esfera"></div>
+      </div>
+      <div class="cards" id="prodCards"></div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <div class="head"><span class="head-ic" data-ic="datos" aria-hidden="true"></span><span class="eyebrow">Principios FAIR</span><h2>Datos hechos para reutilizarse</h2><p class="lead">Publicamos bajo los principios FAIR, el estándar internacional de la ciencia abierta para datos.</p></div>
+      <div class="fair">
+        <div><b>F</b><h3>Localizables</h3><p>Cada producto tiene un DOI permanente y metadatos que permiten encontrarlo.</p></div>
+        <div><b>A</b><h3>Accesibles</h3><p>Descarga libre, sin registro, desde el sitio y desde Zenodo.</p></div>
+        <div><b>I</b><h3>Interoperables</h3><p>Formatos abiertos como CSV, NetCDF, GeoPackage o GeoTIFF.</p></div>
+        <div><b>R</b><h3>Reutilizables</h3><p>Licencia clara, metodología documentada y autoría reconocida.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="display:grid;gap:var(--s3);align-content:start">
+        <div class="brand foot-brand"><img src="omct-isotipo-128.png" alt="O" width="40" height="40"><b>MCT</b></div>
+        <p>Observatorio Mexicano de Ciencias de la Tierra. Datos abiertos, explicados y citables.</p>
+      </div>
+      <div><h4>Explorar</h4><a href="fuentes.html">Fuentes</a><a href="aprende.html">Aprende</a><a href="productos.html">Productos</a></div>
+      <div><h4>Observatorio</h4><a href="observatorio.html">Quiénes somos</a><a href="vinculacion.html">Vinculación</a><a href="citar.html">Cómo citarnos</a></div>
+      <div><h4>Legal</h4><a href="citar.html">Licencias</a><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a></div>
+    </div>
+    <div class="legalline">
+      <p>© 2027 Observatorio Mexicano de Ciencias de la Tierra. Salvo indicación contraria, el contenido se publica bajo licencia CC BY 4.0.</p>
+      <p>El material de terceros conserva la licencia de su titular.</p>
+      <p class="visits" id="visits" hidden></p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+<script data-goatcounter="https://omct-open.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="main.js?v=23"></script>
+</body>
+</html>

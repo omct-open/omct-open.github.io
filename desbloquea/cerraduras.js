@@ -200,7 +200,7 @@
         caja.innerHTML = 'Próxima cerradura: <b>' + prox.titulo + '</b> · ' + fechaCentro(prox.abre) +
           ' (centro) · faltan <b>' + p.d + ' d ' + dos(p.h) + ' h ' + dos(p.m) + ' min</b>';
       } else {
-        caja.innerHTML = 'Las cuatro cerraduras están disponibles. El observatorio abre el <b>1 de enero</b>.';
+        caja.innerHTML = 'Las cuatro cerraduras están abiertas. <a href="../aprende.html#desbloquea">Ver en Aprende</a>';
       }
     }
   }

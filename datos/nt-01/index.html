@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Datos de apoyo · NT-01 · OMCT</title>
+<link rel="stylesheet" href="../../styles.css"><style>main{max-width:900px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccd;padding:.4rem;text-align:left;vertical-align:top}</style></head>
+<body><main><p><a href="../../nt-01.html">← Volver a la Nota Técnica n.º 01</a></p><h1>Datos de apoyo · Nota Técnica OMCT n.º 01</h1>
+<p>Material de apoyo para la reproducibilidad de la nota «¿Qué se enseña bajo el nombre de Ciencias de la Tierra y Geociencias? Inventario de los programas en México» (Fernández González, 2026). Nota: https://omct-open.github.io/nt-01.html</p>
+<p>Estos archivos no son un producto independiente del OMCT ni tienen DOI propio. Para citarlos, cita la nota. Estos datos acompañan a la versión 1.1 de la nota.</p>
+<h2>Archivos</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="nt01_planes_codificacion.csv"><code>nt01_planes_codificacion.csv</code></a></td>
+<td>Tabla 1: un renglón por plan de estudios (18), con los programas que agrupa, el enlace y la fecha de consulta de cada documento, la codificación por esfera (1 = representada; 0 = no identificada) y la matrícula asociada</td>
+</tr>
+<tr>
+<td><a href="nt01_programas_anuies.csv"><code>nt01_programas_anuies.csv</code></a></td>
+<td>Tabla 2: los 28 programas con «Tierra» o «Geociencia» en el nombre según la ANUIES, con su matrícula, el plan al que corresponden y, si no se codificaron, el motivo</td>
+</tr>
+<tr>
+<td><a href="diccionario.csv"><code>diccionario.csv</code></a></td>
+<td>Descripción, tipo y valores de cada variable</td>
+</tr>
+</tbody>
+</table>
+<p>Formato: CSV, UTF-8, separador coma. Los dos archivos se unen por <code>plan_id</code>.</p>
+<h2>Cómo reproducir los totales de la Tabla 1</h2>
+<ul>
+<li><strong>Casos con la esfera:</strong> suma de cada columna de esfera en <code>nt01_planes_codificacion.csv</code> (18, 12, 15, 1, 11, 10).</li>
+<li><strong>Estudiantes en planes con la esfera:</strong> suma de <code>matricula_anuies</code> de los planes donde la esfera vale 1 (2,132; 1,535; 1,593; 10; 999; 989).</li>
+<li><strong>Total de la ANUIES:</strong> suma de <code>matricula_total</code> en <code>nt01_programas_anuies.csv</code> (2,240). Los cinco programas no codificados suman 108.</li>
+</ul>
+<h2>Cómo repetir la consulta en la ANUIES</h2>
+<ol>
+<li>Entra a https://anuario.anuies.mx/ (Anuario Estadístico de Educación Superior).</li>
+<li>Elige el ciclo 2025-2026, con desagregación por entidad federativa, institución, nivel y nombre del programa.</li>
+<li>Busca en el nombre del programa «Tierra» y «Geociencia».</li>
+<li>Consulta original: 23 de noviembre de 2026. El anuario se actualiza, así que una consulta posterior puede dar cifras distintas.</li>
+</ol>
+<h2>Licencia</h2>
+<ul>
+<li><strong>Inventario, enlaces, fechas y codificación por esfera:</strong> CC BY 4.0, Observatorio Mexicano de Ciencias de la Tierra.</li>
+<li><strong>Matrícula (<code>matricula_total</code>, <code>matricula_por_sede</code>, <code>matricula_anuies</code>):</strong> cifras citadas del Anuario Estadístico de Educación Superior de la ANUIES, ciclo 2025-2026. Conservan los derechos de su titular (© ANUIES) y no se ofrecen bajo CC BY 4.0. Este repositorio no incluye el extracto descargado del anuario.</li>
+<li><strong>Documentos curriculares:</strong> solo se enlazan; pertenecen a cada institución.</li>
+</ul>
+<h2>Cómo citar</h2>
+<p>Fernández González, K. (2026). <em>¿Qué se enseña bajo el nombre de Ciencias de la Tierra y Geociencias? Inventario de los programas en México</em> (Nota Técnica OMCT n.º 01) [Nota técnica]. Observatorio Mexicano de Ciencias de la Tierra. https://doi.org/10.5281/zenodo.24797971</p>
+<p>Este DOI reúne todas las versiones de la nota y lleva siempre a la más reciente.</p>
+<p>Fuente de la matrícula: Asociación Nacional de Universidades e Instituciones de Educación Superior. (s. f.). <em>Anuario Estadístico de la Población Escolar en Educación Superior, ciclo 2025-2026</em> [Base de datos]. Recuperado el 23 de noviembre de 2026, de https://anuario.anuies.mx/</p>
+<h2>Pendiente para la siguiente versión</h2>
+<ul>
+<li>Copias archivadas (Wayback Machine) de cada documento consultado.</li>
+<li>Verificación de la Tabla 1 por una segunda persona.</li>
+</ul>
+<p>Versión de los datos: 1.0 · 10 de diciembre de 2026 · Contacto: omct.contacto@gmail.com</p></main></body></html>

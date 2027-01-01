@@ -440,7 +440,7 @@
   document.querySelectorAll("[data-ic]").forEach(e=>{if(ICONS[e.dataset.ic])e.innerHTML=ICONS[e.dataset.ic];});
   const latest=$("latest");
   if(latest){
-    const L=[["Artículo del mes|biosfera","Trepar, cavar y planear: las ardillas en México","articulo-mes.html","k-bio"],["Bitácora|comunidad","Lanzamiento del OMCT · 1 de enero de 2027 · en línea","bitacora.html","k-geo"],["Vinculación|analisis","¿Publicaste un artículo? Proponlo para el Artículo del mes","vinculacion.html#articulo","k-cri"]];
+    const L=[["Artículo del mes|biosfera","Trepar, cavar y planear: las ardillas en México","articulo-mes.html","k-bio"],["Bitácora|comunidad","Anuncio de ganadores de Desbloquea el Observatorio · 5 de enero de 2027","bitacora.html","k-geo"],["Aprende|analisis","Juega los cuatro retos de Desbloquea el Observatorio","aprende.html#desbloquea","k-hid"],["Vinculación|analisis","¿Publicaste un artículo? Proponlo para el Artículo del mes","vinculacion.html#articulo","k-cri"]];
     const items=(h)=>L.map(([kk,t,u,c])=>{const [k,ic]=kk.split("|");return `<li class="${c}"><a href="${u}"${h?' tabindex="-1"':''}><span class="lt-ic">${ICONS[ic]}</span>${k} <i>${t}</i> <span aria-hidden="true">→</span></a></li>`;}).join("");
     latest.innerHTML=`<span class="lt-label">Lo último</span><div class="lt-view"><div class="track"><ul>${items(0)}</ul><ul aria-hidden="true">${items(1)}</ul></div></div>`;
   }

@@ -536,7 +536,7 @@
     // Cuenta desde la apertura del sitio (1 ene 2027); los datos anteriores siguen en GoatCounter
     if(vis)gc("TOTAL","?start=2027-01-01").then(d=>{if(d&&d.count){vis.textContent=d.count+" visitas al sitio";vis.hidden=false;}});
     const rd=$("amReads");
-    if(rd)gc(location.pathname).then(d=>{
+    if(rd)gc(location.pathname,"?start=2027-01-01").then(d=>{
       const n=d&&d.count?parseInt(String(d.count).replace(/\D/g,""),10):0;if(!n)return;
       // Contador de pinos: hasta 10 pinos; cada pino vale 1, 5, 10, 50, 100… lecturas
       const steps=[1,5,10,25,50,100,250,500,1000,5000,10000];const u=steps.find(x=>n/x<=10)||Math.ceil(n/10);

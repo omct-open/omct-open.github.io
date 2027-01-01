@@ -531,9 +531,10 @@
 
   // Contador de visitas (GoatCounter: sin cookies ni datos personales). Solo en el sitio publicado.
   if(!window.__omctNoAnim&&location.hostname==="omct-open.github.io"){
-    const gc=p=>fetch("https://omct-open.goatcounter.com/counter/"+encodeURIComponent(p)+".json").then(r=>r.ok?r.json():null).catch(()=>null);
+    const gc=(p,q)=>fetch("https://omct-open.goatcounter.com/counter/"+encodeURIComponent(p)+".json"+(q||"")).then(r=>r.ok?r.json():null).catch(()=>null);
     const vis=$("visits");
-    if(vis)gc("TOTAL").then(d=>{if(d&&d.count){vis.textContent=d.count+" visitas al sitio";vis.hidden=false;}});
+    // Cuenta desde la apertura del sitio (1 ene 2027); los datos anteriores siguen en GoatCounter
+    if(vis)gc("TOTAL","?start=2027-01-01").then(d=>{if(d&&d.count){vis.textContent=d.count+" visitas al sitio";vis.hidden=false;}});
     const rd=$("amReads");
     if(rd)gc(location.pathname).then(d=>{
       const n=d&&d.count?parseInt(String(d.count).replace(/\D/g,""),10):0;if(!n)return;

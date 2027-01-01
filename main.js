@@ -163,10 +163,10 @@
   }
   // Retos de Desbloquea el Observatorio (archivo del concurso de diciembre de 2026)
   const DESB = [
-    {type:"Reto interactivo",ic:"mapas",cls:"blue",title:"01 · Los cuatro extremos",text:"¿Dónde termina México? Cuatro coordenadas marcan sus límites, y dos de esos extremos están en la misma entidad.",pal:"geo",href:"desbloquea/etapa-1.html",esf:["Geósfera"]},
-    {type:"Reto interactivo",ic:"teledeteccion",cls:"teal",title:"02 · Ojos en órbita",text:"Un satélite mide luz que el ojo no ve. Combina bandas con la fórmula (A − B) ÷ (A + B) y descubre qué esconde el campo.",pal:"ocean",href:"desbloquea/etapa-2.html",esf:["Biósfera"]},
-    {type:"Reto interactivo",ic:"biosfera",cls:"lav",title:"03 · El último refugio",text:"Administra los canales de Xochimilco y decide cómo proteger al ajolote frente a las especies exóticas que ya llegaron.",pal:"ocean",href:"desbloquea/etapa-3.html",esf:["Biósfera","Hidrósfera"]},
-    {type:"Reto interactivo",ic:"sismos",cls:"ochre",title:"04 · La llave",text:"Con las ondas P y S de tres estaciones, localiza el epicentro de un sismo y junta los fragmentos de la llave final.",pal:"seis",href:"desbloquea/etapa-4.html",esf:["Geósfera"]}
+    {type:"Reto interactivo",ic:"mapas",cls:"blue",title:"01 · Los cuatro extremos",text:"¿Dónde termina México? Cuatro coordenadas marcan sus límites, y dos de esos extremos están en la misma entidad.",pal:"geo",href:"desbloquea/etapa-1.html",img:"reto-01-portada-animada.svg",esf:["Geósfera"]},
+    {type:"Reto interactivo",ic:"teledeteccion",cls:"teal",title:"02 · Ojos en órbita",text:"Un satélite mide luz que el ojo no ve. Combina bandas con la fórmula (A − B) ÷ (A + B) y descubre qué esconde el campo.",pal:"ocean",href:"desbloquea/etapa-2.html",img:"reto-02-portada-animada.svg",esf:["Biósfera"]},
+    {type:"Reto interactivo",ic:"biosfera",cls:"lav",title:"03 · El último refugio",text:"Administra los canales de Xochimilco y decide cómo proteger al ajolote frente a las especies exóticas que ya llegaron.",pal:"ocean",href:"desbloquea/etapa-3.html",img:"reto-03-portada-animada.svg",esf:["Biósfera","Hidrósfera"]},
+    {type:"Reto interactivo",ic:"sismos",cls:"ochre",title:"04 · La llave",text:"Con las ondas P y S de tres estaciones, localiza el epicentro de un sismo y junta los fragmentos de la llave final.",pal:"seis",href:"desbloquea/etapa-4.html",img:"reto-04-portada-animada.svg",esf:["Geósfera"]}
   ];
   const desb=$("desbCards");
   if(desb){desb.innerHTML=DESB.map(o=>cardHTML(o,`<span class="pill line">Básico</span><span class="mono time">20 min</span>`).replace('</p></div></article>',`</p><div class="esf-row">${esfTags(o.esf)}</div></div></article>`)).join("");paintFigs(desb);}
